@@ -1,0 +1,1544 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#f5eedf"><script>/* 在第一帧着色，不读取或改动书房内的任何记录。 */
+(()=>{
+ const key='gm-study-paper-v1',root=document.documentElement;
+ const reset={tone:'sun',light:true,dust:true,turn:true};
+ const read=s=>{
+   let val={...reset};
+   try{let a=JSON.parse(s);
+    if(['sun','mist','lamp'].includes(a?.tone))val.tone=a.tone;
+    for(const k of ['light','dust','turn'])if(typeof a?.[k]==='boolean')val[k]=a[k]
+   }catch{}
+   return val
+ };
+ let v;try{v=read(localStorage.getItem(key))}catch{v={...reset}}
+ const mq=matchMedia('(prefers-reduced-motion: reduce)');
+ function paint(){
+  const reduce=mq.matches,ds=root.dataset;
+  ds.tone=v.tone;ds.light=v.light?'on':'off';ds.dust=v.dust&&!reduce?'on':'off';ds.turn=v.turn&&!reduce?'on':'off';ds.motion=reduce?'still':'live';
+  const mc=document.querySelector('meta[name=theme-color]');
+  if(mc)mc.content=({sun:'#f5eedf',mist:'#e5eee9',lamp:'#132925'})[v.tone]
+ }
+ window.gmLook={v,mq,reset,paint,key,read};
+ paint()
+})();
+</script><title>百篇分篇目录 · 《光明日报》人文社科百篇</title><style>*{box-sizing:border-box}
+:root{--paper:#faf7ee;--ink:#173933;--slow:#51645f;--red:#a43b27;--hair:rgba(23,57,51,.17);--line:rgba(23,57,51,.34);--serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;--num:"Baskerville","Iowan Old Style","Times New Roman",serif}
+html{font:16px/1.66 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+body{width:min(87.6%,1400px);margin:22px auto 60px;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:800 28px/1.45 var(--serif);text-wrap:pretty;letter-spacing:.03em}
+a{color:inherit;text-decoration:none;text-underline-offset:.28em}
+a:hover{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+.m,.m nav,.logo,.folio,.numeral,.nav a,section header,.who,.field,.acts,footer{display:flex;align-items:center}
+.m,.folio,.nav a,section header,footer{justify-content:space-between}
+.m{padding:18px 0;border-block:2px solid var(--ink);border-bottom:1px solid var(--line);gap:18px;flex-wrap:wrap}
+.logo{gap:15px;font:900 25px/1.24 var(--serif);letter-spacing:.095em}
+.logo b{font:800 18px/1.08 var(--serif);background:var(--red);color:var(--paper);letter-spacing:0;padding:5px}
+.m nav{gap:12px clamp(18px,2.3vw,40px);font-size:15px;flex-wrap:wrap}
+.m nav a:first-child,.folio small,.key,.top{color:var(--red)}
+.folio{gap:6%;padding:44px 0 37px;border-bottom:1px solid var(--ink)}
+.folio h1{margin:8px 0 9px;font-size:clamp(40px,3.9vw,62px);font-weight:900;letter-spacing:.08em}
+.folio small{font:500 14px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.08em}
+.folio p,.toc p,.field,.who small,footer{color:var(--slow)}
+.folio p{font:500 18px/1.66 var(--serif)}
+.numeral{gap:18px;align-items:baseline;color:var(--red)}
+.numeral em{font:italic clamp(78px,8.9vw,132px)/1 var(--num);letter-spacing:-.04em}
+.numeral span{font:600 21px/1.35 var(--serif)}
+.set{display:grid;grid-template-columns:minmax(184px,20%) minmax(0,1fr);gap:6.3%;margin-top:36px}
+aside{border-right:1px solid var(--hair);padding-right:13%}
+.toc{position:sticky;top:18px;max-height:calc(100vh - 44px);overflow:auto;scrollbar-width:thin}
+.toc h2{font-size:22px;line-height:34px}
+.toc p{font-size:14px;line-height:1.75;text-align:justify}
+.nav{margin:16px 0 26px}
+.nav a{gap:12px;min-height:43px;padding:7px 0;font-size:16px;border-bottom:1px solid var(--hair)}
+.nav a span{font:italic 19px/1 var(--num);color:var(--red)}
+section{scroll-margin-top:25px;margin-bottom:46px}
+section header{align-items:baseline;gap:16px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+section h2{font-size:26px;line-height:34px;color:var(--red);letter-spacing:.06em}
+section header small{color:var(--slow);font-size:15px}
+article{--slot:clamp(62px,5.3vw,86px);display:grid;align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(175px,.73fr);gap:10px 6%;padding:22px 0 24px;border-bottom:1px solid var(--hair);break-inside:avoid}
+.paper{display:grid;grid-template-columns:var(--slot) minmax(0,1fr);align-items:baseline}
+.no{font:italic 27px/1.36 var(--num);color:var(--red);white-space:nowrap}
+h3{font-size:clamp(23px,1.65vw,28px);font-weight:800}
+.who{margin-top:7px;line-height:1.65;flex-wrap:wrap;gap:3px 13px;font-weight:500}
+.who small{font-size:14px;font-weight:400}
+.field{gap:6px 16px;margin-top:6px;flex-wrap:wrap;font-size:14px;line-height:1.7;justify-content:flex-end}
+.tag{color:var(--red)}time{white-space:nowrap}
+.field span:not(.tag){text-align:right}
+.field span:nth-last-child(3){flex:1}
+.acts{grid-column:1/-1;gap:7px 26px;margin-left:var(--slot);font-size:14px;flex-wrap:wrap}
+.acts a{padding:2px 0;border-bottom:1px solid var(--hair);white-space:nowrap}
+.acts a:hover{border-color:var(--red)}.key{font-weight:600}
+.source{color:var(--slow);margin-left:auto}
+.top{display:block;text-align:right;font-size:14px;margin-top:19px}
+footer{border-top:2px solid var(--ink);font-size:14px;gap:12px;flex-wrap:wrap;padding:19px 0}
+@media(max-width:1010px){
+ .m nav{gap:8px 20px}
+ .set{gap:4.7%}
+ article{grid-template-columns:minmax(0,1fr);--slot:56px}
+ .field,.acts{margin:0 0 0 var(--slot);justify-content:flex-start}
+ .field span:nth-last-child(3){flex:none}
+ .field span:not(.tag){text-align:left}
+ .acts{gap:6px 18px}
+ .source{margin-left:0}
+}
+@media(max-width:760px){
+ body{margin-top:14px}
+ .set{display:block;margin-top:20px}
+ .m{padding:14px 0;gap:14px}
+ .logo{font-size:22px;gap:12px}
+ .logo b{font-size:16px}
+ .m nav{gap:8px 15px;font-size:14px}
+ .folio{padding:24px 0;align-items:flex-start;position:relative}
+ .folio h1{font-size:clamp(30px,7.1vw,40px);margin:14px 0}
+ .folio small{font-size:13px;letter-spacing:.04em}
+ .folio p{font-size:16px}
+ .numeral{position:absolute;right:0;top:59px;gap:7px}
+ .numeral em{font-size:43px}
+ .numeral span{display:none}
+ aside{border:0;padding:0}
+ .toc{position:static;max-height:none}
+ .toc h2,.toc p{display:none}
+ .nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin:0 0 28px}
+ .nav a{min-height:32px;padding:3px 0;font-size:14px;gap:6px}
+ .nav a span{font-size:16px}
+ section h2{font-size:23px}
+ section{scroll-margin-top:12px;margin-bottom:31px}
+ section header{padding-bottom:9px}
+ article{--slot:45px;gap:6px;padding:19px 0}
+ .no{font-size:20px}
+ h3{font-size:21px;letter-spacing:.01em}
+ .who{gap:2px 10px;font-size:15px}
+ .who small,.field{font-size:13px}
+ .field{gap:3px 13px}
+ .acts{font-size:13px;gap:6px 14px}
+ .acts a{padding:3px 0}
+}
+@media(max-width:455px){.source{margin-left:0}.numeral{top:60px}.numeral em{font-size:38px}.m nav{font-size:13px;gap:9px 12px}.acts{margin-top:3px}.acts a{font-size:14px}.nav a{font-size:14px}.folio small{font-size:12px}}
+@media(max-width:370px){.numeral{display:none}.no{font-size:18px}article{--slot:40px}.acts{gap:8px 13px}.folio h1{font-size:27px}.folio small{letter-spacing:0;font-size:11px}}
+@media print{.m nav,aside,.acts,.top{display:none}.set{display:block}body{width:100%}article{break-inside:avoid}section header{break-after:avoid}}
+
+
+.folio h1{width:max-content;max-width:100%}
+@media(min-width:1011px){
+ .field{display:grid;grid-template-columns:auto auto;justify-content:end;gap:9px 15px;text-align:right;align-items:baseline;line-height:1.65}
+ .field span:nth-last-child(3){grid-column:1/-1;grid-row:1;text-align:right}
+ .field:has(.tag) span:nth-last-child(3){padding-left:48px}
+ .field .tag{grid-column:1;grid-row:1;text-align:left}
+ .field time{grid-column:1;grid-row:2;white-space:nowrap}
+ .field span:last-child{grid-column:2;grid-row:2;white-space:normal}
+ article{gap:9px 4%;grid-template-columns:minmax(0,1.65fr) minmax(225px,.85fr)}
+}
+@media(max-width:1010px){.field span:last-child{white-space:nowrap}}
+@media(max-width:370px){.m nav{display:grid;grid-template-columns:auto auto;gap:10px 25px}}
+
+/* 屏幕纸色独立于印刷与无脚本版。 */
+@media screen{
+ html[data-tone]{
+  --paper:#f6efdf;--ink:#153a32;--slow:#4c5c53;--red:#a23520;
+  --inkRGB:21,58,50;--sealRGB:162,53,32;--sheetRGB:246,239,223;
+  --glowRGB:255,253,243;--shadeRGB:65,68,45;--opalRGB:255,216,148;
+  --hair:rgba(var(--inkRGB),.165);--line:rgba(var(--inkRGB),.35);
+  --wash:rgba(var(--inkRGB),.054);--warm:rgba(var(--sealRGB),.059);
+  --twig:.185;--under:.136;--tooth:.131;--shaft:.67;--cove:.115;--opal:.36;
+  --serif:"Songti SC","STSong","Hiragino Mincho ProN","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;
+  --ui:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --numeral:"Baskerville","Iowan Old Style","Times New Roman",serif;
+  --ease:cubic-bezier(.2,.7,.2,1);--soft:cubic-bezier(.45,.08,.4,1);
+  accent-color:var(--red);color-scheme:light;scrollbar-color:var(--line) transparent
+ }
+ html[data-tone="mist"]{
+  --paper:#e6eeea;--ink:#163733;--slow:#415b56;--red:#973925;
+  --inkRGB:22,55,51;--sealRGB:151,57,37;--sheetRGB:230,238,234;
+  --glowRGB:248,253,248;--shadeRGB:19,61,58;--opalRGB:195,222,213;
+  --twig:.165;--under:.16;--tooth:.125;--shaft:.7;--cove:.115;--opal:.25
+ }
+ html[data-tone="lamp"]{
+  --paper:#132924;--ink:#efe7d5;--slow:#b7c3b9;--red:#f19979;
+  --inkRGB:239,231,213;--sealRGB:241,153,121;--sheetRGB:19,41,36;
+  --glowRGB:54,73,62;--shadeRGB:0,6,5;--opalRGB:125,92,56;
+  --hair:rgba(var(--inkRGB),.156);--line:rgba(var(--inkRGB),.37);
+  --wash:rgba(var(--inkRGB),.065);--warm:rgba(var(--sealRGB),.09);
+  --twig:.49;--under:.39;--tooth:.064;--shaft:.37;--cove:.27;--opal:.2;
+  color-scheme:dark
+ }
+ html[data-tone]:has(body[data-view="plate"]){background:#faf4e8;color:#163731;color-scheme:light}
+ body[data-view="plate"] :is(#daybreak,.paperMenu){display:none!important}
+ html[data-tone] body:not([data-view="plate"]){isolation:isolate}
+ #daybreak,#daybreak *{pointer-events:none!important;user-select:none}
+ #daybreak{position:fixed;inset:0;overflow:hidden;z-index:-2;contain:strict;background:var(--paper)}
+ #daybreak>div{position:absolute}
+ #daybreak .paperFiber{inset:0;background-image:var(--fibre,none);background-size:282px 282px;opacity:var(--tooth);mix-blend-mode:soft-light}
+ :root:not([data-tone="lamp"]) #daybreak .paperFiber{mix-blend-mode:multiply;opacity:calc(var(--tooth) * .58)}
+ .lightWell{inset:0;background:radial-gradient(103% 89% at 49% 39%,rgba(var(--glowRGB),.85),rgba(var(--glowRGB),.5) 42%,transparent 78%),
+  radial-gradient(70% 95% at 99% 13%,rgba(var(--opalRGB),var(--opal)),transparent 79%),
+  radial-gradient(80% 92% at 57% 46%,transparent 50%,rgba(var(--shadeRGB),var(--cove)) 108%)}
+ .eastWindow{width:118%;height:113%;top:-7%;left:-10%;
+  background:linear-gradient(119deg,
+   rgba(var(--shadeRGB),.18) 3%,rgba(var(--shadeRGB),.08) 13%,transparent 16.3%,
+   rgba(var(--glowRGB),.4) 25%,rgba(var(--shadeRGB),.077) 28.4%,rgba(var(--shadeRGB),.084) 34.3%,
+   transparent 36.7%,rgba(var(--glowRGB),.43) 48%,rgba(var(--glowRGB),.56) 55%,rgba(var(--shadeRGB),.103) 57.6%,rgba(var(--shadeRGB),.071) 60.8%,transparent 63%,rgba(var(--glowRGB),.27) 72%,rgba(var(--shadeRGB),.13) 76.8%,rgba(var(--shadeRGB),.065) 83%,rgba(var(--glowRGB),.26) 88%,rgba(var(--shadeRGB),.13) 101%);
+  mask-image:linear-gradient(157deg,#000 0%,rgba(0,0,0,.84) 38%,#0000 87%);opacity:calc(var(--shaft) * .66)}
+ .openAir .eastWindow{opacity:var(--shaft)}
+ .bough{background:rgb(var(--shadeRGB));mask:var(--bough,linear-gradient(transparent,transparent)) center/100% 100% no-repeat}
+ .nearBough{width:min(68vw,1200px);height:min(44.6vw,788px);right:-4vw;top:-8vw;transform-origin:100% 0;opacity:calc(var(--twig) * .57)}
+ .farBough{width:min(51vw,870px);height:min(33.5vw,571px);left:-12vw;bottom:-7vw;transform:rotate(180deg);transform-origin:50% 50%;opacity:calc(var(--under) * .57)}
+ .openAir .nearBough{opacity:var(--twig)}
+ .openAir .farBough{opacity:var(--under)}
+ [data-view="read"] .eastWindow{opacity:calc(var(--shaft) * .3)}
+ [data-view="read"] .nearBough{opacity:calc(var(--twig) * .42);right:-13vw;top:-11vw}
+ [data-view="read"] .farBough{opacity:calc(var(--under) * .41);left:-20vw}
+ [data-view="read"] .lightWell{opacity:.68}
+ html[data-light="off"] #daybreak :is(.eastWindow,.bough){display:none}
+ html[data-light="off"] .lightWell{opacity:.22}
+ html[data-motion="live"][data-light="on"] #daybreak.openAir .nearBough{animation:mapleAir 11.4s ease-in-out infinite alternate}
+ html[data-motion="live"][data-light="on"] #daybreak.openAir .farBough{animation:farAir 15.8s ease-in-out infinite alternate}
+ html[data-motion="live"][data-light="on"] #daybreak.openAir .eastWindow{animation:passingLight 13.8s ease-in-out infinite alternate}
+ #daybreak.quiet *{animation-play-state:paused!important}
+ @keyframes mapleAir{0%{transform:translate(-1.7%,.4%) rotate(-1.45deg)}38%{transform:translate(1.6%,-1%) rotate(1.17deg)}62%{transform:translate(.09%,0) rotate(-.68deg)}100%{transform:translate(1.9%,1.3%) rotate(2.2deg)}}
+ @keyframes farAir{from{transform:translate(-1%,1%) rotate(177.9deg)}to{transform:translate(2.4%,-1.7%) rotate(182deg)}}
+ @keyframes passingLight{from{transform:translate(-1.85%,1%);opacity:calc(var(--shaft) * .63)}to{transform:translate(3.4%,-1%);opacity:var(--shaft)}}
+ html[data-tone] ::selection{color:var(--paper);background:var(--ink)}
+ html[data-tone] mark{color:var(--red);background:rgba(var(--sealRGB),.122)}
+ html[data-tone] .sheet{--stem:rgba(var(--inkRGB),.29)}
+ html[data-tone] :is(input,textarea){caret-color:var(--red)}
+ html[data-tone] option{background:var(--paper);color:var(--ink)}
+ html[data-tone] .search :is(input,textarea)::placeholder{opacity:1}
+ html[data-tone="lamp"] .logo :is(.seal,b){color:#fff1da;background:#a9412d}
+ html[data-tone="lamp"] :is(.matrix td,.pairNav a,.pSummary,.pairSide) a:hover{color:var(--red)}
+ html[data-tone="lamp"] dialog::backdrop{background:rgba(2,9,9,.76)}
+ .hero figure .art{position:relative;isolation:auto}
+ .hero figure img{mask-image:linear-gradient(to right,transparent,#000 11%,#000 93%,transparent),linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent);mask-composite:intersect}
+ .riverLight{position:absolute;left:0;top:0;z-index:2;pointer-events:none;width:100%;height:auto;display:block;contain:paint}
+ .hero figure:before,.hero figure:after{content:"";position:absolute;top:0;left:0;width:100%;aspect-ratio:1902 / 827;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 13%,#000 82%,transparent),linear-gradient(0deg,transparent,#000 26%,#000 70%,transparent);mask-composite:intersect}
+ .hero figure:before{background:radial-gradient(ellipse 55% 80% at 26% 49%,rgba(var(--opalRGB),var(--opal)),transparent 89%);opacity:.56}
+ .hero figure:after{background:radial-gradient(ellipse 21% 43% at 24% 24%,rgba(255,216,129,.45),transparent 97%),radial-gradient(ellipse 23% 14% at 22% 72%,rgba(255,247,195,.64),transparent 92%);mix-blend-mode:screen;opacity:.52}
+ [data-light="off"] .hero figure:after{display:none}
+ [data-motion="live"][data-light="on"] .hero figure:after{animation:ebb 5.9s ease-in-out infinite alternate}
+ @keyframes ebb{from{opacity:.16;transform:translate(-1%,0)}to{opacity:.72;transform:translate(1.5%,.3%)}}
+ @media(max-width:700px){
+  .nearBough{width:115vw;height:75vw;right:-19vw;top:-7vw}.farBough{width:85vw;height:56vw;left:-23vw;bottom:-11vw}
+  [data-view="read"] .nearBough{top:-12vw;right:-41vw}.openAir .nearBough{opacity:calc(var(--twig) * .82)}
+  .openAir .farBough{opacity:calc(var(--under) * .66)}.openAir .eastWindow{opacity:calc(var(--shaft) * .76)}
+ }
+}
+
+@media screen{
+ .mastline,header.m{position:relative}.mastline nav,header.m nav{margin-left:auto}.mastline{gap:clamp(16px,2vw,36px)}
+ .paperMenu{position:relative;flex-shrink:0;z-index:52;display:flex;align-items:center;font:500 15px/1.5 var(--ui);color:var(--ink)}
+ .paperMenu:before{content:"";display:block;width:1px;height:21px;background:var(--line);margin-right:clamp(12px,1.4vw,23px)}
+ .paperMenu :is(button,input){font:inherit;color:inherit;cursor:pointer;background:none;padding:0;border:0;outline-offset:3px}
+ .paperMenu [hidden]{display:none!important}
+ .paperKey{display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:.065em;min-height:38px;white-space:nowrap;position:relative;overflow:hidden}
+ .paperKey .dial{width:20px;height:20px;border:1px solid currentColor;border-radius:50%;padding:2px;color:var(--ink);display:grid;flex-shrink:0;transform:rotate(-34deg);transition:transform .48s var(--ease),color .2s ease}
+ .dial:before{content:'';border-radius:inherit;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+ .paperKey>i{margin:0 2px 3px 0;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;transition:transform .24s var(--ease)}
+ .paperMenu.isOpen .paperKey>i{transform:rotate(-135deg) translate(-2px,-2px)}
+ .paperMenu .paperKey:is(:hover,:focus-visible,[aria-expanded="true"]),.paperKey:is(:hover,:focus-visible,[aria-expanded="true"]) .dial{color:var(--red)}
+ .paperKey:is(:hover,:focus-visible,[aria-expanded="true"]) .dial{transform:rotate(146deg)}
+ #paperOptions{position:absolute;right:0;top:calc(100% + 13px);width:min(338px,90vw);max-height:min(76dvh,var(--max-sheet,80vh));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  background:var(--paper);color:var(--ink);border:1px solid var(--hair);border-top:2px solid var(--ink);padding:19px 23px 16px;
+  box-shadow:0 17px 45px -14px rgba(19,34,28,.37);text-align:left;letter-spacing:.015em;white-space:normal;isolation:isolate}
+ #paperOptions:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--fleck,none);opacity:.06}
+ .paperMenu :is(button,input):focus-visible{outline:2px solid var(--red)}
+ .paperCap,.effectLine,.paperFoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .paperCap h2{font:800 24px/1.45 var(--serif);letter-spacing:.09em}
+ .paperCap .paperClose{font:400 24px/1 var(--numeral);width:35px;height:35px;margin-right:-8px}
+ .paperCap .paperClose:hover,.paperFoot .paperReset:hover{color:var(--red)}
+ .paperTones{min-width:0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+ .sample{display:grid;gap:6px;place-items:center;position:relative;cursor:pointer}
+ .sample input{appearance:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+ .sample>span{display:grid;place-items:center;width:100%;height:61px;border:1px solid var(--hair);background:var(--swatch);color:var(--sText);position:relative;pointer-events:none;transition:transform .21s var(--ease),outline-offset .19s var(--ease)}
+ .sample>span:before{content:'';position:absolute;inset:0;opacity:.17;background-image:var(--fleck,none);pointer-events:none}
+ .sample i{font:700 30px/1 var(--serif)}.sample b{font:500 14px/1.45 var(--ui);letter-spacing:.13em}
+ .sample[data-swatch="sun"]{--swatch:#f5ecda;--sText:#153a32}.sample[data-swatch="mist"]{--swatch:#d6e6e1;--sText:#163733}
+ .sample[data-swatch="lamp"]{--swatch:#142924;--sText:#efe7d5}
+ .sample:has(:checked)>span,.sample input:focus-visible+span{outline:1px solid var(--red);outline-offset:2px}
+ .sample:has(:checked) b,.sample:hover b{color:var(--red)}.sample:hover>span{transform:translateY(-1.5px)}
+ .sample:has(input:focus-visible)>span{outline-width:2px;outline-offset:3px}
+ .motionGroup{border-top:1px solid var(--line)}
+ .effectLine{font-size:15px;border-bottom:1px solid var(--hair);padding:12px 0;cursor:pointer}
+ .effectLine span>small{display:block;font:400 13px/1.5 var(--ui);margin:3px 0 0;color:var(--slow);letter-spacing:0}
+ .effectLine input[type=checkbox]{appearance:none;-webkit-appearance:none;flex-shrink:0;background:rgba(var(--inkRGB),.24);width:38px;height:22px;display:flex;align-items:center;position:relative;border-radius:14px;margin:0;border:1px solid transparent;transition:background-color .22s}
+ .effectLine input:checked{background:var(--ink)}
+ .effectLine input:before{content:'';border-radius:50%;width:14px;height:14px;background:var(--paper);transform:translateX(3px);transition:transform .27s var(--ease)}
+ .effectLine input:checked:before{transform:translateX(19px)}
+ .effectLine:has(input:disabled){opacity:.55;cursor:default}.effectLine input:disabled{cursor:default}
+ .motionMessage,.paperError{font:400 13px/1.62 var(--ui);color:var(--slow);margin-top:12px}
+ .paperFoot{margin-top:15px}.paperFoot .applyPaper{padding:7px 22px;background:var(--ink);color:var(--paper);letter-spacing:.12em;position:relative;overflow:hidden}
+ .paperFoot .applyPaper:hover{background:var(--red)}.paperFoot .paperReset{font-size:14px;color:var(--slow)}
+ [data-turn="on"] #paperOptions{animation:openPaper .24s var(--ease);transform-origin:92% 0}
+ @keyframes openPaper{from{opacity:0;transform:translateY(-7px) scale(.982)}to{opacity:1;transform:none}}
+ @media(min-width:986px) and (max-width:1160px){
+  .mastline nav{gap:clamp(13px,1.65vw,21px)}.mastline nav a{font-size:15px}.mastline .brand{font-size:22px}
+  .mastline .paperMenu:before{margin-right:14px}
+ }
+ @media(max-width:985px){
+  .mastline{grid-template-columns:minmax(0,1fr) max-content;gap:14px 9px}
+  .mastline nav{grid-column:1/-1;grid-row:2;margin-left:0;width:100%}.mastline .paperMenu{grid-column:2;grid-row:1}
+  .paperMenu:before{display:none}
+ }
+ @media(max-width:801px){
+  header.m{display:grid;grid-template-columns:1fr auto}header.m .paperMenu{grid-column:2;grid-row:1}
+  header.m nav{margin:0;grid-row:2;grid-column:1/-1;display:flex;justify-content:space-between;width:100%}
+ }
+ @media(max-width:600px){
+  .paperKey{gap:6px;min-width:34px}.paperKey .dial{width:19px;height:19px}.keyLabel{font-size:14px}
+  .paperKey>i,.paperMenu:before{display:none}
+  #paperOptions{padding:16px 19px 14px;width:min(335px,88vw)}
+  .mastline{gap:13px 5px}.mastline .logo{gap:10px}
+  .mastline .brand small{font-size:11.5px;letter-spacing:0}.mastline .brand{font-size:clamp(18px,5.4vw,23px)}
+ }
+ @media(max-width:385px){
+  .mastline .brand,.mastline .logo{letter-spacing:.045em}
+  .mastline .brand small,body[data-view="read"] .mastline .brand small{font-size:10.5px}
+  .mastline .keyLabel{display:none}.paperMenu .paperKey{min-width:29px}
+  .mastline .paperMenu .dial{width:22px;height:22px}.mastline .paperMenu .paperKey>i{display:block}
+ }
+ @media(max-width:335px){
+  .mastline .brand,body[data-view="read"] .mastline .brand{font-size:18px}
+  .mastline .brand small,body[data-view="read"] .mastline .brand small{font-size:9.8px}
+  .mastline .logo{gap:8px}.sample>span{height:51px}.sample i{font-size:26px}.effectLine span>small{font-size:12px}
+ }
+}
+
+@media screen{
+ .hero .art:focus-visible{outline-offset:6px}
+ .hero .heroActions .primary,.primary,.paperFoot .applyPaper{
+  color:var(--paper);background-color:var(--ink);isolation:isolate;position:relative;overflow:hidden;
+  transition:transform .2s var(--ease),color .2s ease,background-color .24s ease,box-shadow .26s ease
+ }
+ .hero .heroActions .primary{padding:14px 25px;gap:26px}
+ .hero .heroActions .primary:hover,.hero .heroActions .primary:focus-visible,.primary:is(:hover,:focus-visible),.paperFoot .applyPaper:is(:hover,:focus-visible){
+  background:var(--ink);color:var(--paper);transform:translateY(-1.5px);box-shadow:0 7px 16px -10px rgba(var(--shadeRGB),.6)
+ }
+ .primary b,.arr,.fieldlink .num,.yearIndex small,.eTitle,.eno .num,.no{transition:transform .27s var(--ease),color .22s ease}
+ .primary b,.fieldlink .num,.yearIndex small,.eno .num{display:inline-block}
+ .primary:is(:hover,:focus-visible) b{transform:translateX(5px)}
+ :is(.tour li>a,.refJump,.textlink,.quiet,.external,.tinytext,.toPara):is(:hover,:focus-visible) .arr{transform:translate(2px,-2px)}
+ .primary:before,.applyPaper:before{content:'';position:absolute;pointer-events:none;inset:0;
+  background:linear-gradient(100deg,transparent 7%,rgba(var(--sheetRGB),.095) 39%,transparent 69%),var(--red);
+  z-index:-1;transform-origin:var(--enter,left) 50%;transform:scaleX(0);transition:transform .32s var(--ease)}
+ .primary:is(:hover,:focus-visible):before,.applyPaper:is(:hover,:focus-visible):before{transform:scaleX(1)}
+ [data-turn="on"] .lightPress:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle closest-corner at var(--hit-x,50%) var(--hit-y,50%),rgba(var(--sheetRGB),.42),transparent 125%);
+  animation:inkFromPoint .48s var(--ease) both;transform-origin:var(--hit-x,50%) var(--hit-y,50%)
+ }
+ #paperKey.lightPress:after{background:radial-gradient(closest-corner at var(--hit-x,50%) var(--hit-y,50%),var(--warm),transparent)}
+ @keyframes inkFromPoint{0%{transform:scale(.12);opacity:0}19%{opacity:1}100%{transform:scale(5);opacity:0}}
+ .paperMenu .applyPaper:active,.primary:active{transform:translateY(0) scale(.985)}
+ :is(.textlink,.sideLinks .quiet,.hero .heroActions .quiet,.bibTools .quiet,.nav a,.yearIndex,.fieldlink,.m nav a,.acts a,.toPara,.setting button,.eright a,.eright button,.readTop .quiet,.readTop .star,.filterHead a,.findBtn,.tour li>a,.toolItems a.swap,#footer a,#footer button){position:relative}
+ :is(.textlink,.sideLinks .quiet,.hero .heroActions .quiet,.bibTools .quiet,.nav a,.yearIndex,.fieldlink,.m nav a,.acts a,.toPara,.setting button,.eright a,.eright button,.readTop .quiet,.readTop .star,.filterHead a,.findBtn,.tour li>a,.toolItems a.swap,#footer a,#footer button,.mastline nav a:not(.on),.readtabs a:not(.on),.pairNav a:not(.on)):after{
+  content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;pointer-events:none;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .29s var(--ease)
+ }
+ .mastline nav a:not(.on):after,.pairNav a:not(.on):after{height:2px;bottom:-10px}
+ .readtabs a:not(.on):after{height:2px;bottom:0}
+ .fieldstrip .fieldlink:after{bottom:-6px}
+ :is(.readTop .quiet,.readTop .star,.findBtn,.setting button,.toPara,.m nav a,.acts a):after{bottom:-3px}
+ :is(.textlink,.sideLinks .quiet,.hero .heroActions .quiet,.bibTools .quiet,.nav a,.yearIndex,.fieldlink,.m nav a,.acts a,.toPara,.setting button,.eright a,.eright button,.readTop .quiet,.readTop .star,.filterHead a,.findBtn,.tour li>a,.toolItems a.swap,#footer a,#footer button,.mastline nav a:not(.on),.readtabs a:not(.on),.pairNav a:not(.on)):is(:hover,:focus-visible):after{
+  transform:scaleX(1);transform-origin:left
+ }
+ .mastline nav a.inkMove:after,.readtabs a.inkMove:after{transform-origin:left center;animation:guidedRule .32s var(--ease)}
+ @keyframes guidedRule{from{transform:translateX(var(--oldMarkX)) scaleX(var(--oldMarkScale));opacity:.68}to{transform:none;opacity:1}}
+ .mastline a.on,.m nav a:first-child{color:var(--red)}
+ .fieldlink:is(:hover,:focus-visible) .num{transform:translateY(-3px)}
+ .yearIndex,.tour li>a,.nav a,.entry,.body>section>article,.noteslist article,.flowRow{
+  background-image:linear-gradient(96deg,rgba(var(--inkRGB),.055),transparent 85%);
+  background-size:0 100%;background-repeat:no-repeat;background-position:left;
+  transition:background-size .33s var(--ease),border-color .24s ease,background-color .2s ease,color .2s ease
+ }
+ :is(.yearIndex,.tour li>a,.nav a,.entry,.body>section>article,.noteslist article,.flowRow):is(:focus-within,:hover){background-size:100% 100%}
+ .yearIndex:hover small{transform:translateX(-3px)}
+ .tour li>a>span:nth-child(2),.yearIndex .num{transition:transform .28s var(--ease)}
+ .yearIndex:hover .num,.tour li>a:hover>span:nth-child(2){transform:translateX(4px)}
+ .entry .eTitle,.body>section article .main h3{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .29s var(--ease),color .2s}
+ .entry .eTitle:is(:hover,:focus-visible),.body>section article .main:is(:hover,:focus-visible) h3{background-size:100% 1px}
+ .entry .eno:hover .num,.body>section article .main:hover .no{transform:translateX(3px)}
+ .search{position:relative;transition:background-color .25s,border-color .24s}
+ .search:after{content:'';position:absolute;bottom:-1px;height:2px;left:0;right:0;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .31s var(--ease)}
+ .search:focus-within{background-color:var(--warm)}.search:focus-within:after{transform:none}
+ .fontBtns button,.saveSpot,.matrixHit,.tinytext,.duMark,.pairCard{transition:background-color .18s,color .18s,transform .19s var(--ease)}
+ .matrixHit:active,.fontBtns button:active{transform:scale(.94)}
+ .readingTools:not(.pinned),.readingTools:not(.pinned):before{background:transparent}
+ .readingTools.pinned{box-shadow:0 12px 17px -18px rgba(14,34,27,.38)}
+ .progressbar i{transition:width .24s var(--ease)}
+ [data-turn="on"] .duoRow.isTarget:before,[data-turn="on"] .srow.isSel:before{animation:noteStrike .42s var(--ease)}
+ @keyframes noteStrike{from{opacity:.35}to{opacity:1}}
+ [data-turn="on"] dialog[open]{animation:sheetIn .28s var(--ease)}
+ [data-turn="on"] dialog[open]::backdrop{animation:shadeIn .22s ease}
+ @keyframes sheetIn{from{opacity:.12;transform:translateY(10px) scale(.986)}to{opacity:1;transform:none}}
+ @keyframes shadeIn{from{opacity:0}to{opacity:1}}
+ [data-turn="on"] #gloss:not([hidden]){animation:edgeNote .16s var(--ease)}
+ @keyframes edgeNote{from{opacity:.15;transform:translateY(3px)}to{opacity:1;transform:none}}
+ .nav a:hover{color:var(--red)}
+ .nav a:is(:hover,:focus-visible) span{transform:translateX(-3px)}
+ [data-view="directory"] .nav a span{transition:transform .23s var(--ease)}
+ [data-view="directory"] .body section:target header{border-color:var(--red)}
+ @media(max-width:985px){.mastline nav a:not(.on):after{bottom:0}}
+ @media(max-width:1100px){.hero .heroActions .primary{padding:12px 17px;gap:17px}}
+ @media(max-width:700px){.hero .heroActions .primary{padding:11px 17px;gap:18px}.search:after{height:1px}}
+ @media(max-width:434px){.hero .heroActions .primary{padding:11px 15px;gap:15px}}
+ @media(hover:none){:is(.yearIndex,.tour li>a,.entry,.nav a,.body>section>article,.noteslist article,.flowRow):not(:active){background-size:0 100%}}
+ [data-turn="off"] :is(button,a,summary,select,label,dialog,input,.sample,.paperMenu,.progressbar,#signal,.duoRow,.search,.mastline,.entry,.readtabs,.toolItems,.fieldstrip,.heroActions,.yearNav,.tour,.m,.nav,.body article,.fontBtns),
+ [data-turn="off"] :is(button,a,summary,select,label,.sample,.paperMenu,.progressbar,.duoRow,.search,.mastline,.entry,.readtabs,.toolItems,.fieldstrip,.heroActions,.yearNav,.tour,.m,.nav,.body article,.fontBtns) *{transition:none!important}
+ [data-turn="off"] body :is(a,button,label,input,.sample,.search,.duoRow,.inkMove,.progressbar,.star,.settings,.fontBtns,.paperMenu,.srow)::before,
+ [data-turn="off"] body :is(a,button,label,input,.sample,.search,.duoRow,.inkMove,.progressbar,.star,.settings,.fontBtns,.paperMenu,.srow)::after{transition:none!important;animation:none!important}
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+}
+@media print{
+ #daybreak,.riverLight,.paperMenu,.hero figure:after,.hero figure:before{display:none!important}
+ *,*::before,*::after{animation:none!important;transition:none!important}html,body{color-scheme:light}
+}
+
+
+@media screen{
+ .hero .heroCopy .kicker{width:max-content;max-width:100%}
+ .hero figcaption{
+  margin:7px .8% 0 0;gap:18px;white-space:nowrap;align-items:center;
+  font-size:15px;letter-spacing:.13em;line-height:1.5
+ }
+ .hero figcaption i{width:clamp(27px,3.3vw,53px);display:block;flex:0 1 auto}
+ .hero figcaption .sceneBar{display:flex;align-items:center;gap:clamp(10px,1.42vw,24px);font-size:14px;font-weight:500;color:var(--ink);letter-spacing:.075em}
+ .sceneBar button{position:relative;padding-block:7px 8px;line-height:1.52;min-width:33px}
+ .sceneBar button[aria-pressed=true]{color:var(--red)}
+ .sceneBar button:after{content:'';position:absolute;bottom:3px;left:4%;right:4%;height:1.5px;background:currentColor;transform:scaleX(0);transition:transform .26s var(--ease)}
+ .sceneBar button:is([aria-pressed=true],:hover,:focus-visible):after{transform:scaleX(1)}
+ .sceneBar button:not([aria-pressed=true]):hover:after{height:1px;opacity:.5}
+ #daybreak .passLight{opacity:0;position:absolute;left:0;top:0;width:min(61vw,1080px);aspect-ratio:1/.8;background:radial-gradient(ellipse closest-side,rgba(var(--glowRGB),.64),rgba(var(--glowRGB),.3) 44%,transparent 100%);transition:opacity .8s ease,transform 1.45s var(--ease)}
+ #daybreak.openAir .passLight.present{opacity:.82}
+ [data-tone="lamp"] #daybreak .passLight{background:radial-gradient(ellipse closest-side,rgba(125,100,64,.146),rgba(122,109,72,.072) 42%,transparent)}
+ [data-motion="still"] #daybreak .passLight,[data-light="off"] #daybreak .passLight{display:none}
+ [data-motion="still"] .paperMenu :is(.dial,.paperKey>i),[data-turn="off"] .paperMenu :is(.dial,.paperKey>i){transition:none!important}
+ .hero .art{outline-offset:6px}
+ @media(max-width:985px){
+  .hero figcaption{gap:12px;font-size:14px;margin-top:4px}
+  .hero figcaption .sceneBar{font-size:13px;gap:10px}
+  .hero figcaption i{width:27px}
+ }
+ @media(max-width:700px){
+  .hero figcaption{justify-content:space-between;gap:12px;margin:4px 3.2% 0 3.2%}
+  .hero figcaption i{width:auto;flex:auto}
+  .hero figcaption .sceneBar{gap:10px}
+  .sceneBar button{min-height:38px}
+  .hero{padding-bottom:17px}
+ }
+ @media(max-width:365px){
+  .hero figcaption{gap:9px;font-size:13px}.hero figcaption .sceneBar{font-size:13px;gap:5px}
+ }
+ @media(min-width:351px) and (max-width:385px){.mastline .keyLabel{display:inline}.mastline .paperMenu .paperKey>i{display:none}}
+ @media(any-pointer:coarse){
+  .paperKey{min-height:42px}
+ }
+}
+@media print{
+ [data-scene="mist"],[data-scene="lamp"],.sceneBar{display:none!important}
+}
+@media screen and (min-width:1069px) and (max-width:1439px){
+ .hero .heroCopy .kicker{gap:clamp(6px,2.5vw - 23px,13px);letter-spacing:clamp(.019em,.34vw - 3.73px,.075em)}
+ .hero .heroCopy .kicker .num{font-size:clamp(17px,1.15vw + 3.45px,20px);letter-spacing:clamp(.006em,.28vw - 3.23px,.04em)}
+ .hero .heroCopy .kicker i{width:clamp(9px,7.5vw - 81px,27px)}
+}
+@media screen and (min-width:1069px) and (max-width:1160px){.hero .heroCopy .kicker i{display:none}}
+
+@media screen{
+ .hero figure .art{aspect-ratio:1902/827;position:relative;display:block;mix-blend-mode:normal;line-height:0}
+ .hero figure .art img[data-scene]{display:block;position:absolute;inset:0;width:100%;height:auto;pointer-events:none;opacity:0;transition:none}
+ [data-tone="sun"] .hero figure .art img[data-scene="sun"],
+ [data-tone="lamp"] .hero figure .art img[data-scene="lamp"],
+ [data-tone="mist"] .hero figure .art img[data-scene="mist"]{opacity:1}
+ [data-tone="sun"] .hero figure .art{mix-blend-mode:multiply}
+ [data-tone="mist"] .hero figure .art img[data-scene="mist"]{filter:saturate(.70) brightness(1.068) contrast(1.07);mix-blend-mode:multiply}
+ [data-tone="mist"] .hero figure .art{mix-blend-mode:multiply}
+ [data-tone="mist"] .hero figure:after{background:radial-gradient(ellipse 46% 68% at 31% 36%,rgba(215,240,234,.34),transparent 95%)}
+ [data-tone="lamp"] .hero figure .art img[data-scene="lamp"]{filter:contrast(1.17) brightness(1.07) saturate(.89);mix-blend-mode:screen;
+   mask-image:linear-gradient(to right,transparent,#000 14%,#000 93%,transparent),linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent);mask-composite:intersect}
+ [data-tone="lamp"] .hero figure .art{mix-blend-mode:screen}
+ [data-tone="lamp"] .hero figure:before{background:radial-gradient(ellipse 24% 48% at 25% 29%,rgba(219,211,170,.17),transparent 92%)}
+ [data-tone="lamp"] .hero figure:after{opacity:.48;background:radial-gradient(ellipse 7.5% 18% at 44.4% 72.5%,rgba(255,175,72,.64),transparent 99%),radial-gradient(ellipse 11.5% 27% at 25% 15%,rgba(241,209,145,.24),transparent 100%)}
+ [data-tone="lamp"][data-motion="live"][data-light="on"] .hero figure:after{animation:lantern 4.5s ease-in-out infinite}
+ @keyframes lantern{0%,100%{opacity:.34}16%{opacity:.66}25%{opacity:.53}35%{opacity:.68}56%{opacity:.31}79%{opacity:.71}}
+ [data-tone="lamp"] #daybreak.openAir .nearBough{opacity:.31}
+ [data-tone="lamp"] #daybreak.openAir .farBough{opacity:.28}
+ [data-tone="lamp"] .lightWell{opacity:.64}
+ [data-tone="lamp"] .artPop img{filter:none}
+ [data-tone="lamp"] .artPop{background:#0c211a}
+ [data-turn="on"]:not(.printChange) .hero figure .art img[data-scene]{transition:opacity .47s var(--soft)}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.44s;animation-timing-function:var(--soft);mix-blend-mode:normal}
+ ::view-transition-old(root){animation-name:none}
+ ::view-transition-new(root){animation-name:inkChange}
+ ::view-transition{pointer-events:none}
+ @keyframes inkChange{from{opacity:0}to{opacity:1}}
+
+}
+/* 书页、书口与藏青色索引。外沿承接光影，字面不变形。 */
+@media screen {
+ html[data-tone] {
+  --folio-face:#fffaf0; --folio-rgb:255,250,240; --desk-rgb:220,212,190; --rim:rgba(255,254,242,.88);
+  --ledge:#153b33; --ledge-cold:#102e29; --ledge-text:#fff5de; --metal:#e6c288;
+  --shadow:37,41,30;--panel:rgba(var(--folio-rgb),.79);
+  --paper-edge:clamp(12px,2.18vw,39px);
+  --paper-shadow:0 15px 30px -15px rgba(var(--shadow),.27);
+  --small-shadow:0 5px 13px -6px rgba(var(--shadow),.28);
+  --print-serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;
+  --bodyfont:"Iowan Old Style","Baskerville",var(--print-serif);
+  --numeral:"Baskerville","Iowan Old Style","Times New Roman",serif;
+  --serif:var(--print-serif)
+ }
+ html[data-tone="mist"]{--desk-rgb:187,204,198;--folio-face:#f6fbf7;--folio-rgb:246,251,247;--rim:#fff;
+  --shadow:22,45,39;--ledge:#194441;--ledge-cold:#123532;--ledge-text:#f1f9ef;--metal:#dccea3}
+ html[data-tone="lamp"]{--desk-rgb:7,20,18;--folio-face:#203b34;--folio-rgb:31,57,50;--rim:rgba(230,241,202,.19);
+  --ledge:#0d2421;--ledge-cold:#091b19;--ledge-text:#f5e8ce;--metal:#efb88f;--shadow:0,8,6;
+  --paper-shadow:0 16px 35px -14px rgba(0,6,5,.66);--small-shadow:0 6px 13px -6px rgba(0,6,5,.6)}
+ #daybreak{background:radial-gradient(ellipse at 48% 24%,rgba(var(--sheetRGB),.74),transparent 83%),rgb(var(--desk-rgb))}
+ html[data-tone] #daybreak .lightWell{opacity:.55}
+ html[data-tone] #daybreak .eastWindow{filter:contrast(1.1)}
+ html[data-tone] #daybreak .nearBough{right:-3vw;top:-7vw}
+ html[data-tone] body[data-view="read"] .nearBough{right:-10vw;top:-11vw}
+ html[data-tone="lamp"] #daybreak .lightWell{opacity:.35}
+ #mast{position:relative;z-index:35}
+ /* 刊头和朱印 */
+ .mastline,body[data-view="directory"] .m{border-top:none;border-bottom:1px solid var(--line);padding-block:3px 20px}
+ .mastline .brand{letter-spacing:.1em;line-height:1.16}
+ .mastline .brand small{letter-spacing:.045em;font-size:14px;margin-top:6px}
+ .mastline .logo{gap:15px}
+ .mastline .logo .seal,.m .logo>b{
+   border-radius:1px 2px 2px 1px;outline:1px solid currentColor;outline-offset:-3px;
+   padding:7px 7px 6px 8px;text-align:center;line-height:1.04;letter-spacing:0;
+   box-shadow:0 1px 0 var(--rim);transform:rotate(-1.1deg)
+ }
+ .mastline nav a,.m nav a{font-weight:500;letter-spacing:.04em}
+ .mastline nav a.on{font-weight:650}
+ .mastline nav a.on:after{bottom:-10px}
+ .mastline .paperKey,.m .paperKey{font-weight:600}
+ .mastline .paperKey .dial,.m .paperKey .dial{box-shadow:0 1px 1px var(--rim)}
+ .mastline .brand,.hero h1,.pageHead h1,.readTitle h1,.folio h1{text-shadow:0 1px 0 rgba(var(--folio-rgb),.58)}
+ /* 共用纸面。用浑厚的衬底和明亮的书口区分层级。 */
+ :where(.hero,.chronicle,.catalogue #results,.matrix,.rbody,.aboutBody,.set .body,.guideBody,.duet,.noteslist,.supplement){
+   position:relative;isolation:isolate;min-width:0
+ }
+ :where(.hero,.chronicle,.catalogue #results,.matrix,.rbody,.aboutBody,.set .body,.guideBody,.duet,.noteslist,.supplement)::before{
+   content:"";position:absolute;inset:0 calc(-1 * var(--paper-edge));pointer-events:none;z-index:-1;
+   background:linear-gradient(117deg,rgba(var(--folio-rgb),.34),transparent 51%),var(--panel);
+   border:1px solid rgba(var(--inkRGB),.13);border-top-color:var(--rim);
+   box-shadow:var(--paper-shadow);border-radius:3px
+ }
+ :where(.hero,.matrix,.rbody,.aboutBody,.set .body,.duet,.noteslist,.chronicle,.guideBody,#results,.supplement):after{
+   content:"";position:absolute;left:calc(5px - var(--paper-edge));right:calc(5px - var(--paper-edge));bottom:-4px;height:4px;
+   z-index:-2;background:linear-gradient(0deg,rgba(var(--inkRGB),.28) 0 1px,rgba(var(--folio-rgb),.86) 1px 3px,rgba(var(--inkRGB),.26) 3px);
+   border-radius:0 0 2px 2px;pointer-events:none
+ }
+ .hero{margin-top:clamp(22px,2vw,34px);padding-block:clamp(38px,3.2vw,62px) clamp(65px,5.7vw,99px)}
+ .hero:before{
+   background:
+    linear-gradient(90deg,rgba(var(--shadow),.055),transparent 1%,var(--rim) 1.06%,rgba(var(--shadow),.03) 1.2%,transparent 1.8%),
+    radial-gradient(ellipse at var(--glint-x,54%) var(--glint-y,51%),rgba(var(--folio-rgb),.48),transparent 67%),
+    linear-gradient(120deg,rgba(var(--folio-rgb),.77),rgba(var(--folio-rgb),.43) 82%,rgba(var(--folio-rgb),.61));
+ }
+ [data-tone="lamp"] .hero:before{background:radial-gradient(ellipse at var(--glint-x,54%) var(--glint-y,47%),rgba(64,83,63,.29),transparent 68%),linear-gradient(110deg,rgba(var(--folio-rgb),.84),rgba(var(--folio-rgb),.43))}
+ .heroCopy{padding-left:clamp(12px,1.1vw,24px)}
+ .hero .heroCopy h1{letter-spacing:.062em;font-size:clamp(60px,5.36vw,98px);line-height:1.14;margin:23px 0 21px}
+ .hero .heroCopy h1 span{margin-left:.46em;letter-spacing:.085em}
+ .heroCopy>p{letter-spacing:.056em;font-weight:500;line-height:1.72}
+ .hero .heroActions{gap:25px;margin-top:clamp(19px,1.7vw,33px)}
+ .hero .heroActions .primary,.paperFoot .applyPaper{
+    border-radius:2px;box-shadow:0 4px 8px -3px rgba(var(--shadow),.34);
+    font-weight:550;letter-spacing:.1em
+ }
+ .hero .heroActions .primary b{font-family:var(--numeral)}
+ .hero .heroCopy .kicker{gap:clamp(6px,.72vw,13px);letter-spacing:.045em}
+ .hero .heroCopy .kicker i{width:clamp(12px,1.27vw,23px)}
+ .hero .heroCopy .kicker .num{font-size:clamp(16px,1.28vw,21px);letter-spacing:.03em}
+ .hero figure{margin-left:-1.5%;width:101%;margin-top:1.6%}
+ .hero figcaption{font-size:15px;gap:16px;margin-top:5px}
+ .hero .sceneBar{border-bottom:1px solid var(--hair)}
+ .hero figcaption .sceneBar button{padding-bottom:6px;letter-spacing:.12em}
+ .hero .sceneBar button:after{bottom:-1px;height:2px}
+ .hero .sceneBar button[aria-pressed=true]{font-weight:650}
+ .hero figure .art,.hero figure .art img{overflow:visible}
+ .hero .heroActions .quiet{font-weight:550;padding-bottom:2px}
+ /* 深色书签浮在两张纸之间。 */
+ .fieldstrip,.read .readtabs,.shelfstrip{
+  color:var(--ledge-text);background:
+    radial-gradient(ellipse 40% 170% at var(--wash-x,24%) -15%,rgba(250,248,215,.115),transparent),
+    linear-gradient(104deg,var(--ledge),var(--ledge-cold));
+  border-top:1px solid rgba(255,253,233,.39);border-bottom:1px solid rgba(5,34,27,.41);
+  position:relative;z-index:3;box-shadow:0 12px 22px -10px rgba(var(--shadow),.45);border-radius:3px
+ }
+ .front .fieldstrip{
+   padding:0 clamp(18px,2.25vw,40px);margin:clamp(-50px,-2.75vw,-32px) .6% 0;min-height:clamp(69px,5.3vw,91px);
+   flex-wrap:wrap;justify-content:space-between;align-items:stretch;column-gap:12px;row-gap:0
+ }
+ .front .fieldlink{
+   color:var(--ledge-text);gap:clamp(7px,.74vw,14px);padding:19px 0;
+   align-items:center;justify-content:center;letter-spacing:.09em;font-weight:600;line-height:1.3
+ }
+ .fieldstrip .fieldlink .num{color:var(--metal);font-weight:400;font-size:1.08em;letter-spacing:.017em}
+ .fieldstrip .fieldlink:after{bottom:0;background:var(--metal);height:2px}
+ .front .fieldlink:is(:hover,:focus-visible){color:var(--metal)}
+ .front .fieldlink:focus-visible,.read .readtabs a:focus-visible{outline-color:var(--metal);outline-offset:1px}
+ .front .fieldlink:hover .num{color:var(--ledge-text)}
+ .front .chronicle{
+  margin-top:clamp(-48px,-2.63vw,-31px);padding:clamp(85px,6.2vw,114px) 2% clamp(35px,3vw,61px);
+  grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:9%
+ }
+ .front .chronicle:before{background:
+  linear-gradient(90deg,rgba(var(--inkRGB),.052) 0 42.28%,rgba(var(--inkRGB),.17) 42.36%,rgba(var(--inkRGB),.052) 42.65%,transparent 44.4%),
+  linear-gradient(110deg,rgba(var(--folio-rgb),.86),rgba(var(--folio-rgb),.68))}
+ .chronicle .kicker{font-size:16px;letter-spacing:.14em;font-family:var(--serif);font-weight:700;color:var(--ink)}
+ .chronicle .kicker .num{color:var(--red);font-size:21px;font-weight:400}
+ .chronicle .kicker i{color:var(--red)}
+ .front .yearNav{gap:0 10%;margin-top:18px}
+ .yearNav .yearIndex{padding-block:15px 14px}
+ .yearNav .yearIndex .num{letter-spacing:0;font-size:clamp(24px,2.15vw,34px)}
+ .tour .arr{font-weight:300;font-family:var(--ui)}
+ .tour b{letter-spacing:.035em;line-height:1.42}
+ .tour small{color:var(--slow);line-height:1.55}
+ .tour li>a{padding-block:20px}
+ .front .homeTail{border-top:none;padding-top:46px}
+ .homeTail h2{font-size:clamp(26px,2vw,33px)}
+}
+@media screen{
+ /* 目录的筛选留在外层，回应当前条件的篇目在纸面上。 */
+ .pageHead{padding-block:clamp(33px,3vw,56px) clamp(26px,2.4vw,41px)}
+ .pageHead h1,.folio h1{letter-spacing:.075em;line-height:1.26}
+ .pageHead p,.folio p{letter-spacing:.035em}
+ .catTop{border-radius:3px;border:1px solid var(--hair);border-top-color:var(--rim);padding:1px 1.6%;
+  box-shadow:var(--small-shadow);background:var(--panel);isolation:isolate;position:relative}
+ .catTop .search{border:none}
+ .catTop:focus-within{outline:1px solid var(--red);outline-offset:1px}
+ .filters{border:none;padding-right:10px}
+ .filters .filterHead{padding-bottom:12px;border-bottom:1px solid var(--line)}
+ .filters .filterHead h2{font-size:23px;letter-spacing:.08em}
+ .filters legend{font-weight:600;letter-spacing:.07em}
+ .filters select{font-size:15px;font-weight:500}
+ .catalogue{gap:5%;padding-top:clamp(28px,2.3vw,41px)}
+ .catalogue #results,.set .body{padding-top:clamp(20px,1.65vw,31px);padding-bottom:25px}
+ .catalogue #results:before,.set .body:before{background:
+   linear-gradient(90deg,rgba(var(--shadow),.041),transparent 2%,rgba(var(--folio-rgb),.16) 77%,transparent),var(--panel)}
+ .entries{border-top:1px solid var(--line)}
+ .entry .eby .eauthor{font-family:var(--ui);font-size:15px;letter-spacing:.08em;font-weight:500}
+ .entry .ereason{font:500 18px/1.75 var(--print-serif);letter-spacing:.03em}
+ .entry h3{font-size:clamp(24px,1.92vw,32px);font-weight:800;line-height:1.43;letter-spacing:.024em}
+ .entry .eno .num{font-weight:400;letter-spacing:0}
+ .entry .eright>.num{font-size:19px;letter-spacing:.02em}
+ .entry .einfo,.entry .einfo a{letter-spacing:.07em}
+ .entry .einfo .fieldlab{color:var(--red)}
+ .catalogue .entry:last-child{border-bottom:0}
+ .entry .eright{padding-left:8px}
+ .set aside{border-right:none;padding-right:2%}
+ .set .body .main h3{font-weight:800;letter-spacing:.035em}
+ .set .body .acts a.key{color:var(--red);border-bottom-color:currentColor}
+ .set .body section header{border-bottom:1px solid var(--line)}
+ .set .body section:last-child{margin-bottom:3px}
+ .matrix,.aboutBody,.guideBody,.duet,.noteslist,.supplement{padding-top:clamp(19px,2vw,36px);padding-bottom:clamp(19px,2vw,36px)}
+ .scrollmatrix{margin-bottom:0;border-radius:2px;scrollbar-color:var(--line) transparent}
+ .scrollmatrix thead :is(th,td){background:var(--ledge);color:var(--ledge-text);letter-spacing:.06em}
+ .scrollmatrix :is(td,th) .matrixHit:is(:hover,:focus-visible){background-color:var(--warm);color:var(--red)}
+ .pairNav{flex-wrap:wrap}
+ .pairList,.pcontrols{position:relative}
+ .pairList .pairCard{background:var(--panel);border:1px solid var(--hair);border-top-color:var(--rim);padding:clamp(15px,2vw,31px);border-radius:2px;box-shadow:var(--small-shadow)}
+ .pairList .pairCard:hover{border-top-color:var(--red)}
+ .shelfstrip{padding-inline:1.8%}
+ .shelfstrip a,.shelfstrip a span.num{color:var(--ledge-text)}
+ .shelfstrip a:is(:hover,:focus-visible),.shelfstrip a:hover span.num{color:var(--metal)}
+ .noteslist,.guideBody,.aboutBody,.duet,.matrix,.set .body,.rbody{min-width:0}
+ .t-overview,.t-links,.t-p,.t-related,.t-source,.t-chart{padding-block:1px}
+ .noteslist article:last-child,.supplement article:last-child{border-bottom:none}
+ .read .readTitle{padding-top:10px;padding-bottom:27px}
+ .read .readTitle em{letter-spacing:-.03em;font-weight:400}
+ .read .readTitle h1{letter-spacing:.04em;font-size:clamp(31px,2.75vw,50px);line-height:1.44;font-weight:800}
+ .read .readTop{padding-top:22px}
+ .read .byline{letter-spacing:.025em}
+ .read .readtabs{
+   overflow:visible;margin-inline:calc(-1 * var(--paper-edge));padding-inline:var(--paper-edge);
+   padding-block:0;min-height:55px;gap:clamp(6px,1.4vw,30px);border-radius:3px 3px 0 0;box-shadow:var(--small-shadow)
+ }
+ .read .readtabs>a{letter-spacing:.05em;padding:15px 0;line-height:1.55;color:var(--ledge-text);font-size:16px}
+ .read .readtabs a.on{color:var(--metal);font-weight:650}
+ .read .readtabs a:after{background:var(--metal)}
+ .read .readtabs .on:after{height:2px}
+ .read .readtabs a:hover,.read .readtabs button:hover{color:var(--metal)}
+ .readtabs .fontBtns button{color:var(--ledge-text)}
+ .read .rbody{display:flow-root;margin-bottom:28px;padding-bottom:24px}
+ .read .rbody:before{background:linear-gradient(117deg,rgba(var(--folio-rgb),.28),transparent 44%),rgba(var(--folio-rgb),.89);border-radius:0 0 3px 3px}
+ .read .readingTools{border-bottom:1px solid var(--hair);margin-bottom:7px}
+ .read .readingTools:before{inset:0 calc(-1 * var(--paper-edge) + 1px);background:
+   linear-gradient(180deg,rgba(var(--shadow),.039),transparent 10px),linear-gradient(104deg,var(--paper),var(--folio-face))}
+ .read .readingTools.pinned:before{box-shadow:0 8px 17px -10px rgba(var(--shadow),.36)}
+ .read .readingTools.pinned{box-shadow:none}
+ .read .spreadText{max-width:1288px}
+ .read .paraBar{background:linear-gradient(92deg,rgba(var(--inkRGB),.065),rgba(var(--inkRGB),.024));position:relative;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--hair)}
+ .read .doubleBlock:first-child .paraBar{padding-top:12px;border-top:1px solid var(--line)}
+ .read .pCode{padding-left:6px}
+ .read .paraBar .toPara{padding-right:9px}
+ .read .duoRow .readingNote b{font-weight:600}
+ .read .readingNote .explain{line-height:1.74;letter-spacing:.024em}
+ .read .verbatim,.read .prosePara{font-weight:500;line-height:1.74;letter-spacing:.028em}
+ .read .readingNote .support{color:var(--ink)}
+ .read .ordinal .snum .num{font-style:italic;letter-spacing:0}
+ .read .ordinal .snum{padding-left:7px}
+ .read .duoRow:before{inset:0 -6px 0 -6px}
+ .read .proseText{width:min(82%,31em)}
+ .read .proseText .prosePara{letter-spacing:.029em}
+ .read .rbody .chartGuide{background:var(--wash);padding-block:10px}
+ .read .rbody .sheet{padding-inline:0}
+ .read .t-chart .cLeadLine,.read .rIntro{letter-spacing:.018em}
+ .read .rbody .support:not([open]) summary{color:var(--slow)}
+ .read .rbody .support summary:hover{color:var(--red)}
+ .read .t-related .pairCard{box-shadow:none;border-color:var(--hair);background:rgba(var(--sheetRGB),.6)}
+ .read .rbody .duoRow.isTarget:before,.read .rbody .duoRow.chosenHit:before{background:rgba(var(--sealRGB),.086)}
+ .read .t-prose .proseBlock{margin-block:1.1em}
+ .read .t-prose .r-meta{line-height:1.75}
+ .read .t-prose .proseRef{color:var(--red);font-style:italic}
+ .read .t-source .bib{padding-bottom:5px}
+ .read .nextBook{padding-top:22px}
+ .read .t-duo .duoRow:is(:focus-within,:hover):not(.isTarget):not(.chosenHit):before{background:rgba(var(--inkRGB),.035)}
+ html[data-tone] #paperOptions{box-shadow:0 23px 59px -13px rgba(var(--shadow),.38);border-radius:2px;background:var(--folio-face)}
+ .paperMenu .paperTones{gap:15px}
+ .paperMenu .sample>span{box-shadow:0 4px 7px -4px rgba(var(--shadow),.34)}
+ .paperMenu .sample b{font-weight:500;letter-spacing:.08em}
+ html[data-tone] dialog{background:var(--folio-face);color:var(--ink);border-radius:2px}
+ html[data-tone] dialog.artPop{background:var(--paper)}
+}
+@media screen and (min-width:986px){
+ .read .t-duo .duoRow:after{
+   right:calc(-1 * var(--paper-edge) + 1px);border-left:1px solid rgba(var(--inkRGB),.09);
+   width:auto;background:linear-gradient(90deg,rgba(var(--shadow),.055),transparent 10px),rgba(var(--inkRGB),.027);pointer-events:none}
+ .read .t-duo .paraBar{padding-right:12px}
+ .read .t-duo .duoRow .readingNote{padding-right:10px}
+ .read .t-duo .support>div{padding-right:0}
+ .set .body section h2{font-size:29px;font-weight:600}
+ .read .rbody .duoRow:is(.isTarget,.chosenHit):after{background:none}
+}
+@media screen and (min-width:1180px){
+ .read .readtabs>a{letter-spacing:.068em;font-size:17px}
+ .entry .eTitle{letter-spacing:.04em}
+ .read .rbody .sheet{margin-bottom:8px}
+}
+/* 题名、原句、引读、注语、分项数字分别取字。只调用本机可用字体。 */
+:root,html[data-tone]{
+ --latin:"Times New Roman","Times","Liberation Serif",serif;
+ --bodyfont:"Times New Roman","Times","Liberation Serif","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+ --caption:"Times New Roman","Times","Kaiti SC","STKaiti","KaiTi","BiauKai","Songti SC","STSong","SimSun",serif;
+ --notes:"Times New Roman","Times","Liberation Serif","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --display:"Bodoni 72","Didot","Baskerville","Palatino Linotype","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif
+}
+body :is(.verbatim,.prosePara,.proseSent,.paraText,.wholePara,.pairQuote blockquote,.evTie blockquote,.selection .exact,.quotation,.excerpt,.original,.guideList p,.essay p,#gloss p,.paragraph,.srow .sentence,.sentenceText,.bib dd,.compareNote p,.pairSide blockquote,.noteslist article p,.flowRow p,.homeTail p,.rIntro p,.cLeadLine p,.read .rbody .verbatim,.read .rbody .prosePara,.read .rbody .proseSent){font-family:var(--bodyfont)}
+body :is(.readingNote .explain,.readingNote .role,.support p,.byline,.r-meta,.r-cap,.r-cap p,.explain,.srow .comment,.paraBar,.cpnote,.anal,.staticNote,.pairQuote p,.pSummary p,.pairPara p,.proof p,.resultFragment span,.sidebar p,.pSummary h3,.panel p,.bib p,.pageHead p,.pairSide p){font-family:var(--notes)}
+body :is(.hero .heroCopy h1,.read .readTitle h1,.pageHead h1,.entry h3,.folio h1,.sectionHead h2,.pairSide h2,.origH,.eTitle,.main h3,.r-head,.r-sub,.plateName h1,.staticArticle h1){font-family:var(--display)}
+body :is(.heroCopy>p,.hero figcaption,.hero figcaption .sceneBar,.hero .heroActions .quiet,.chronicle .kicker,.entry .ereason,.tour small,.proseLead,.r-meta+.r-cap,.leadBlock .prosePara,.guideBody aside>p,.annotate,.pairIntro,.inputlead){font-family:var(--caption)}
+@media screen{
+ .mastline .brand small{font-family:"Baskerville","Cochin","Palatino Linotype","Times New Roman",serif;letter-spacing:.035em;font-style:italic}
+ .hero .heroCopy>p{font-size:clamp(19px,1.48vw,24px);line-height:1.63;letter-spacing:.026em;font-weight:400;color:var(--ink)}
+ .hero .heroActions .quiet{font-size:18px;letter-spacing:.058em;font-weight:550}
+ .hero figcaption{font-size:17px;letter-spacing:.1em}
+ .hero figcaption .sceneBar{font-size:16px;font-weight:500}
+ .hero figcaption .sceneBar button[aria-pressed=true]{font-weight:700}
+ .chronicle .kicker{font-size:20px;letter-spacing:.08em}
+ .chronicle .kicker .num{font-size:23px}
+ .tour small{font-size:18px;line-height:1.54}
+ .entry .ereason{font-size:19px;line-height:1.62}
+ .hero .heroCopy .kicker,.hero h1,.readTitle h1{text-wrap:balance;overflow-wrap:anywhere}
+ .mastline .logo{min-width:0}
+ .hero .heroCopy .kicker{white-space:normal;text-wrap:pretty;align-items:center;max-width:100%}
+ .hero .heroCopy .kicker .num{white-space:nowrap;flex-shrink:0}
+ .hero .heroCopy .kicker i{flex-shrink:0}
+ .hero .heroCopy,.hero figure{min-width:0}
+ .mastline .brand,.hero .heroCopy h1,.tour b,.read .readTitle h1{font-kerning:normal}
+}
+@media screen and (max-width:1300px){
+ .hero .heroCopy .kicker{gap:7px;font-size:13px;letter-spacing:.025em}
+ .hero .heroCopy .kicker .num{font-size:17px;letter-spacing:.014em}
+ .mastline nav a,.m nav a{letter-spacing:.012em}
+ .read .readtabs>a{letter-spacing:.025em;font-size:16px}
+}
+@media screen and (max-width:1190px){
+ .hero .heroCopy .kicker i{width:10px}
+ .mastline .brand small{font-size:12px;letter-spacing:.016em}
+ .mastline .logo{gap:10px}
+ .hero .heroCopy h1{font-size:clamp(44px,5.65vw,67px)}
+ .hero .heroCopy>p{font-size:clamp(17px,1.68vw,20px)}
+ .hero .heroActions{gap:18px}
+ .front .fieldlink{font-size:clamp(16px,1.59vw,19px);gap:6px;letter-spacing:.028em}
+ .read .readtabs>a{font-size:15px}
+ .hero figcaption{gap:12px;font-size:15px}
+ .hero figcaption .sceneBar{font-size:15px}
+ .read .readtabs{gap:11px;min-height:47px}
+ .read .readtabs>a{padding:13px 0}
+ .read .rbody .readingTools{font-size:15px}
+}
+@media screen and (max-width:985px){
+ .mastline{padding-bottom:11px}
+ .mastline nav a.on:after{bottom:-1px}
+ .mastline .brand small{font-size:13px}
+ .hero .heroCopy h1{font-size:clamp(40px,5.72vw,56px);line-height:1.19;margin:17px 0}
+ .hero .heroCopy .kicker{font-size:12px;letter-spacing:0;gap:6px}
+ .hero .heroCopy .kicker i{display:none}
+ .hero .heroCopy .kicker .num{font-size:15px}
+ .hero .heroCopy>p{font-size:17px}
+ .hero .heroActions .quiet{font-size:16px}
+ .front .fieldstrip{display:flex;min-height:0;flex-wrap:wrap;gap:0 10px;padding:4px 13px;margin-inline:0}
+ .front .fieldlink{font-size:16px;padding-block:16px}
+ .front .chronicle{padding-top:71px}
+ .chronicle .kicker{font-size:18px}
+ .yearNav .yearIndex{gap:5px}.yearNav .yearIndex .num{font-size:23px}
+ .read .readtabs{gap:8px}
+ .read .readtabs>a{font-size:14px;letter-spacing:0}
+ .read .readTitle h1{font-size:clamp(29px,3.45vw,36px);letter-spacing:.03em}
+ .entry .eright{padding-left:0}
+ .entry h3{font-size:22px}
+ .entry .ereason,.tour small{font-size:17px}
+ .entry .eby .eauthor{font-size:14px}
+ .read .readtabs .fontBtns{gap:4px}
+ .read .readtabs .fontBtns button{font-size:15px;padding-inline:2px}
+ .catalogue .filters{padding-right:6px}
+ .catalogue #results,.set .body{padding-top:16px;padding-bottom:16px}
+}
+@media screen and (max-width:805px){
+ .front .chronicle{display:block;padding:70px 2% 18px}
+ .front .chronicle:before{background:rgba(var(--folio-rgb),.77)}
+ .front .chronicle .doorLead{border-bottom:1px solid var(--line);padding-bottom:23px}
+ .front .chronicle .tour{margin-top:23px}
+ .front .fieldstrip{justify-content:center;gap:0 18px;padding:8px 14px}
+ .front .fieldlink{padding:9px 0;font-size:16px;line-height:1.45}
+ .hero .heroActions{gap:14px}
+ .hero .heroActions .quiet{font-size:15px}
+ .hero .heroCopy>p{font-size:16px}
+ .hero .heroCopy{padding-left:7px}
+ .hero figcaption{font-size:14px;letter-spacing:.06em;gap:9px}
+ .hero figcaption .sceneBar{font-size:15px;gap:6px}
+ .catTop{padding-inline:13px}
+ .catTop .search{gap:14px}
+ .catalogue{padding-top:19px}
+ .set .body{padding-top:20px}
+ .catalogue .filters.unfold{background:rgba(var(--folio-rgb),.65);padding:16px}
+ .read .readtabs>a{font-size:13px}
+ .read .readtabs{gap:5px}
+}
+@media screen and (max-width:700px){
+ html[data-tone]{--paper-edge:clamp(9px,2.9vw,17px)}
+ #mast{padding-top:14px}
+ .mastline,.m{gap:12px 7px;padding-bottom:6px}
+ .mastline .logo,.m .logo{gap:10px}
+ .mastline .logo .seal,.m .logo>b{font-size:16px;padding:6px 6px 5px}
+ .mastline .brand,.m .logo{font-size:clamp(18px,5.2vw,23px);letter-spacing:.055em}
+ .mastline .brand small{font-size:clamp(10px,2.9vw,12.5px);margin-top:4px;letter-spacing:0}
+ .mastline nav a,.m nav a{font-size:14px;letter-spacing:0}
+ .mastline nav{gap:7px}
+ .hero{margin-top:16px;gap:19px;padding:27px 0 47px}
+ .hero .heroCopy{padding-left:3%;padding-right:1%}
+ .hero .heroCopy h1{font-size:clamp(42px,13.4vw,67px);letter-spacing:.055em;margin:15px 0;line-height:1.17}
+ .hero .heroCopy h1 span{letter-spacing:.062em;margin-left:.59em}
+ .hero .heroCopy .kicker{font-size:clamp(11px,3.24vw,14px);gap:8px}
+ .hero .heroCopy .kicker .num{font-size:clamp(14px,4.1vw,18px)}
+ .hero .heroCopy>p{font-size:clamp(16px,4.68vw,20px);line-height:1.56}
+ .hero .heroActions{margin-top:15px;gap:20px}
+ .hero .heroActions .quiet{font-size:16px}
+ .hero figure{width:100%;margin:0}
+ .hero figcaption{margin:3px 1% 0 2%;gap:12px;letter-spacing:.08em}
+ .hero figcaption i{flex:1 0 10px}
+ .hero figcaption .sceneBar{gap:10px}
+ .front .fieldstrip{
+   display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 13px;gap:0 11px;margin:-26px 0 0
+ }
+ .front .fieldlink{min-height:38px;padding:5px 0;font-size:clamp(14px,3.78vw,17px);gap:4px;letter-spacing:.04em}
+ .front .fieldlink .num{font-size:1.13em}
+ .front .chronicle{margin-top:-45px;padding-top:76px}
+ .front .yearNav{margin-top:8px;column-gap:11%}
+ .yearNav .yearIndex{padding-block:10px}
+ .chronicle .kicker{font-size:17px}
+ .chronicle .kicker .num{font-size:20px}
+ .front .tour b{font-size:20px}
+ .front .tour li>a{grid-template-columns:29px minmax(0,1fr) auto;gap:5px;padding:15px 0}
+ .front .tour li .num{font-size:21px}.front .tour small{font-size:16px}
+ .read .readTop{padding-block:15px 7px}.read .readTitle{padding:10px 0 18px}
+ .read .readTitle h1{font-size:clamp(23px,6.35vw,31px);line-height:1.38;letter-spacing:.033em}
+ .read .readTitle em{font-size:clamp(32px,9vw,52px)}
+ .read .readtabs{min-height:0;padding-block:5px;gap:0 5px}
+ .read .readtabs>a{font-size:14px;padding-block:9px;letter-spacing:0}
+ .read .readtabs .fontBtns{gap:14px;min-height:36px;border-top:1px solid rgba(254,246,217,.24);margin-top:6px}
+ .read .readtabs .fontBtns button{font-size:17px;padding:5px 17px}
+ .read .rbody{padding-bottom:11px}
+ .read .spreadText{padding-inline:1px}
+ .read .paraBar{padding-inline:4px}
+ .read .pCode{padding-left:0}
+ .read .paraBar .toPara{padding-right:0}
+ .read .ordinal .snum{padding-left:1px}
+ .read .readingNote{margin-top:8px;border-left:1.5px solid rgba(var(--sealRGB),.37);padding:0 4px 0 11px}
+ .read .readingNote .explain{font-size:calc(var(--type) - 1px);line-height:1.68}
+ .read .verbatim,.read .prosePara{letter-spacing:.018em;line-height:1.73}
+ .read .proseText{width:auto}
+ .read .rbody .duoRow:before{inset-inline:-5px}
+ .catalogue #results{padding:15px 3px 17px}
+ .entry .ereason{font-size:17px;line-height:1.67}
+ .pageHead{padding:24px 0 22px;gap:14px}
+ .pageHead h1{letter-spacing:.048em}
+ .catTop{gap:12px}
+ .catTop .search{gap:8px}
+ .entry .eby .eauthor{font-size:15px}
+ .entry h3{font-size:21px}
+ .entry .einfo,.entry .einfo a{letter-spacing:0}
+ .entry .eright>.num{font-size:17px}
+ .entry.slim h3{font-size:19px}
+ .read .t-prose .proseRef{left:0;top:.16em}
+ .shelfstrip{flex-wrap:wrap;gap:9px 20px;padding:12px 14px}
+}
+@media screen and (max-width:389px){
+ .mastline .brand,.m .logo{font-size:18px;letter-spacing:.035em}
+ .mastline .brand small,body[data-view="read"] .mastline .brand small{font-size:10px;letter-spacing:0}
+ .mastline nav a,.m nav a{font-size:13px}
+ .mastline .logo .seal,.m .logo>b{font-size:15px}
+ .mastline nav{column-gap:3px}
+ .read .readtabs{column-gap:0}
+ .read .readtabs>a{font-size:13px;letter-spacing:-.02em}
+ .front .fieldstrip{column-gap:10px;padding-inline:12px}
+ .front .fieldlink{font-size:14px;gap:4px}
+ .hero .heroActions{gap:14px}
+ .hero figcaption .sceneBar{gap:6px}
+ .catTop{padding-inline:8px}
+ .entry h3{font-size:20px}
+}
+@media screen and (max-width:350px){
+ .mastline .brand small,.mastline .brand,.m .logo{letter-spacing:0}
+ .mastline .logo,.m .logo{gap:7px}
+ .hero .heroCopy .kicker{font-size:11px;letter-spacing:0;gap:5px}
+ .hero .heroActions .quiet{font-size:15px}
+ .hero .heroCopy>p{font-size:16px}
+ .hero .heroCopy h1{font-size:41px}
+ .read .readtabs>a{font-size:13px}
+ .read .readTitle h1{font-size:22px}
+ .read .readingNote{padding-left:8px}
+ .read .readingNote b{letter-spacing:.02em}
+ .read .rbody .paraBar .pCode{gap:2px}
+ .catTop .search span{font-size:16px}
+}
+@media screen{
+ .read .t-duo .pSummary p{font-family:var(--notes);letter-spacing:.012em}
+ .read .t-duo .pSummary h3{font-family:var(--notes);font-weight:650;letter-spacing:.04em}
+ .read .t-links .relationBox p,.read .t-p .inEv,.read .pnote,.rbody .flowRow p,.bibTools p,body .flowRow .tiny,#gloss small,dialog p,.aboutBody p,.pairIntro p,.entry p,.read .support p{font-family:var(--notes)}
+ .read .t-p .foreign,.read .t-p .fullPara p,.read .t-p .fullPara a,.essay p,.quote .quotation,.compareNote p,body .guideList p,.read .rbody .cLeadLine p,.t-overview .rIntro p{font-family:var(--bodyfont)}
+ .entry p.ereason,.leadBlock .readingNote b,body .leadBlock :is(.verbatim,.proseSent),.rbody .leadname,.rbody .proseLead,.rbody .r-meta,.byline b{font-family:var(--caption)}
+ .rbody .r-meta{font-size:17px;letter-spacing:.024em}
+ .read .leadBlock .verbatim{font-weight:400;line-height:1.67}
+ .mastline .paperMenu{isolation:isolate}
+ .hero .heroActions .primary:focus-visible,.read .readtabs>button:focus-visible,.read .readtabs button:focus-visible,.shelfstrip a:focus-visible{outline-color:var(--metal)}
+ .fieldstrip,.read .readtabs,.shelfstrip{isolation:isolate;background:linear-gradient(116deg,var(--ledge),var(--ledge-cold))}
+ .fieldstrip:before,.read .readtabs:before,.shelfstrip:before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+    background:radial-gradient(ellipse 33% 195% at var(--wash-x,24%) -17%,rgba(250,248,215,.16),transparent);
+    box-shadow:inset 0 -1px 1px rgba(6,19,14,.15)
+ }
+ [data-light="off"] :is(.fieldstrip,.read .readtabs,.shelfstrip):before{background:none}
+ .readingNote .nLine .nAct a:hover,.readingNote .nAct button:hover{color:var(--red)}
+ .hero .heroActions .primary{position:relative;transition:background .24s ease,transform .18s var(--ease),box-shadow .2s}
+ .hero .heroActions .primary:hover{box-shadow:0 9px 14px -6px rgba(var(--shadow),.36)}
+ .hero .heroActions .primary:active{box-shadow:0 2px 4px -1px rgba(var(--shadow),.3)}
+ .front .fieldlink{border-radius:1px}
+ .read .readingTools .toolItems .finder{font-weight:500}
+ .read .rbody .support .evTie blockquote{font-family:var(--bodyfont)}
+}
+@media screen and (min-width:701px) and (max-width:1020px){
+ .read .proseBlock .proseRef{left:-2.2em}
+}
+@media screen and (max-width:700px){
+ .read .rbody .r-meta{font-size:16px}
+ .read .rbody .duoRow .readingNote{background:transparent}
+ .hero .heroCopy .kicker{max-width:100%;line-height:1.5}
+}
+@media print {
+ body :is(.verbatim,.proseSent,.prosePara,.foreign,.fullPara p,.fullPara a,.staticArticle p){font-family:var(--bodyfont)}
+}
+@media screen {
+ .front .hero,.read .readingTools{margin-inline:calc(-1 * var(--paper-edge));padding-inline:var(--paper-edge)}
+ .front .hero:before,.read .readingTools:before{inset:0}
+ .front .hero:after{inset-inline:4px}
+ .read .rbody .duoRow:before{inset:0}
+ .read .t-duo .duoRow:after{right:0}
+ .read .pCode{padding-left:0}
+ .read .paraBar{grid-template-columns:minmax(max-content,var(--ordinal)) minmax(0,1fr) max-content;column-gap:8px}
+ .read .pCode .num{padding-left:4px}
+ .read .paraBar .pSummary{min-width:0}
+ .front .fieldstrip .fieldlink{max-width:100%}
+}
+@media screen and (min-width:981px) and (max-width:1070px){
+ .hero .heroCopy .kicker i{display:none}
+ .hero .heroCopy .kicker{font-size:12px;gap:5px}
+ .hero .heroCopy .kicker .num{font-size:16px}
+}
+@media screen and (max-width:700px){
+ .read .readTitle em{top:auto;bottom:calc(100% + 7px);line-height:1;font-size:clamp(22px,6vw,28px)}
+ .read .readTop>div:last-child{padding-right:74px;min-height:25px}
+ .read .readTitle{padding-top:8px}
+ .read .paraBar{grid-template-columns:auto 1fr max-content}
+ .read .paraBar .pCode .num{padding-left:0}
+}
+/* 材料摘录、展开评析及无脚本短注沿用正文的中英配字。 */
+body .read .relationBox .refbox .sumtxt,
+body .read .readingNote .support .evUse h4,
+body .staticArticle .readingNote :is(b,p),
+body .read .t-p .srow .comment,
+body .read .rbody .relationBox li .anal{font-family:var(--notes)}
+body .read .rbody .relationBox article>h3,
+body .read .support .evUse .quotation,
+body .read .rbody .evTie blockquote{font-family:var(--bodyfont)}
+.front .yearNav .yearIndex :is(.num,small){white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+@media screen and (min-width:454px) and (max-width:805px){
+ .front .yearNav{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(12px,3.2vw,22px)}
+ .front .yearNav .yearIndex{display:block}
+ .front .yearNav .yearIndex .num{font-size:clamp(21px,4.5vw,25px)}
+ .front .yearNav .yearIndex small{display:block;margin-top:3px;line-height:1.5}
+}
+@media screen and (max-width:453px){
+ .front .yearNav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(15px,5.2vw,25px);margin-bottom:18px}
+ .front .yearNav .yearIndex{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:11px 0 10px}
+ .front .yearNav .yearIndex .num{font-size:clamp(22px,6.2vw,25px);line-height:1.18}
+ .front .yearNav .yearIndex small{display:inline;margin:0;font-size:13px;line-height:1.4;letter-spacing:0}
+}
+@media screen and (max-width:805px){
+ .front .yearNav:has(.yearIndex:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
+ .front .yearNav:has(.yearIndex:only-child){grid-template-columns:minmax(0,1fr)}
+ .front .yearNav:has(.yearIndex:nth-child(-n+2):last-child) .yearIndex{display:flex;align-items:baseline;justify-content:space-between}
+}
+@media(max-width:885px){header.m nav{display:flex;justify-content:space-between;grid-column:1/-1;gap:9px;flex-wrap:wrap}header.m nav a{font-size:14px}}@media(max-width:350px){header.m nav{gap:6px}header.m nav a{font-size:13px}}</style></head><body id="top" data-view="directory"><header class="m"><a href="index.html" class="logo"><b>句<br>讀</b>学术论文字句分析</a><nav><a href="index.html#catalog" class="">分类总目</a><a href="index.html#grid" class="">交叉索引</a><a href="00_作者近况与原刊署名.html" class="">作者近况</a><a href="光明日报百篇_分类总账.xlsx" class="">分类总账</a></nav></header><main><header class="folio"><div><small>《光明日报》　人文社科百篇　　2017 — 2026</small><h1>百篇分篇目录</h1><p>按发表时间由近及远排列。同日篇目依原报次序排列。</p></div><div class="numeral"><em>100</em><span>篇</span></div></header><div class="set"><aside><div class="toc"><h2>按年份查阅</h2><div class="nav"><a href="#year2026" class="">2026 年<span>01</span></a><a href="#year2025" class="">2025 年<span>15</span></a><a href="#year2024" class="">2024 年<span>11</span></a><a href="#year2023" class="">2023 年<span>12</span></a><a href="#year2022" class="">2022 年<span>11</span></a><a href="#year2021" class="">2021 年<span>12</span></a><a href="#year2020" class="">2020 年<span>17</span></a><a href="#year2019" class="">2019 年<span>06</span></a><a href="#year2018" class="">2018 年<span>11</span></a><a href="#year2017" class="">2017 年<span>04</span></a><a href="#appendix" class="">别刊附录<span>03</span></a></div><p>点篇名，直接对读原文与分析。连读时点任一句，即可查阅本句的作用。</p></div></aside><div class="body"><section id="year2026"><header><h2>2026 年</h2><small>1 篇</small></header><article data-id="1" id="no001"><a href="01_分篇精读/001_“危墙”之下：德国面临的多重挑战.html" class="main"><div class="paper"><div class="no">001</div><div><h3>“危墙”之下：德国面临的多重挑战</h3><p class="who">姜锋</p></div></div></a><p class="field"><span>区域国别研究　/　德国研究</span><time>2026-12-23</time><span>26 段　67 句</span></p><div class="acts"><a href="01_分篇精读/001_“危墙”之下：德国面临的多重挑战.html" class="key">逐句对照</a><a href="01_分篇精读/001_“危墙”之下：德国面临的多重挑战.html#read/1/prose" class="">连读原文</a><a href="01_分篇精读/001_“危墙”之下：德国面临的多重挑战.html#read/1/chart" class="">论证树</a><a href="02_分篇长图/001_“危墙”之下：德国面临的多重挑战.png" class="">长图</a><a href="https://news.gmw.cn/2026-12/23/content_39168754.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2025"><header><h2>2025 年</h2><small>15 篇</small></header><article data-id="2" id="no002"><a href="01_分篇精读/002_区域国别学视角下的太平洋史研究.html" class="main"><div class="paper"><div class="no">002</div><div><h3>区域国别学视角下的太平洋史研究</h3><p class="who">汪诗明</p></div></div></a><p class="field"><span>区域国别研究　/　太平洋研究</span><time>2025-12-15</time><span>8 段　59 句</span></p><div class="acts"><a href="01_分篇精读/002_区域国别学视角下的太平洋史研究.html" class="key">逐句对照</a><a href="01_分篇精读/002_区域国别学视角下的太平洋史研究.html#read/2/prose" class="">连读原文</a><a href="01_分篇精读/002_区域国别学视角下的太平洋史研究.html#read/2/chart" class="">论证树</a><a href="02_分篇长图/002_区域国别学视角下的太平洋史研究.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-12/15/nw.D110000gmrb_20251215_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="3" id="no003"><a href="01_分篇精读/003_构建中国特色的巴尔干研究话语体系.html" class="main"><div class="paper"><div class="no">003</div><div><h3>构建中国特色的巴尔干研究话语体系</h3><p class="who">李建军</p></div></div></a><p class="field"><span>区域国别研究　/　巴尔干研究</span><time>2025-12-01</time><span>13 段　45 句</span></p><div class="acts"><a href="01_分篇精读/003_构建中国特色的巴尔干研究话语体系.html" class="key">逐句对照</a><a href="01_分篇精读/003_构建中国特色的巴尔干研究话语体系.html#read/3/prose" class="">连读原文</a><a href="01_分篇精读/003_构建中国特色的巴尔干研究话语体系.html#read/3/chart" class="">论证树</a><a href="02_分篇长图/003_构建中国特色的巴尔干研究话语体系.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-12/01/nw.D110000gmrb_20251201_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="4" id="no004"><a href="01_分篇精读/004_全球史书写的理论发展与学术实践.html" class="main"><div class="paper"><div class="no">004</div><div><h3>全球史书写的理论发展与学术实践</h3><p class="who">曹小文</p></div></div></a><p class="field"><span>世界史　/　全球史</span><time>2025-11-17</time><span>10 段　43 句</span></p><div class="acts"><a href="01_分篇精读/004_全球史书写的理论发展与学术实践.html" class="key">逐句对照</a><a href="01_分篇精读/004_全球史书写的理论发展与学术实践.html#read/4/prose" class="">连读原文</a><a href="01_分篇精读/004_全球史书写的理论发展与学术实践.html#read/4/chart" class="">论证树</a><a href="02_分篇长图/004_全球史书写的理论发展与学术实践.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-11/17/nw.D110000gmrb_20251117_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="5" id="no005"><a href="01_分篇精读/005_中世纪抄本研究的“物质转向”刍议.html" class="main"><div class="paper"><div class="no">005</div><div><h3>中世纪抄本研究的“物质转向”刍议</h3><p class="who">陈志坚</p></div></div></a><p class="field"><span>世界史　/　欧洲中世纪史</span><time>2025-09-29</time><span>10 段　45 句</span></p><div class="acts"><a href="01_分篇精读/005_中世纪抄本研究的“物质转向”刍议.html" class="key">逐句对照</a><a href="01_分篇精读/005_中世纪抄本研究的“物质转向”刍议.html#read/5/prose" class="">连读原文</a><a href="01_分篇精读/005_中世纪抄本研究的“物质转向”刍议.html#read/5/chart" class="">论证树</a><a href="02_分篇长图/005_中世纪抄本研究的“物质转向”刍议.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-09/29/nw.D110000gmrb_20250929_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="6" id="no006"><a href="01_分篇精读/006_世界反法西斯同盟的形成过程、运行机制及其当代回响.html" class="main"><div class="paper"><div class="no">006</div><div><h3>世界反法西斯同盟的形成过程、运行机制及其当代回响</h3><p class="who">徐蓝</p></div></div></a><p class="field"><span>世界史　/　国际关系史</span><time>2025-09-01</time><span>32 段　98 句</span></p><div class="acts"><a href="01_分篇精读/006_世界反法西斯同盟的形成过程、运行机制及其当代回响.html" class="key">逐句对照</a><a href="01_分篇精读/006_世界反法西斯同盟的形成过程、运行机制及其当代回响.html#read/6/prose" class="">连读原文</a><a href="01_分篇精读/006_世界反法西斯同盟的形成过程、运行机制及其当代回响.html#read/6/chart" class="">论证树</a><a href="02_分篇长图/006_世界反法西斯同盟的形成过程、运行机制及其当代回响.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-09/01/nw.D110000gmrb_20250901_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="7" id="no007"><a href="01_分篇精读/007_《沧浪诗话》宋诗三特点说辨正.html" class="main"><div class="paper"><div class="no">007</div><div><h3>《沧浪诗话》宋诗三特点说辨正</h3><p class="who">庄锡华</p></div></div></a><p class="field"><span>文学　/　中国古代文学</span><time>2025-08-04</time><span>7 段　55 句</span></p><div class="acts"><a href="01_分篇精读/007_《沧浪诗话》宋诗三特点说辨正.html" class="key">逐句对照</a><a href="01_分篇精读/007_《沧浪诗话》宋诗三特点说辨正.html#read/7/prose" class="">连读原文</a><a href="01_分篇精读/007_《沧浪诗话》宋诗三特点说辨正.html#read/7/chart" class="">论证树</a><a href="02_分篇长图/007_《沧浪诗话》宋诗三特点说辨正.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-08/04/nw.D110000gmrb_20250804_1-13.htm" class="source">原刊 ↗</a></div></article><article data-id="8" id="no008"><a href="01_分篇精读/008_“向海而生”：古代腓尼基人对地中海的探索.html" class="main"><div class="paper"><div class="no">008</div><div><h3>“向海而生”：古代腓尼基人对地中海的探索</h3><p class="who">李永斌</p></div></div></a><p class="field"><span>世界史　/　古代地中海史</span><time>2025-07-07</time><span>9 段　53 句　另列 5 句</span></p><div class="acts"><a href="01_分篇精读/008_“向海而生”：古代腓尼基人对地中海的探索.html" class="key">逐句对照</a><a href="01_分篇精读/008_“向海而生”：古代腓尼基人对地中海的探索.html#read/8/prose" class="">连读原文</a><a href="01_分篇精读/008_“向海而生”：古代腓尼基人对地中海的探索.html#read/8/chart" class="">论证树</a><a href="02_分篇长图/008_“向海而生”：古代腓尼基人对地中海的探索.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-07/07/nw.D110000gmrb_20250707_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="9" id="no009"><a href="01_分篇精读/009_文明互鉴视角下逻辑的“一”与“多”.html" class="main"><div class="paper"><div class="no">009</div><div><h3>文明互鉴视角下逻辑的“一”与“多”</h3><p class="who">宁莉娜</p></div></div></a><p class="field"><span>哲学　/　逻辑学</span><time>2025-06-16</time><span>15 段　41 句</span></p><div class="acts"><a href="01_分篇精读/009_文明互鉴视角下逻辑的“一”与“多”.html" class="key">逐句对照</a><a href="01_分篇精读/009_文明互鉴视角下逻辑的“一”与“多”.html#read/9/prose" class="">连读原文</a><a href="01_分篇精读/009_文明互鉴视角下逻辑的“一”与“多”.html#read/9/chart" class="">论证树</a><a href="02_分篇长图/009_文明互鉴视角下逻辑的“一”与“多”.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-06/16/nw.D110000gmrb_20250616_2-15.htm" class="source">原刊 ↗</a></div></article><article data-id="10" id="no010"><a href="01_分篇精读/010_关于文明交流互鉴的历史思考与学术探索——读《从地中海到黄河——希腊化文明与丝绸之路》.html" class="main"><div class="paper"><div class="no">010</div><div><h3>关于文明交流互鉴的历史思考与学术探索——读《从地中海到黄河——希腊化文明与丝绸之路》</h3><p class="who">吴晓群</p></div></div></a><p class="field"><span>世界史　/　中外交流史</span><time>2025-05-26</time><span>7 段　39 句</span></p><div class="acts"><a href="01_分篇精读/010_关于文明交流互鉴的历史思考与学术探索——读《从地中海到黄河——希腊化文明与丝绸之路》.html" class="key">逐句对照</a><a href="01_分篇精读/010_关于文明交流互鉴的历史思考与学术探索——读《从地中海到黄河——希腊化文明与丝绸之路》.html#read/10/prose" class="">连读原文</a><a href="01_分篇精读/010_关于文明交流互鉴的历史思考与学术探索——读《从地中海到黄河——希腊化文明与丝绸之路》.html#read/10/chart" class="">论证树</a><a href="02_分篇长图/010_关于文明交流互鉴的历史思考与学术探索——读《从地中海到黄河——希腊化文明与丝绸之路》.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-05/26/nw.D110000gmrb_20250526_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="11" id="no011"><a href="01_分篇精读/011_近代早期意大利的古物学和古物文化.html" class="main"><div class="paper"><div class="no">011</div><div><h3>近代早期意大利的古物学和古物文化</h3><p class="who">刘耀春</p></div></div></a><p class="field"><span>区域国别研究　/　意大利研究</span><time>2025-05-12</time><span>12 段　58 句　另列 6 句</span></p><div class="acts"><a href="01_分篇精读/011_近代早期意大利的古物学和古物文化.html" class="key">逐句对照</a><a href="01_分篇精读/011_近代早期意大利的古物学和古物文化.html#read/11/prose" class="">连读原文</a><a href="01_分篇精读/011_近代早期意大利的古物学和古物文化.html#read/11/chart" class="">论证树</a><a href="02_分篇长图/011_近代早期意大利的古物学和古物文化.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-05/12/nw.D110000gmrb_20250512_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="12" id="no012"><a href="01_分篇精读/012_近代英国古物研究中的民族认同.html" class="main"><div class="paper"><div class="no">012</div><div><h3>近代英国古物研究中的民族认同</h3><p class="who">陈日华</p></div></div></a><p class="field"><span>区域国别研究　/　英国研究</span><time>2025-05-12</time><span>7 段　56 句</span></p><div class="acts"><a href="01_分篇精读/012_近代英国古物研究中的民族认同.html" class="key">逐句对照</a><a href="01_分篇精读/012_近代英国古物研究中的民族认同.html#read/12/prose" class="">连读原文</a><a href="01_分篇精读/012_近代英国古物研究中的民族认同.html#read/12/chart" class="">论证树</a><a href="02_分篇长图/012_近代英国古物研究中的民族认同.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-05/12/nw.D110000gmrb_20250512_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="13" id="no013"><a href="01_分篇精读/013_数字社会研究的基本议题.html" class="main"><div class="paper"><div class="no">013</div><div><h3>数字社会研究的基本议题</h3><p class="who">王天夫</p></div></div></a><p class="field"><span>社会学　/　数字社会学</span><time>2025-04-11</time><span>23 段　112 句</span></p><div class="acts"><a href="01_分篇精读/013_数字社会研究的基本议题.html" class="key">逐句对照</a><a href="01_分篇精读/013_数字社会研究的基本议题.html#read/13/prose" class="">连读原文</a><a href="01_分篇精读/013_数字社会研究的基本议题.html#read/13/chart" class="">论证树</a><a href="02_分篇长图/013_数字社会研究的基本议题.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-04/11/nw.D110000gmrb_20250411_1-11.htm" class="source">原刊 ↗</a></div></article><article data-id="14" id="no014"><a href="01_分篇精读/014_身临其境、心知其意：以田野调查认识真实社会.html" class="main"><div class="paper"><div class="no">014</div><div><h3>身临其境、心知其意：以田野调查认识真实社会</h3><p class="who">周飞舟</p></div></div></a><p class="field"><span>社会学　/　社会调查方法</span><time>2025-03-28</time><span>11 段　72 句</span></p><div class="acts"><a href="01_分篇精读/014_身临其境、心知其意：以田野调查认识真实社会.html" class="key">逐句对照</a><a href="01_分篇精读/014_身临其境、心知其意：以田野调查认识真实社会.html#read/14/prose" class="">连读原文</a><a href="01_分篇精读/014_身临其境、心知其意：以田野调查认识真实社会.html#read/14/chart" class="">论证树</a><a href="02_分篇长图/014_身临其境、心知其意：以田野调查认识真实社会.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-03/28/nw.D110000gmrb_20250328_1-11.htm" class="source">原刊 ↗</a></div></article><article data-id="15" id="no015"><a href="01_分篇精读/015_古典学、古典文献学与古代文学.html" class="main"><div class="paper"><div class="no">015</div><div><h3>古典学、古典文献学与古代文学</h3><p class="who">徐建委</p></div></div></a><p class="field"><span>文学　/　中国古典文献学</span><time>2025-01-20</time><span>8 段　60 句　另列 6 句</span></p><div class="acts"><a href="01_分篇精读/015_古典学、古典文献学与古代文学.html" class="key">逐句对照</a><a href="01_分篇精读/015_古典学、古典文献学与古代文学.html#read/15/prose" class="">连读原文</a><a href="01_分篇精读/015_古典学、古典文献学与古代文学.html#read/15/chart" class="">论证树</a><a href="02_分篇长图/015_古典学、古典文献学与古代文学.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-01/20/nw.D110000gmrb_20250120_1-13.htm" class="source">原刊 ↗</a></div></article><article data-id="16" id="no016"><a href="01_分篇精读/016_世界文学以及中国学者的贡献.html" class="main"><div class="paper"><div class="no">016</div><div><h3>世界文学以及中国学者的贡献</h3><p class="who">王宁</p></div></div></a><p class="field"><span>文学　/　比较文学与世界文学</span><time>2025-01-08</time><span>14 段　77 句</span></p><div class="acts"><a href="01_分篇精读/016_世界文学以及中国学者的贡献.html" class="key">逐句对照</a><a href="01_分篇精读/016_世界文学以及中国学者的贡献.html#read/16/prose" class="">连读原文</a><a href="01_分篇精读/016_世界文学以及中国学者的贡献.html#read/16/chart" class="">论证树</a><a href="02_分篇长图/016_世界文学以及中国学者的贡献.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2025-01/08/nw.D110000gmrb_20250108_2-11.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2024"><header><h2>2024 年</h2><small>11 篇</small></header><article data-id="17" id="no017"><a href="01_分篇精读/017_鲁迅与国学续话.html" class="main"><div class="paper"><div class="no">017</div><div><h3>鲁迅与国学续话</h3><p class="who">孙郁</p></div></div></a><p class="field"><span>文学　/　中国现当代文学</span><time>2024-12-07</time><span>13 段　87 句　另列 3 句</span></p><div class="acts"><a href="01_分篇精读/017_鲁迅与国学续话.html" class="key">逐句对照</a><a href="01_分篇精读/017_鲁迅与国学续话.html#read/17/prose" class="">连读原文</a><a href="01_分篇精读/017_鲁迅与国学续话.html#read/17/chart" class="">论证树</a><a href="02_分篇长图/017_鲁迅与国学续话.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-12/07/nw.D110000gmrb_20241207_1-12.htm" class="source">原刊 ↗</a></div></article><article data-id="18" id="no018"><a href="01_分篇精读/018_城市治理与文化生产.html" class="main"><div class="paper"><div class="no">018</div><div><h3>城市治理与文化生产</h3><p class="who">高丙中</p></div></div></a><p class="field"><span>社会学　/　城市社会学</span><time>2024-11-13</time><span>14 段　47 句</span></p><div class="acts"><a href="01_分篇精读/018_城市治理与文化生产.html" class="key">逐句对照</a><a href="01_分篇精读/018_城市治理与文化生产.html#read/18/prose" class="">连读原文</a><a href="01_分篇精读/018_城市治理与文化生产.html#read/18/chart" class="">论证树</a><a href="02_分篇长图/018_城市治理与文化生产.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-11/13/nw.D110000gmrb_20241113_2-11.htm" class="source">原刊 ↗</a></div></article><article data-id="19" id="no019"><a href="01_分篇精读/019_汉语哲学的普遍性.html" class="main"><div class="paper"><div class="no">019</div><div><h3>汉语哲学的普遍性</h3><p class="who">傅永军</p></div></div></a><p class="field"><span>哲学　/　现代中国哲学</span><time>2024-09-30</time><span>13 段　82 句</span></p><div class="acts"><a href="01_分篇精读/019_汉语哲学的普遍性.html" class="key">逐句对照</a><a href="01_分篇精读/019_汉语哲学的普遍性.html#read/19/prose" class="">连读原文</a><a href="01_分篇精读/019_汉语哲学的普遍性.html#read/19/chart" class="">论证树</a><a href="02_分篇长图/019_汉语哲学的普遍性.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-09/30/nw.D110000gmrb_20240930_1-15.htm" class="source">原刊 ↗</a></div></article><article data-id="20" id="no020"><a href="01_分篇精读/020_老士兵、新角色——马其顿亚历山大的退役士兵政策.html" class="main"><div class="paper"><div class="no">020</div><div><h3>老士兵、新角色——马其顿亚历山大的退役士兵政策</h3><p class="who">晏绍祥</p></div></div></a><p class="field"><span>世界史　/　古希腊史</span><time>2024-09-23</time><span>10 段　53 句</span></p><div class="acts"><a href="01_分篇精读/020_老士兵、新角色——马其顿亚历山大的退役士兵政策.html" class="key">逐句对照</a><a href="01_分篇精读/020_老士兵、新角色——马其顿亚历山大的退役士兵政策.html#read/20/prose" class="">连读原文</a><a href="01_分篇精读/020_老士兵、新角色——马其顿亚历山大的退役士兵政策.html#read/20/chart" class="">论证树</a><a href="02_分篇长图/020_老士兵、新角色——马其顿亚历山大的退役士兵政策.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-09/23/nw.D110000gmrb_20240923_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="21" id="no021"><a href="01_分篇精读/021_汉语哲学的基本问题向度.html" class="main"><div class="paper"><div class="no">021</div><div><h3>汉语哲学的基本问题向度</h3><p class="who">孙向晨</p></div></div></a><p class="field"><span>哲学　/　现代中国哲学</span><time>2024-08-19</time><span>18 段　72 句　另列 4 句</span></p><div class="acts"><a href="01_分篇精读/021_汉语哲学的基本问题向度.html" class="key">逐句对照</a><a href="01_分篇精读/021_汉语哲学的基本问题向度.html#read/21/prose" class="">连读原文</a><a href="01_分篇精读/021_汉语哲学的基本问题向度.html#read/21/chart" class="">论证树</a><a href="02_分篇长图/021_汉语哲学的基本问题向度.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-08/19/nw.D110000gmrb_20240819_1-15.htm" class="source">原刊 ↗</a></div></article><article data-id="22" id="no022"><a href="01_分篇精读/022_中国经济史研究的新思路新方法.html" class="main"><div class="paper"><div class="no">022</div><div><h3>中国经济史研究的新思路新方法</h3><p class="who">马克垚</p></div></div></a><p class="field"><span>中国史　/　中国经济史</span><time>2024-07-08</time><span>12 段　60 句</span></p><div class="acts"><a href="01_分篇精读/022_中国经济史研究的新思路新方法.html" class="key">逐句对照</a><a href="01_分篇精读/022_中国经济史研究的新思路新方法.html#read/22/prose" class="">连读原文</a><a href="01_分篇精读/022_中国经济史研究的新思路新方法.html#read/22/chart" class="">论证树</a><a href="02_分篇长图/022_中国经济史研究的新思路新方法.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-07/08/nw.D110000gmrb_20240708_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="23" id="no023"><a href="01_分篇精读/023_言语造化，诗心相通——法国作家与中国诗歌.html" class="main"><div class="paper"><div class="no">023</div><div><h3>言语造化，诗心相通——法国作家与中国诗歌</h3><p class="who">车琳</p></div></div></a><p class="field"><span>文学　/　比较文学与世界文学</span><time>2024-06-20</time><span>20 段　89 句</span></p><div class="acts"><a href="01_分篇精读/023_言语造化，诗心相通——法国作家与中国诗歌.html" class="key">逐句对照</a><a href="01_分篇精读/023_言语造化，诗心相通——法国作家与中国诗歌.html#read/23/prose" class="">连读原文</a><a href="01_分篇精读/023_言语造化，诗心相通——法国作家与中国诗歌.html#read/23/chart" class="">论证树</a><a href="02_分篇长图/023_言语造化，诗心相通——法国作家与中国诗歌.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-06/20/nw.D110000gmrb_20240620_1-13.htm" class="source">原刊 ↗</a></div></article><article data-id="24" id="no024"><a href="01_分篇精读/024_11—13世纪中国与印度科技知识向西欧社会的传播.html" class="main"><div class="paper"><div class="no">024</div><div><h3>11—13世纪中国与印度科技知识向西欧社会的传播</h3><p class="who">徐善伟</p></div></div></a><p class="field"><span>世界史　/　中外交流史</span><time>2024-06-17</time><span>9 段　53 句</span></p><div class="acts"><a href="01_分篇精读/024_11—13世纪中国与印度科技知识向西欧社会的传播.html" class="key">逐句对照</a><a href="01_分篇精读/024_11—13世纪中国与印度科技知识向西欧社会的传播.html#read/24/prose" class="">连读原文</a><a href="01_分篇精读/024_11—13世纪中国与印度科技知识向西欧社会的传播.html#read/24/chart" class="">论证树</a><a href="02_分篇长图/024_11—13世纪中国与印度科技知识向西欧社会的传播.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-06/17/nw.D110000gmrb_20240617_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="25" id="no025"><a href="01_分篇精读/025_分析的中国哲学与中国分析哲学.html" class="main"><div class="paper"><div class="no">025</div><div><h3>分析的中国哲学与中国分析哲学</h3><p class="who">江怡</p></div></div></a><p class="field"><span>哲学　/　中国哲学</span><time>2024-04-29</time><span>12 段　57 句</span></p><div class="acts"><a href="01_分篇精读/025_分析的中国哲学与中国分析哲学.html" class="key">逐句对照</a><a href="01_分篇精读/025_分析的中国哲学与中国分析哲学.html#read/25/prose" class="">连读原文</a><a href="01_分篇精读/025_分析的中国哲学与中国分析哲学.html#read/25/chart" class="">论证树</a><a href="02_分篇长图/025_分析的中国哲学与中国分析哲学.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-04/29/nw.D110000gmrb_20240429_3-15.htm" class="source">原刊 ↗</a></div></article><article data-id="26" id="no026"><a href="01_分篇精读/026_近代以来中国与阿拉伯国家文明交往的历史图景.html" class="main"><div class="paper"><div class="no">026</div><div><h3>近代以来中国与阿拉伯国家文明交往的历史图景</h3><p class="who">蒋真</p></div></div></a><p class="field"><span>区域国别研究　/　中阿关系研究</span><time>2024-04-15</time><span>6 段　51 句</span></p><div class="acts"><a href="01_分篇精读/026_近代以来中国与阿拉伯国家文明交往的历史图景.html" class="key">逐句对照</a><a href="01_分篇精读/026_近代以来中国与阿拉伯国家文明交往的历史图景.html#read/26/prose" class="">连读原文</a><a href="01_分篇精读/026_近代以来中国与阿拉伯国家文明交往的历史图景.html#read/26/chart" class="">论证树</a><a href="02_分篇长图/026_近代以来中国与阿拉伯国家文明交往的历史图景.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-04/15/nw.D110000gmrb_20240415_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="27" id="no027"><a href="01_分篇精读/027_建构社会学自主知识体系的方法路径.html" class="main"><div class="paper"><div class="no">027</div><div><h3>建构社会学自主知识体系的方法路径</h3><p class="who">风笑天</p></div></div></a><p class="field"><span>社会学　/　社会研究方法</span><time>2024-04-12</time><span>10 段　38 句</span></p><div class="acts"><a href="01_分篇精读/027_建构社会学自主知识体系的方法路径.html" class="key">逐句对照</a><a href="01_分篇精读/027_建构社会学自主知识体系的方法路径.html#read/27/prose" class="">连读原文</a><a href="01_分篇精读/027_建构社会学自主知识体系的方法路径.html#read/27/chart" class="">论证树</a><a href="02_分篇长图/027_建构社会学自主知识体系的方法路径.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2024-04/12/nw.D110000gmrb_20240412_3-11.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2023"><header><h2>2023 年</h2><small>12 篇</small></header><article data-id="28" id="no028"><a href="01_分篇精读/028_数字化正在改变非遗的传播方式.html" class="main"><div class="paper"><div class="no">028</div><div><h3>数字化正在改变非遗的传播方式</h3><p class="who">岳永逸</p></div></div></a><p class="field"><span>社会学　/　文化社会学</span><time>2023-12-25</time><span>7 段　33 句</span></p><div class="acts"><a href="01_分篇精读/028_数字化正在改变非遗的传播方式.html" class="key">逐句对照</a><a href="01_分篇精读/028_数字化正在改变非遗的传播方式.html#read/28/prose" class="">连读原文</a><a href="01_分篇精读/028_数字化正在改变非遗的传播方式.html#read/28/chart" class="">论证树</a><a href="02_分篇长图/028_数字化正在改变非遗的传播方式.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-12/25/nw.D110000gmrb_20231225_4-16.htm" class="source">原刊 ↗</a></div></article><article data-id="29" id="no029"><a href="01_分篇精读/029_孔子和老子对话的时代意义.html" class="main"><div class="paper"><div class="no">029</div><div><h3>孔子和老子对话的时代意义</h3><p class="who">陈鼓应</p></div></div></a><p class="field"><span>哲学　/　中国哲学</span><time>2023-12-09</time><span>23 段　103 句</span></p><div class="acts"><a href="01_分篇精读/029_孔子和老子对话的时代意义.html" class="key">逐句对照</a><a href="01_分篇精读/029_孔子和老子对话的时代意义.html#read/29/prose" class="">连读原文</a><a href="01_分篇精读/029_孔子和老子对话的时代意义.html#read/29/chart" class="">论证树</a><a href="02_分篇长图/029_孔子和老子对话的时代意义.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-12/09/nw.D110000gmrb_20231209_2-11.htm" class="source">原刊 ↗</a></div></article><article data-id="30" id="no030"><a href="01_分篇精读/030_今天我们为什么还要阅读《乡土中国》.html" class="main"><div class="paper"><div class="no">030</div><div><h3>今天我们为什么还要阅读《乡土中国》</h3><p class="who">尉建文</p></div></div></a><p class="field"><span>社会学　/　农村社会学</span><time>2023-11-25</time><span>10 段　46 句</span></p><div class="acts"><a href="01_分篇精读/030_今天我们为什么还要阅读《乡土中国》.html" class="key">逐句对照</a><a href="01_分篇精读/030_今天我们为什么还要阅读《乡土中国》.html#read/30/prose" class="">连读原文</a><a href="01_分篇精读/030_今天我们为什么还要阅读《乡土中国》.html#read/30/chart" class="">论证树</a><a href="02_分篇长图/030_今天我们为什么还要阅读《乡土中国》.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-11/25/nw.D110000gmrb_20231125_1-12.htm" class="source">原刊 ↗</a></div></article><article data-id="31" id="no031"><a href="01_分篇精读/031_德国地区史研究和书写的功能转向.html" class="main"><div class="paper"><div class="no">031</div><div><h3>德国地区史研究和书写的功能转向</h3><p class="who">邢来顺</p></div></div></a><p class="field"><span>区域国别研究　/　德国研究</span><time>2023-11-13</time><span>13 段　59 句</span></p><div class="acts"><a href="01_分篇精读/031_德国地区史研究和书写的功能转向.html" class="key">逐句对照</a><a href="01_分篇精读/031_德国地区史研究和书写的功能转向.html#read/31/prose" class="">连读原文</a><a href="01_分篇精读/031_德国地区史研究和书写的功能转向.html#read/31/chart" class="">论证树</a><a href="02_分篇长图/031_德国地区史研究和书写的功能转向.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-11/13/nw.D110000gmrb_20231113_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="32" id="no032"><a href="01_分篇精读/032_文明交流与希腊早期国家的形成.html" class="main"><div class="paper"><div class="no">032</div><div><h3>文明交流与希腊早期国家的形成</h3><p class="who">李永斌</p></div></div></a><p class="field"><span>世界史　/　古希腊史</span><time>2023-09-04</time><span>7 段　52 句</span></p><div class="acts"><a href="01_分篇精读/032_文明交流与希腊早期国家的形成.html" class="key">逐句对照</a><a href="01_分篇精读/032_文明交流与希腊早期国家的形成.html#read/32/prose" class="">连读原文</a><a href="01_分篇精读/032_文明交流与希腊早期国家的形成.html#read/32/chart" class="">论证树</a><a href="02_分篇长图/032_文明交流与希腊早期国家的形成.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-09/04/nw.D110000gmrb_20230904_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="33" id="no033"><a href="01_分篇精读/033_中国社会学自主知识体系建构的实体性基础.html" class="main"><div class="paper"><div class="no">033</div><div><h3>中国社会学自主知识体系建构的实体性基础</h3><p class="who">田毅鹏</p></div></div></a><p class="field"><span>社会学　/　城乡社会学</span><time>2023-08-04</time><span>6 段　64 句</span></p><div class="acts"><a href="01_分篇精读/033_中国社会学自主知识体系建构的实体性基础.html" class="key">逐句对照</a><a href="01_分篇精读/033_中国社会学自主知识体系建构的实体性基础.html#read/33/prose" class="">连读原文</a><a href="01_分篇精读/033_中国社会学自主知识体系建构的实体性基础.html#read/33/chart" class="">论证树</a><a href="02_分篇长图/033_中国社会学自主知识体系建构的实体性基础.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-08/04/nw.D110000gmrb_20230804_1-11.htm" class="source">原刊 ↗</a></div></article><article data-id="34" id="no034"><a href="01_分篇精读/034_浪漫主义与屈原.html" class="main"><div class="paper"><div class="no">034</div><div><h3>浪漫主义与屈原</h3><p class="who">方铭</p></div></div></a><p class="field"><span>文学　/　中国古代文学</span><time>2023-07-03</time><span>10 段　39 句</span></p><div class="acts"><a href="01_分篇精读/034_浪漫主义与屈原.html" class="key">逐句对照</a><a href="01_分篇精读/034_浪漫主义与屈原.html#read/34/prose" class="">连读原文</a><a href="01_分篇精读/034_浪漫主义与屈原.html#read/34/chart" class="">论证树</a><a href="02_分篇长图/034_浪漫主义与屈原.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-07/03/nw.D110000gmrb_20230703_1-13.htm" class="source">原刊 ↗</a></div></article><article data-id="35" id="no035"><a href="01_分篇精读/035_国家治理现代化研究的可喜探索.html" class="main"><div class="paper"><div class="no">035</div><div><h3>国家治理现代化研究的可喜探索</h3><p class="who">丰子义</p></div></div></a><p class="field"><span>政治学　/　政治哲学</span><time>2023-05-04</time><span>6 段　49 句</span></p><div class="acts"><a href="01_分篇精读/035_国家治理现代化研究的可喜探索.html" class="key">逐句对照</a><a href="01_分篇精读/035_国家治理现代化研究的可喜探索.html#read/35/prose" class="">连读原文</a><a href="01_分篇精读/035_国家治理现代化研究的可喜探索.html#read/35/chart" class="">论证树</a><a href="02_分篇长图/035_国家治理现代化研究的可喜探索.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-05/04/nw.D110000gmrb_20230504_3-11.htm" class="source">原刊 ↗</a></div></article><article data-id="36" id="no036"><a href="01_分篇精读/036_波斯帝国的希腊旅行者与希腊、波斯的文化交流.html" class="main"><div class="paper"><div class="no">036</div><div><h3>波斯帝国的希腊旅行者与希腊、波斯的文化交流</h3><p class="who">晏绍祥</p></div></div></a><p class="field"><span>世界史　/　古代地中海史</span><time>2023-04-03</time><span>11 段　74 句　另列 4 句</span></p><div class="acts"><a href="01_分篇精读/036_波斯帝国的希腊旅行者与希腊、波斯的文化交流.html" class="key">逐句对照</a><a href="01_分篇精读/036_波斯帝国的希腊旅行者与希腊、波斯的文化交流.html#read/36/prose" class="">连读原文</a><a href="01_分篇精读/036_波斯帝国的希腊旅行者与希腊、波斯的文化交流.html#read/36/chart" class="">论证树</a><a href="02_分篇长图/036_波斯帝国的希腊旅行者与希腊、波斯的文化交流.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-04/03/nw.D110000gmrb_20230403_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="37" id="no037"><a href="01_分篇精读/037_数字治理应以明确职责体系为先导.html" class="main"><div class="paper"><div class="no">037</div><div><h3>数字治理应以明确职责体系为先导</h3><p class="who">吴晓林</p></div></div></a><p class="field"><span>政治学　/　公共管理</span><time>2023-03-28</time><span>7 段　25 句</span></p><div class="acts"><a href="01_分篇精读/037_数字治理应以明确职责体系为先导.html" class="key">逐句对照</a><a href="01_分篇精读/037_数字治理应以明确职责体系为先导.html#read/37/prose" class="">连读原文</a><a href="01_分篇精读/037_数字治理应以明确职责体系为先导.html#read/37/chart" class="">论证树</a><a href="02_分篇长图/037_数字治理应以明确职责体系为先导.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-03/28/nw.D110000gmrb_20230328_3-02.htm" class="source">原刊 ↗</a></div></article><article data-id="38" id="no038"><a href="01_分篇精读/038_非洲阿拉伯国家的历史特征与现代思考——读《非洲阿拉伯国家通史》.html" class="main"><div class="paper"><div class="no">038</div><div><h3>非洲阿拉伯国家的历史特征与现代思考——读《非洲阿拉伯国家通史》</h3><p class="who">张倩红</p></div></div></a><p class="field"><span>区域国别研究　/　非洲研究</span><time>2023-03-20</time><span>10 段　36 句</span></p><div class="acts"><a href="01_分篇精读/038_非洲阿拉伯国家的历史特征与现代思考——读《非洲阿拉伯国家通史》.html" class="key">逐句对照</a><a href="01_分篇精读/038_非洲阿拉伯国家的历史特征与现代思考——读《非洲阿拉伯国家通史》.html#read/38/prose" class="">连读原文</a><a href="01_分篇精读/038_非洲阿拉伯国家的历史特征与现代思考——读《非洲阿拉伯国家通史》.html#read/38/chart" class="">论证树</a><a href="02_分篇长图/038_非洲阿拉伯国家的历史特征与现代思考——读《非洲阿拉伯国家通史》.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-03/20/nw.D110000gmrb_20230320_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="39" id="no039"><a href="01_分篇精读/039_历史政治学与中国自主知识体系的建构.html" class="main"><div class="paper"><div class="no">039</div><div><h3>历史政治学与中国自主知识体系的建构</h3><p class="who">杨光斌</p></div></div></a><p class="field"><span>政治学　/　历史政治学</span><time>2023-02-13</time><span>13 段　65 句　另列 4 句</span></p><div class="acts"><a href="01_分篇精读/039_历史政治学与中国自主知识体系的建构.html" class="key">逐句对照</a><a href="01_分篇精读/039_历史政治学与中国自主知识体系的建构.html#read/39/prose" class="">连读原文</a><a href="01_分篇精读/039_历史政治学与中国自主知识体系的建构.html#read/39/chart" class="">论证树</a><a href="02_分篇长图/039_历史政治学与中国自主知识体系的建构.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2023-02/13/nw.D110000gmrb_20230213_1-15.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2022"><header><h2>2022 年</h2><small>11 篇</small></header><article data-id="40" id="no040"><a href="01_分篇精读/040_诗美的愉悦与诗思的启迪.html" class="main"><div class="paper"><div class="no">040</div><div><h3>诗美的愉悦与诗思的启迪</h3><p class="who">谢冕</p></div></div></a><p class="field"><span>文学　/　中国现当代文学</span><time>2022-12-10</time><span>10 段　28 句</span></p><div class="acts"><a href="01_分篇精读/040_诗美的愉悦与诗思的启迪.html" class="key">逐句对照</a><a href="01_分篇精读/040_诗美的愉悦与诗思的启迪.html#read/40/prose" class="">连读原文</a><a href="01_分篇精读/040_诗美的愉悦与诗思的启迪.html#read/40/chart" class="">论证树</a><a href="02_分篇长图/040_诗美的愉悦与诗思的启迪.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-12/10/nw.D110000gmrb_20221210_2-12.htm" class="source">原刊 ↗</a></div></article><article data-id="41" id="no041"><a href="01_分篇精读/041_汉语哲学的任务.html" class="main"><div class="paper"><div class="no">041</div><div><h3>汉语哲学的任务</h3><p class="who">韩水法</p></div></div></a><p class="field"><span>哲学　/　语言哲学</span><time>2022-12-05</time><span>18 段　61 句</span></p><div class="acts"><a href="01_分篇精读/041_汉语哲学的任务.html" class="key">逐句对照</a><a href="01_分篇精读/041_汉语哲学的任务.html#read/41/prose" class="">连读原文</a><a href="01_分篇精读/041_汉语哲学的任务.html#read/41/chart" class="">论证树</a><a href="02_分篇长图/041_汉语哲学的任务.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-12/05/nw.D110000gmrb_20221205_2-15.htm" class="source">原刊 ↗</a></div></article><article data-id="42" id="no042"><a href="01_分篇精读/042_西方古典考古学的历史学转向.html" class="main"><div class="paper"><div class="no">042</div><div><h3>西方古典考古学的历史学转向</h3><p class="who">李永斌</p></div></div></a><p class="field"><span>世界史　/　西方史学史</span><time>2022-11-21</time><span>13 段　50 句</span></p><div class="acts"><a href="01_分篇精读/042_西方古典考古学的历史学转向.html" class="key">逐句对照</a><a href="01_分篇精读/042_西方古典考古学的历史学转向.html#read/42/prose" class="">连读原文</a><a href="01_分篇精读/042_西方古典考古学的历史学转向.html#read/42/chart" class="">论证树</a><a href="02_分篇长图/042_西方古典考古学的历史学转向.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-11/21/nw.D110000gmrb_20221121_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="43" id="no043"><a href="01_分篇精读/043_历史政治学视域中的国家治理现代化.html" class="main"><div class="paper"><div class="no">043</div><div><h3>历史政治学视域中的国家治理现代化</h3><p class="who">马雪松</p></div></div></a><p class="field"><span>政治学　/　历史政治学</span><time>2022-09-23</time><span>13 段　48 句</span></p><div class="acts"><a href="01_分篇精读/043_历史政治学视域中的国家治理现代化.html" class="key">逐句对照</a><a href="01_分篇精读/043_历史政治学视域中的国家治理现代化.html#read/43/prose" class="">连读原文</a><a href="01_分篇精读/043_历史政治学视域中的国家治理现代化.html#read/43/chart" class="">论证树</a><a href="02_分篇长图/043_历史政治学视域中的国家治理现代化.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-09/23/nw.D110000gmrb_20220923_3-11.htm" class="source">原刊 ↗</a></div></article><article data-id="44" id="no044"><a href="01_分篇精读/044_古埃及文明起源研究的新进展.html" class="main"><div class="paper"><div class="no">044</div><div><h3>古埃及文明起源研究的新进展</h3><p class="who">金寿福</p></div></div></a><p class="field"><span>世界史　/　古埃及史</span><time>2022-09-19</time><span>6 段　52 句</span></p><div class="acts"><a href="01_分篇精读/044_古埃及文明起源研究的新进展.html" class="key">逐句对照</a><a href="01_分篇精读/044_古埃及文明起源研究的新进展.html#read/44/prose" class="">连读原文</a><a href="01_分篇精读/044_古埃及文明起源研究的新进展.html#read/44/chart" class="">论证树</a><a href="02_分篇长图/044_古埃及文明起源研究的新进展.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-09/19/nw.D110000gmrb_20220919_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="45" id="no045"><a href="01_分篇精读/045_以“智”臻“善”：社会心态治理的发展趋势.html" class="main"><div class="paper"><div class="no">045</div><div><h3>以“智”臻“善”：社会心态治理的发展趋势</h3><p class="who">吕小康</p></div></div></a><p class="field"><span>政治学　/　社会治理</span><time>2022-09-02</time><span>15 段　59 句</span></p><div class="acts"><a href="01_分篇精读/045_以“智”臻“善”：社会心态治理的发展趋势.html" class="key">逐句对照</a><a href="01_分篇精读/045_以“智”臻“善”：社会心态治理的发展趋势.html#read/45/prose" class="">连读原文</a><a href="01_分篇精读/045_以“智”臻“善”：社会心态治理的发展趋势.html#read/45/chart" class="">论证树</a><a href="02_分篇长图/045_以“智”臻“善”：社会心态治理的发展趋势.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-09/02/nw.D110000gmrb_20220902_1-11.htm" class="source">原刊 ↗</a></div></article><article data-id="46" id="no046"><a href="01_分篇精读/046_区域国别学要协同培养双复合型研究人才.html" class="main"><div class="paper"><div class="no">046</div><div><h3>区域国别学要协同培养双复合型研究人才</h3><p class="who">刘新成、梁占军</p></div></div></a><p class="field"><span>区域国别研究　/　学科建设与人才培养</span><time>2022-06-28</time><span>8 段　34 句</span></p><div class="acts"><a href="01_分篇精读/046_区域国别学要协同培养双复合型研究人才.html" class="key">逐句对照</a><a href="01_分篇精读/046_区域国别学要协同培养双复合型研究人才.html#read/46/prose" class="">连读原文</a><a href="01_分篇精读/046_区域国别学要协同培养双复合型研究人才.html#read/46/chart" class="">论证树</a><a href="02_分篇长图/046_区域国别学要协同培养双复合型研究人才.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-06/28/nw.D110000gmrb_20220628_3-13.htm" class="source">原刊 ↗</a></div></article><article data-id="47" id="no047"><a href="01_分篇精读/047_立足“我们”_谋求“共赢”——关于区域国别学学科建设的思考.html" class="main"><div class="paper"><div class="no">047</div><div><h3>立足“我们” 谋求“共赢”——关于区域国别学学科建设的思考</h3><p class="who">刘新成、李建军</p></div></div></a><p class="field"><span>区域国别研究　/　学科建设与人才培养</span><time>2022-05-27</time><span>10 段　48 句</span></p><div class="acts"><a href="01_分篇精读/047_立足“我们”_谋求“共赢”——关于区域国别学学科建设的思考.html" class="key">逐句对照</a><a href="01_分篇精读/047_立足“我们”_谋求“共赢”——关于区域国别学学科建设的思考.html#read/47/prose" class="">连读原文</a><a href="01_分篇精读/047_立足“我们”_谋求“共赢”——关于区域国别学学科建设的思考.html#read/47/chart" class="">论证树</a><a href="02_分篇长图/047_立足“我们”_谋求“共赢”——关于区域国别学学科建设的思考.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-05/27/nw.D110000gmrb_20220527_3-11.htm" class="source">原刊 ↗</a></div></article><article data-id="48" id="no048"><a href="01_分篇精读/048_看见百年文学里的“她”.html" class="main"><div class="paper"><div class="no">048</div><div><h3>看见百年文学里的“她”</h3><p class="who">张莉</p></div></div></a><p class="field"><span>文学　/　中国现当代文学</span><time>2022-05-21</time><span>19 段　66 句</span></p><div class="acts"><a href="01_分篇精读/048_看见百年文学里的“她”.html" class="key">逐句对照</a><a href="01_分篇精读/048_看见百年文学里的“她”.html#read/48/prose" class="">连读原文</a><a href="01_分篇精读/048_看见百年文学里的“她”.html#read/48/chart" class="">论证树</a><a href="02_分篇长图/048_看见百年文学里的“她”.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-05/21/nw.D110000gmrb_20220521_1-12.htm" class="source">原刊 ↗</a></div></article><article data-id="49" id="no049"><a href="01_分篇精读/049_法国史书写中的全球转向.html" class="main"><div class="paper"><div class="no">049</div><div><h3>法国史书写中的全球转向</h3><p class="who">庞冠群</p></div></div></a><p class="field"><span>世界史　/　全球史</span><time>2022-04-11</time><span>10 段　56 句</span></p><div class="acts"><a href="01_分篇精读/049_法国史书写中的全球转向.html" class="key">逐句对照</a><a href="01_分篇精读/049_法国史书写中的全球转向.html#read/49/prose" class="">连读原文</a><a href="01_分篇精读/049_法国史书写中的全球转向.html#read/49/chart" class="">论证树</a><a href="02_分篇长图/049_法国史书写中的全球转向.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-04/11/nw.D110000gmrb_20220411_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="50" id="no050"><a href="01_分篇精读/050_当代美国政治极化的多重根源.html" class="main"><div class="paper"><div class="no">050</div><div><h3>当代美国政治极化的多重根源</h3><p class="who">庞金友</p></div></div></a><p class="field"><span>政治学　/　比较政治学</span><time>2022-03-04</time><span>14 段　48 句</span></p><div class="acts"><a href="01_分篇精读/050_当代美国政治极化的多重根源.html" class="key">逐句对照</a><a href="01_分篇精读/050_当代美国政治极化的多重根源.html#read/50/prose" class="">连读原文</a><a href="01_分篇精读/050_当代美国政治极化的多重根源.html#read/50/chart" class="">论证树</a><a href="02_分篇长图/050_当代美国政治极化的多重根源.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2022-03/04/nw.D110000gmrb_20220304_3-13.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2021"><header><h2>2021 年</h2><small>12 篇</small></header><article data-id="51" id="no051"><a href="01_分篇精读/051_协商民主在发展全过程人民民主中的独特制度功能和制度优势.html" class="main"><div class="paper"><div class="no">051</div><div><h3>协商民主在发展全过程人民民主中的独特制度功能和制度优势</h3><p class="who">包心鉴</p></div></div></a><p class="field"><span>政治学　/　民主理论</span><time>2021-12-18</time><span>8 段　43 句</span></p><div class="acts"><a href="01_分篇精读/051_协商民主在发展全过程人民民主中的独特制度功能和制度优势.html" class="key">逐句对照</a><a href="01_分篇精读/051_协商民主在发展全过程人民民主中的独特制度功能和制度优势.html#read/51/prose" class="">连读原文</a><a href="01_分篇精读/051_协商民主在发展全过程人民民主中的独特制度功能和制度优势.html#read/51/chart" class="">论证树</a><a href="02_分篇长图/051_协商民主在发展全过程人民民主中的独特制度功能和制度优势.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-12/18/nw.D110000gmrb_20211218_1-06.htm" class="source">原刊 ↗</a></div></article><article data-id="52" id="no052"><a href="01_分篇精读/052_世界史视域下的国别区域研究.html" class="main"><div class="paper"><div class="no">052</div><div><h3>世界史视域下的国别区域研究</h3><p class="who">梁占军</p></div></div></a><p class="field"><span>区域国别研究　/　区域国别学理论与方法</span><time>2021-12-13</time><span>16 段　57 句</span></p><div class="acts"><a href="01_分篇精读/052_世界史视域下的国别区域研究.html" class="key">逐句对照</a><a href="01_分篇精读/052_世界史视域下的国别区域研究.html#read/52/prose" class="">连读原文</a><a href="01_分篇精读/052_世界史视域下的国别区域研究.html#read/52/chart" class="">论证树</a><a href="02_分篇长图/052_世界史视域下的国别区域研究.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-12/13/nw.D110000gmrb_20211213_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="53" id="no053"><a href="01_分篇精读/053_全球史对历史空间的重构.html" class="main"><div class="paper"><div class="no">053</div><div><h3>全球史对历史空间的重构</h3><p class="who">夏继果</p></div></div></a><p class="field"><span>世界史　/　全球史</span><time>2021-11-29</time><span>15 段　53 句</span></p><div class="acts"><a href="01_分篇精读/053_全球史对历史空间的重构.html" class="key">逐句对照</a><a href="01_分篇精读/053_全球史对历史空间的重构.html#read/53/prose" class="">连读原文</a><a href="01_分篇精读/053_全球史对历史空间的重构.html#read/53/chart" class="">论证树</a><a href="02_分篇长图/053_全球史对历史空间的重构.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-11/29/nw.D110000gmrb_20211129_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="54" id="no054"><a href="01_分篇精读/054_起伏：观照与书写世界史的第三维度.html" class="main"><div class="paper"><div class="no">054</div><div><h3>起伏：观照与书写世界史的第三维度</h3><p class="who">刘新成</p></div></div></a><p class="field"><span>世界史　/　史学理论与方法</span><time>2021-10-25</time><span>13 段　49 句</span></p><div class="acts"><a href="01_分篇精读/054_起伏：观照与书写世界史的第三维度.html" class="key">逐句对照</a><a href="01_分篇精读/054_起伏：观照与书写世界史的第三维度.html#read/54/prose" class="">连读原文</a><a href="01_分篇精读/054_起伏：观照与书写世界史的第三维度.html#read/54/chart" class="">论证树</a><a href="02_分篇长图/054_起伏：观照与书写世界史的第三维度.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-10/25/nw.D110000gmrb_20211025_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="55" id="no055"><a href="01_分篇精读/055_中国古代史学对朝鲜半岛史学的影响.html" class="main"><div class="paper"><div class="no">055</div><div><h3>中国古代史学对朝鲜半岛史学的影响</h3><p class="who">孙卫国</p></div></div></a><p class="field"><span>区域国别研究　/　朝鲜半岛研究</span><time>2021-09-13</time><span>11 段　58 句</span></p><div class="acts"><a href="01_分篇精读/055_中国古代史学对朝鲜半岛史学的影响.html" class="key">逐句对照</a><a href="01_分篇精读/055_中国古代史学对朝鲜半岛史学的影响.html#read/55/prose" class="">连读原文</a><a href="01_分篇精读/055_中国古代史学对朝鲜半岛史学的影响.html#read/55/chart" class="">论证树</a><a href="02_分篇长图/055_中国古代史学对朝鲜半岛史学的影响.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-09/13/nw.D110000gmrb_20210913_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="56" id="no056"><a href="01_分篇精读/056_哲学史编纂的耀眼星座.html" class="main"><div class="paper"><div class="no">056</div><div><h3>哲学史编纂的耀眼星座</h3><p class="who">聂敏里</p></div></div></a><p class="field"><span>哲学　/　外国哲学</span><time>2021-08-23</time><span>10 段　49 句</span></p><div class="acts"><a href="01_分篇精读/056_哲学史编纂的耀眼星座.html" class="key">逐句对照</a><a href="01_分篇精读/056_哲学史编纂的耀眼星座.html#read/56/prose" class="">连读原文</a><a href="01_分篇精读/056_哲学史编纂的耀眼星座.html#read/56/chart" class="">论证树</a><a href="02_分篇长图/056_哲学史编纂的耀眼星座.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-08/23/nw.D110000gmrb_20210823_3-15.htm" class="source">原刊 ↗</a></div></article><article data-id="57" id="no057"><a href="01_分篇精读/057_概念史视阈下的“巴尔干”与“东南欧”.html" class="main"><div class="paper"><div class="no">057</div><div><h3>概念史视阈下的“巴尔干”与“东南欧”</h3><p class="who">李建军</p></div></div></a><p class="field"><span>区域国别研究　/　巴尔干研究</span><time>2021-08-16</time><span>10 段　55 句</span></p><div class="acts"><a href="01_分篇精读/057_概念史视阈下的“巴尔干”与“东南欧”.html" class="key">逐句对照</a><a href="01_分篇精读/057_概念史视阈下的“巴尔干”与“东南欧”.html#read/57/prose" class="">连读原文</a><a href="01_分篇精读/057_概念史视阈下的“巴尔干”与“东南欧”.html#read/57/chart" class="">论证树</a><a href="02_分篇长图/057_概念史视阈下的“巴尔干”与“东南欧”.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-08/16/nw.D110000gmrb_20210816_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="58" id="no058"><a href="01_分篇精读/058_从史料和理论来认识世界史与中国史的异同.html" class="main"><div class="paper"><div class="no">058</div><div><h3>从史料和理论来认识世界史与中国史的异同</h3><p class="who">黄春高</p></div></div></a><p class="field"><span>世界史　/　史学理论与方法</span><time>2021-07-26</time><span>10 段　48 句</span></p><div class="acts"><a href="01_分篇精读/058_从史料和理论来认识世界史与中国史的异同.html" class="key">逐句对照</a><a href="01_分篇精读/058_从史料和理论来认识世界史与中国史的异同.html#read/58/prose" class="">连读原文</a><a href="01_分篇精读/058_从史料和理论来认识世界史与中国史的异同.html#read/58/chart" class="">论证树</a><a href="02_分篇长图/058_从史料和理论来认识世界史与中国史的异同.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-07/26/nw.D110000gmrb_20210726_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="59" id="no059"><a href="01_分篇精读/059_学问的气象和格局——重读袁行霈著作有感.html" class="main"><div class="paper"><div class="no">059</div><div><h3>学问的气象和格局——重读袁行霈著作有感</h3><p class="who">葛晓音</p></div></div></a><p class="field"><span>文学　/　中国古代文学</span><time>2021-06-19</time><span>5 段　38 句</span></p><div class="acts"><a href="01_分篇精读/059_学问的气象和格局——重读袁行霈著作有感.html" class="key">逐句对照</a><a href="01_分篇精读/059_学问的气象和格局——重读袁行霈著作有感.html#read/59/prose" class="">连读原文</a><a href="01_分篇精读/059_学问的气象和格局——重读袁行霈著作有感.html#read/59/chart" class="">论证树</a><a href="02_分篇长图/059_学问的气象和格局——重读袁行霈著作有感.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-06/19/nw.D110000gmrb_20210619_2-11.htm" class="source">原刊 ↗</a></div></article><article data-id="60" id="no060"><a href="01_分篇精读/060_在人口结构变化趋势中发掘人口集聚红利.html" class="main"><div class="paper"><div class="no">060</div><div><h3>在人口结构变化趋势中发掘人口集聚红利</h3><p class="who">张庆华</p></div></div></a><p class="field"><span>社会学　/　人口学</span><time>2021-05-14</time><span>7 段　34 句</span></p><div class="acts"><a href="01_分篇精读/060_在人口结构变化趋势中发掘人口集聚红利.html" class="key">逐句对照</a><a href="01_分篇精读/060_在人口结构变化趋势中发掘人口集聚红利.html#read/60/prose" class="">连读原文</a><a href="01_分篇精读/060_在人口结构变化趋势中发掘人口集聚红利.html#read/60/chart" class="">论证树</a><a href="02_分篇长图/060_在人口结构变化趋势中发掘人口集聚红利.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-05/14/nw.D110000gmrb_20210514_3-02.htm" class="source">原刊 ↗</a></div></article><article data-id="61" id="no061"><a href="01_分篇精读/061_雷锋生命历程的社会学探索——读《雷锋精神生成机制的社会学研究》.html" class="main"><div class="paper"><div class="no">061</div><div><h3>雷锋生命历程的社会学探索——读《雷锋精神生成机制的社会学研究》</h3><p class="who">李强</p></div></div></a><p class="field"><span>社会学　/　生命历程研究</span><time>2021-04-19</time><span>11 段　35 句</span></p><div class="acts"><a href="01_分篇精读/061_雷锋生命历程的社会学探索——读《雷锋精神生成机制的社会学研究》.html" class="key">逐句对照</a><a href="01_分篇精读/061_雷锋生命历程的社会学探索——读《雷锋精神生成机制的社会学研究》.html#read/61/prose" class="">连读原文</a><a href="01_分篇精读/061_雷锋生命历程的社会学探索——读《雷锋精神生成机制的社会学研究》.html#read/61/chart" class="">论证树</a><a href="02_分篇长图/061_雷锋生命历程的社会学探索——读《雷锋精神生成机制的社会学研究》.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-04/19/nw.D110000gmrb_20210419_3-15.htm" class="source">原刊 ↗</a></div></article><article data-id="62" id="no062"><a href="01_分篇精读/062_古希腊城邦的公民教育.html" class="main"><div class="paper"><div class="no">062</div><div><h3>古希腊城邦的公民教育</h3><p class="who">晏绍祥</p></div></div></a><p class="field"><span>世界史　/　古希腊史</span><time>2021-03-29</time><span>10 段　65 句　另列 4 句</span></p><div class="acts"><a href="01_分篇精读/062_古希腊城邦的公民教育.html" class="key">逐句对照</a><a href="01_分篇精读/062_古希腊城邦的公民教育.html#read/62/prose" class="">连读原文</a><a href="01_分篇精读/062_古希腊城邦的公民教育.html#read/62/chart" class="">论证树</a><a href="02_分篇长图/062_古希腊城邦的公民教育.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2021-03/29/nw.D110000gmrb_20210329_1-14.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2020"><header><h2>2020 年</h2><small>17 篇</small></header><article data-id="63" id="no063"><a href="01_分篇精读/063_近代早期德意志民族神圣罗马帝国的多层次治理.html" class="main"><div class="paper"><div class="no">063</div><div><h3>近代早期德意志民族神圣罗马帝国的多层次治理</h3><p class="who">钱金飞</p></div></div></a><p class="field"><span>世界史　/　欧洲近代史</span><time>2020-12-07</time><span>8 段　41 句</span></p><div class="acts"><a href="01_分篇精读/063_近代早期德意志民族神圣罗马帝国的多层次治理.html" class="key">逐句对照</a><a href="01_分篇精读/063_近代早期德意志民族神圣罗马帝国的多层次治理.html#read/63/prose" class="">连读原文</a><a href="01_分篇精读/063_近代早期德意志民族神圣罗马帝国的多层次治理.html#read/63/chart" class="">论证树</a><a href="02_分篇长图/063_近代早期德意志民族神圣罗马帝国的多层次治理.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-12/07/nw.D110000gmrb_20201207_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="64" id="no064"><a href="01_分篇精读/064_文明史书写的“空间转向”.html" class="main"><div class="paper"><div class="no">064</div><div><h3>文明史书写的“空间转向”</h3><p class="who">刘文明</p></div></div></a><p class="field"><span>世界史　/　全球史</span><time>2020-11-02</time><span>11 段　61 句</span></p><div class="acts"><a href="01_分篇精读/064_文明史书写的“空间转向”.html" class="key">逐句对照</a><a href="01_分篇精读/064_文明史书写的“空间转向”.html#read/64/prose" class="">连读原文</a><a href="01_分篇精读/064_文明史书写的“空间转向”.html#read/64/chart" class="">论证树</a><a href="02_分篇长图/064_文明史书写的“空间转向”.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-11/02/nw.D110000gmrb_20201102_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="65" id="no065"><a href="01_分篇精读/065_记忆、历史与社会整合——记忆史视野下的法国移民史研究.html" class="main"><div class="paper"><div class="no">065</div><div><h3>记忆、历史与社会整合——记忆史视野下的法国移民史研究</h3><p class="who">乐启良</p></div></div></a><p class="field"><span>区域国别研究　/　法国研究</span><time>2020-08-10</time><span>16 段　56 句　另列 5 句</span></p><div class="acts"><a href="01_分篇精读/065_记忆、历史与社会整合——记忆史视野下的法国移民史研究.html" class="key">逐句对照</a><a href="01_分篇精读/065_记忆、历史与社会整合——记忆史视野下的法国移民史研究.html#read/65/prose" class="">连读原文</a><a href="01_分篇精读/065_记忆、历史与社会整合——记忆史视野下的法国移民史研究.html#read/65/chart" class="">论证树</a><a href="02_分篇长图/065_记忆、历史与社会整合——记忆史视野下的法国移民史研究.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-08/10/nw.D110000gmrb_20200810_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="66" id="no066"><a href="01_分篇精读/066_唐代类书中的陶渊明影像.html" class="main"><div class="paper"><div class="no">066</div><div><h3>唐代类书中的陶渊明影像</h3><p class="who">王京州</p></div></div></a><p class="field"><span>文学　/　中国古代文学</span><time>2020-07-27</time><span>7 段　50 句</span></p><div class="acts"><a href="01_分篇精读/066_唐代类书中的陶渊明影像.html" class="key">逐句对照</a><a href="01_分篇精读/066_唐代类书中的陶渊明影像.html#read/66/prose" class="">连读原文</a><a href="01_分篇精读/066_唐代类书中的陶渊明影像.html#read/66/chart" class="">论证树</a><a href="02_分篇长图/066_唐代类书中的陶渊明影像.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-07/27/nw.D110000gmrb_20200727_3-13.htm" class="source">原刊 ↗</a></div></article><article data-id="67" id="no067"><a href="01_分篇精读/067_我国世界史研究中外文数据库的利用.html" class="main"><div class="paper"><div class="no">067</div><div><h3>我国世界史研究中外文数据库的利用</h3><p class="who">姚百慧</p></div></div></a><p class="field"><span>世界史　/　史学理论与方法</span><time>2020-07-20</time><span>10 段　60 句</span></p><div class="acts"><a href="01_分篇精读/067_我国世界史研究中外文数据库的利用.html" class="key">逐句对照</a><a href="01_分篇精读/067_我国世界史研究中外文数据库的利用.html#read/67/prose" class="">连读原文</a><a href="01_分篇精读/067_我国世界史研究中外文数据库的利用.html#read/67/chart" class="">论证树</a><a href="02_分篇长图/067_我国世界史研究中外文数据库的利用.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-07/20/nw.D110000gmrb_20200720_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="68" id="no068"><a href="01_分篇精读/068_构建一体化的反贫困制度体系.html" class="main"><div class="paper"><div class="no">068</div><div><h3>构建一体化的反贫困制度体系</h3><p class="who">李迎生</p></div></div></a><p class="field"><span>社会学　/　社会政策</span><time>2020-07-10</time><span>13 段　55 句</span></p><div class="acts"><a href="01_分篇精读/068_构建一体化的反贫困制度体系.html" class="key">逐句对照</a><a href="01_分篇精读/068_构建一体化的反贫困制度体系.html#read/68/prose" class="">连读原文</a><a href="01_分篇精读/068_构建一体化的反贫困制度体系.html#read/68/chart" class="">论证树</a><a href="02_分篇长图/068_构建一体化的反贫困制度体系.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-07/10/nw.D110000gmrb_20200710_1-11.htm" class="source">原刊 ↗</a></div></article><article data-id="69" id="no069"><a href="01_分篇精读/069_科学技术哲学在中国的兴起与发展.html" class="main"><div class="paper"><div class="no">069</div><div><h3>科学技术哲学在中国的兴起与发展</h3><p class="who">刘大椿</p></div></div></a><p class="field"><span>哲学　/　科学技术哲学</span><time>2020-06-22</time><span>32 段　97 句</span></p><div class="acts"><a href="01_分篇精读/069_科学技术哲学在中国的兴起与发展.html" class="key">逐句对照</a><a href="01_分篇精读/069_科学技术哲学在中国的兴起与发展.html#read/69/prose" class="">连读原文</a><a href="01_分篇精读/069_科学技术哲学在中国的兴起与发展.html#read/69/chart" class="">论证树</a><a href="02_分篇长图/069_科学技术哲学在中国的兴起与发展.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-06/22/nw.D110000gmrb_20200622_1-15.htm" class="source">原刊 ↗</a></div></article><article data-id="70" id="no070"><a href="01_分篇精读/070_近代英国经济崛起中的欧洲大陆因素.html" class="main"><div class="paper"><div class="no">070</div><div><h3>近代英国经济崛起中的欧洲大陆因素</h3><p class="who">刘景华</p></div></div></a><p class="field"><span>世界史　/　经济史</span><time>2020-06-01</time><span>6 段　48 句</span></p><div class="acts"><a href="01_分篇精读/070_近代英国经济崛起中的欧洲大陆因素.html" class="key">逐句对照</a><a href="01_分篇精读/070_近代英国经济崛起中的欧洲大陆因素.html#read/70/prose" class="">连读原文</a><a href="01_分篇精读/070_近代英国经济崛起中的欧洲大陆因素.html#read/70/chart" class="">论证树</a><a href="02_分篇长图/070_近代英国经济崛起中的欧洲大陆因素.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-06/01/nw.D110000gmrb_20200601_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="71" id="no071"><a href="01_分篇精读/071_阿尔米纳：希腊与近东文明交汇的集散中心.html" class="main"><div class="paper"><div class="no">071</div><div><h3>阿尔米纳：希腊与近东文明交汇的集散中心</h3><p class="who">李永斌</p></div></div></a><p class="field"><span>世界史　/　古代地中海史</span><time>2020-05-03</time><span>7 段　45 句</span></p><div class="acts"><a href="01_分篇精读/071_阿尔米纳：希腊与近东文明交汇的集散中心.html" class="key">逐句对照</a><a href="01_分篇精读/071_阿尔米纳：希腊与近东文明交汇的集散中心.html#read/71/prose" class="">连读原文</a><a href="01_分篇精读/071_阿尔米纳：希腊与近东文明交汇的集散中心.html#read/71/chart" class="">论证树</a><a href="02_分篇长图/071_阿尔米纳：希腊与近东文明交汇的集散中心.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-05/03/nw.D110000gmrb_20200503_3-03.htm" class="source">原刊 ↗</a></div></article><article data-id="72" id="no072"><a href="01_分篇精读/072_跨国史视阈下丝绸之路城市史的研究和书写.html" class="main"><div class="paper"><div class="no">072</div><div><h3>跨国史视阈下丝绸之路城市史的研究和书写</h3><p class="who">车效梅</p></div></div></a><p class="field"><span>世界史　/　城市史</span><time>2020-03-16</time><span>9 段　44 句</span></p><div class="acts"><a href="01_分篇精读/072_跨国史视阈下丝绸之路城市史的研究和书写.html" class="key">逐句对照</a><a href="01_分篇精读/072_跨国史视阈下丝绸之路城市史的研究和书写.html#read/72/prose" class="">连读原文</a><a href="01_分篇精读/072_跨国史视阈下丝绸之路城市史的研究和书写.html#read/72/chart" class="">论证树</a><a href="02_分篇长图/072_跨国史视阈下丝绸之路城市史的研究和书写.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-03/16/nw.D110000gmrb_20200316_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="73" id="no073"><a href="01_分篇精读/073_全球史视角下的1918年大流感.html" class="main"><div class="paper"><div class="no">073</div><div><h3>全球史视角下的1918年大流感</h3><p class="who">刘文明</p></div></div></a><p class="field"><span>世界史　/　全球史</span><time>2020-03-11</time><span>12 段　53 句</span></p><div class="acts"><a href="01_分篇精读/073_全球史视角下的1918年大流感.html" class="key">逐句对照</a><a href="01_分篇精读/073_全球史视角下的1918年大流感.html#read/73/prose" class="">连读原文</a><a href="01_分篇精读/073_全球史视角下的1918年大流感.html#read/73/chart" class="">论证树</a><a href="02_分篇长图/073_全球史视角下的1918年大流感.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-03/11/nw.D110000gmrb_20200311_1-16.htm" class="source">原刊 ↗</a></div></article><article data-id="74" id="no074"><a href="01_分篇精读/074_海外华商史研究的新视角.html" class="main"><div class="paper"><div class="no">074</div><div><h3>海外华商史研究的新视角</h3><p class="who">张秋生</p></div></div></a><p class="field"><span>区域国别研究　/　华侨华人研究</span><time>2020-02-03</time><span>5 段　35 句</span></p><div class="acts"><a href="01_分篇精读/074_海外华商史研究的新视角.html" class="key">逐句对照</a><a href="01_分篇精读/074_海外华商史研究的新视角.html#read/74/prose" class="">连读原文</a><a href="01_分篇精读/074_海外华商史研究的新视角.html#read/74/chart" class="">论证树</a><a href="02_分篇长图/074_海外华商史研究的新视角.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-02/03/nw.D110000gmrb_20200203_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="75" id="no075"><a href="01_分篇精读/075_建设人民满意的服务型政府.html" class="main"><div class="paper"><div class="no">075</div><div><h3>建设人民满意的服务型政府</h3><p class="who">燕继荣</p></div></div></a><p class="field"><span>政治学　/　行政管理</span><time>2020-01-21</time><span>9 段　42 句</span></p><div class="acts"><a href="01_分篇精读/075_建设人民满意的服务型政府.html" class="key">逐句对照</a><a href="01_分篇精读/075_建设人民满意的服务型政府.html#read/75/prose" class="">连读原文</a><a href="01_分篇精读/075_建设人民满意的服务型政府.html#read/75/chart" class="">论证树</a><a href="02_分篇长图/075_建设人民满意的服务型政府.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-01/21/nw.D110000gmrb_20200121_2-16.htm" class="source">原刊 ↗</a></div></article><article data-id="76" id="no076"><a href="01_分篇精读/076_发挥政治学在国家治理中的作用.html" class="main"><div class="paper"><div class="no">076</div><div><h3>发挥政治学在国家治理中的作用</h3><p class="who">桑玉成</p></div></div></a><p class="field"><span>政治学　/　政治学理论</span><time>2020-01-21</time><span>11 段　35 句</span></p><div class="acts"><a href="01_分篇精读/076_发挥政治学在国家治理中的作用.html" class="key">逐句对照</a><a href="01_分篇精读/076_发挥政治学在国家治理中的作用.html#read/76/prose" class="">连读原文</a><a href="01_分篇精读/076_发挥政治学在国家治理中的作用.html#read/76/chart" class="">论证树</a><a href="02_分篇长图/076_发挥政治学在国家治理中的作用.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-01/21/nw.D110000gmrb_20200121_3-16.htm" class="source">原刊 ↗</a></div></article><article data-id="77" id="no077"><a href="01_分篇精读/077_政府治理现代化的责任逻辑与结构体系.html" class="main"><div class="paper"><div class="no">077</div><div><h3>政府治理现代化的责任逻辑与结构体系</h3><p class="who">张贤明</p></div></div></a><p class="field"><span>政治学　/　行政管理</span><time>2020-01-21</time><span>13 段　58 句</span></p><div class="acts"><a href="01_分篇精读/077_政府治理现代化的责任逻辑与结构体系.html" class="key">逐句对照</a><a href="01_分篇精读/077_政府治理现代化的责任逻辑与结构体系.html#read/77/prose" class="">连读原文</a><a href="01_分篇精读/077_政府治理现代化的责任逻辑与结构体系.html#read/77/chart" class="">论证树</a><a href="02_分篇长图/077_政府治理现代化的责任逻辑与结构体系.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-01/21/nw.D110000gmrb_20200121_4-16.htm" class="source">原刊 ↗</a></div></article><article data-id="78" id="no078"><a href="01_分篇精读/078_大西洋史研究的兴起和发展.html" class="main"><div class="paper"><div class="no">078</div><div><h3>大西洋史研究的兴起和发展</h3><p class="who">施诚</p></div></div></a><p class="field"><span>世界史　/　大西洋史</span><time>2020-01-20</time><span>11 段　46 句　另列 5 句</span></p><div class="acts"><a href="01_分篇精读/078_大西洋史研究的兴起和发展.html" class="key">逐句对照</a><a href="01_分篇精读/078_大西洋史研究的兴起和发展.html#read/78/prose" class="">连读原文</a><a href="01_分篇精读/078_大西洋史研究的兴起和发展.html#read/78/chart" class="">论证树</a><a href="02_分篇长图/078_大西洋史研究的兴起和发展.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-01/20/nw.D110000gmrb_20200120_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="79" id="no079"><a href="01_分篇精读/079_构建中国特色的区域与国别研究.html" class="main"><div class="paper"><div class="no">079</div><div><h3>构建中国特色的区域与国别研究</h3><p class="who">钱乘旦</p></div></div></a><p class="field"><span>区域国别研究　/　学科建设与人才培养</span><time>2020-01-06</time><span>13 段　56 句　另列 7 句</span></p><div class="acts"><a href="01_分篇精读/079_构建中国特色的区域与国别研究.html" class="key">逐句对照</a><a href="01_分篇精读/079_构建中国特色的区域与国别研究.html#read/79/prose" class="">连读原文</a><a href="01_分篇精读/079_构建中国特色的区域与国别研究.html#read/79/chart" class="">论证树</a><a href="02_分篇长图/079_构建中国特色的区域与国别研究.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2020-01/06/nw.D110000gmrb_20200106_1-14.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2019"><header><h2>2019 年</h2><small>6 篇</small></header><article data-id="80" id="no080"><a href="01_分篇精读/080_从生命哲学到生命伦理学.html" class="main"><div class="paper"><div class="no">080</div><div><h3>从生命哲学到生命伦理学</h3><p class="who">谢地坤</p></div></div></a><p class="field"><span>哲学　/　伦理学</span><time>2019-12-23</time><span>10 段　47 句</span></p><div class="acts"><a href="01_分篇精读/080_从生命哲学到生命伦理学.html" class="key">逐句对照</a><a href="01_分篇精读/080_从生命哲学到生命伦理学.html#read/80/prose" class="">连读原文</a><a href="01_分篇精读/080_从生命哲学到生命伦理学.html#read/80/chart" class="">论证树</a><a href="02_分篇长图/080_从生命哲学到生命伦理学.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2019-12/23/nw.D110000gmrb_20191223_1-15.htm" class="source">原刊 ↗</a></div></article><article data-id="81" id="no081"><a href="01_分篇精读/081_在变革中赓续传统_在传承中创新发展——中国社会学百年回顾与前瞻.html" class="main"><div class="paper"><div class="no">081</div><div><h3>在变革中赓续传统 在传承中创新发展——中国社会学百年回顾与前瞻</h3><p class="who">李友梅</p></div></div></a><p class="field"><span>社会学　/　社会学史</span><time>2019-10-09</time><span>12 段　39 句</span></p><div class="acts"><a href="01_分篇精读/081_在变革中赓续传统_在传承中创新发展——中国社会学百年回顾与前瞻.html" class="key">逐句对照</a><a href="01_分篇精读/081_在变革中赓续传统_在传承中创新发展——中国社会学百年回顾与前瞻.html#read/81/prose" class="">连读原文</a><a href="01_分篇精读/081_在变革中赓续传统_在传承中创新发展——中国社会学百年回顾与前瞻.html#read/81/chart" class="">论证树</a><a href="02_分篇长图/081_在变革中赓续传统_在传承中创新发展——中国社会学百年回顾与前瞻.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2019-10/09/nw.D110000gmrb_20191009_1-11.htm" class="source">原刊 ↗</a></div></article><article data-id="82" id="no082"><a href="01_分篇精读/082_构建具有中国特色的全球史.html" class="main"><div class="paper"><div class="no">082</div><div><h3>构建具有中国特色的全球史</h3><p class="who">刘新成</p></div></div></a><p class="field"><span>世界史　/　全球史</span><time>2019-09-16</time><span>10 段　61 句</span></p><div class="acts"><a href="01_分篇精读/082_构建具有中国特色的全球史.html" class="key">逐句对照</a><a href="01_分篇精读/082_构建具有中国特色的全球史.html#read/82/prose" class="">连读原文</a><a href="01_分篇精读/082_构建具有中国特色的全球史.html#read/82/chart" class="">论证树</a><a href="02_分篇长图/082_构建具有中国特色的全球史.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2019-09/16/nw.D110000gmrb_20190916_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="83" id="no083"><a href="01_分篇精读/083_20世纪英国马克思主义史学的历史际遇与“文化”转向.html" class="main"><div class="paper"><div class="no">083</div><div><h3>20世纪英国马克思主义史学的历史际遇与“文化”转向</h3><p class="who">梁民愫</p></div></div></a><p class="field"><span>世界史　/　西方史学史</span><time>2019-07-29</time><span>7 段　39 句</span></p><div class="acts"><a href="01_分篇精读/083_20世纪英国马克思主义史学的历史际遇与“文化”转向.html" class="key">逐句对照</a><a href="01_分篇精读/083_20世纪英国马克思主义史学的历史际遇与“文化”转向.html#read/83/prose" class="">连读原文</a><a href="01_分篇精读/083_20世纪英国马克思主义史学的历史际遇与“文化”转向.html#read/83/chart" class="">论证树</a><a href="02_分篇长图/083_20世纪英国马克思主义史学的历史际遇与“文化”转向.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2019-07/29/nw.D110000gmrb_20190729_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="84" id="no084"><a href="01_分篇精读/084_二十世纪中东史学的发展.html" class="main"><div class="paper"><div class="no">084</div><div><h3>二十世纪中东史学的发展</h3><p class="who">韩志斌</p></div></div></a><p class="field"><span>区域国别研究　/　中东研究</span><time>2019-07-29</time><span>8 段　44 句</span></p><div class="acts"><a href="01_分篇精读/084_二十世纪中东史学的发展.html" class="key">逐句对照</a><a href="01_分篇精读/084_二十世纪中东史学的发展.html#read/84/prose" class="">连读原文</a><a href="01_分篇精读/084_二十世纪中东史学的发展.html#read/84/chart" class="">论证树</a><a href="02_分篇长图/084_二十世纪中东史学的发展.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2019-07/29/nw.D110000gmrb_20190729_3-14.htm" class="source">原刊 ↗</a></div></article><article data-id="85" id="no085"><a href="01_分篇精读/085_“在地中海”与“属于地中海”：两种不同的治史路径.html" class="main"><div class="paper"><div class="no">085</div><div><h3>“在地中海”与“属于地中海”：两种不同的治史路径</h3><p class="who">夏继果</p></div></div></a><p class="field"><span>世界史　/　地中海史</span><time>2019-02-25</time><span>7 段　39 句　另列 4 句</span></p><div class="acts"><a href="01_分篇精读/085_“在地中海”与“属于地中海”：两种不同的治史路径.html" class="key">逐句对照</a><a href="01_分篇精读/085_“在地中海”与“属于地中海”：两种不同的治史路径.html#read/85/prose" class="">连读原文</a><a href="01_分篇精读/085_“在地中海”与“属于地中海”：两种不同的治史路径.html#read/85/chart" class="">论证树</a><a href="02_分篇长图/085_“在地中海”与“属于地中海”：两种不同的治史路径.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2019-02/25/nw.D110000gmrb_20190225_2-14.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2018"><header><h2>2018 年</h2><small>11 篇</small></header><article data-id="86" id="no086"><a href="01_分篇精读/086_从古代北京重识西方汉学——《古代北京与西方文明》读后.html" class="main"><div class="paper"><div class="no">086</div><div><h3>从古代北京重识西方汉学——《古代北京与西方文明》读后</h3><p class="who">张西平</p></div></div></a><p class="field"><span>区域国别研究　/　海外汉学</span><time>2018-11-13</time><span>9 段　51 句</span></p><div class="acts"><a href="01_分篇精读/086_从古代北京重识西方汉学——《古代北京与西方文明》读后.html" class="key">逐句对照</a><a href="01_分篇精读/086_从古代北京重识西方汉学——《古代北京与西方文明》读后.html#read/86/prose" class="">连读原文</a><a href="01_分篇精读/086_从古代北京重识西方汉学——《古代北京与西方文明》读后.html#read/86/chart" class="">论证树</a><a href="02_分篇长图/086_从古代北京重识西方汉学——《古代北京与西方文明》读后.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-11/13/nw.D110000gmrb_20181113_1-15.htm" class="source">原刊 ↗</a></div></article><article data-id="87" id="no087"><a href="01_分篇精读/087_“大文学”与“小历史”——20世纪中国文学史书写的错位与困境.html" class="main"><div class="paper"><div class="no">087</div><div><h3>“大文学”与“小历史”——20世纪中国文学史书写的错位与困境</h3><p class="who">余来明</p></div></div></a><p class="field"><span>文学　/　中国文学史</span><time>2018-11-05</time><span>14 段　87 句　另列 8 句</span></p><div class="acts"><a href="01_分篇精读/087_“大文学”与“小历史”——20世纪中国文学史书写的错位与困境.html" class="key">逐句对照</a><a href="01_分篇精读/087_“大文学”与“小历史”——20世纪中国文学史书写的错位与困境.html#read/87/prose" class="">连读原文</a><a href="01_分篇精读/087_“大文学”与“小历史”——20世纪中国文学史书写的错位与困境.html#read/87/chart" class="">论证树</a><a href="02_分篇长图/087_“大文学”与“小历史”——20世纪中国文学史书写的错位与困境.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-11/05/nw.D110000gmrb_20181105_1-13.htm" class="source">原刊 ↗</a></div></article><article data-id="88" id="no088"><a href="01_分篇精读/088_“事实—价值”的辩证法与马克思的正义论.html" class="main"><div class="paper"><div class="no">088</div><div><h3>“事实—价值”的辩证法与马克思的正义论</h3><p class="who">臧峰宇</p></div></div></a><p class="field"><span>哲学　/　伦理学</span><time>2018-10-29</time><span>10 段　47 句</span></p><div class="acts"><a href="01_分篇精读/088_“事实—价值”的辩证法与马克思的正义论.html" class="key">逐句对照</a><a href="01_分篇精读/088_“事实—价值”的辩证法与马克思的正义论.html#read/88/prose" class="">连读原文</a><a href="01_分篇精读/088_“事实—价值”的辩证法与马克思的正义论.html#read/88/chart" class="">论证树</a><a href="02_分篇长图/088_“事实—价值”的辩证法与马克思的正义论.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-10/29/nw.D110000gmrb_20181029_4-15.htm" class="source">原刊 ↗</a></div></article><article data-id="89" id="no089"><a href="01_分篇精读/089_译者的自信——评《杨宪益翻译研究》.html" class="main"><div class="paper"><div class="no">089</div><div><h3>译者的自信——评《杨宪益翻译研究》</h3><p class="who">许钧</p></div></div></a><p class="field"><span>文学　/　翻译研究</span><time>2018-10-28</time><span>8 段　28 句</span></p><div class="acts"><a href="01_分篇精读/089_译者的自信——评《杨宪益翻译研究》.html" class="key">逐句对照</a><a href="01_分篇精读/089_译者的自信——评《杨宪益翻译研究》.html#read/89/prose" class="">连读原文</a><a href="01_分篇精读/089_译者的自信——评《杨宪益翻译研究》.html#read/89/chart" class="">论证树</a><a href="02_分篇长图/089_译者的自信——评《杨宪益翻译研究》.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-10/28/nw.D110000gmrb_20181028_2-12.htm" class="source">原刊 ↗</a></div></article><article data-id="90" id="no090"><a href="01_分篇精读/090_向日常生活发动“袭击”的哲学.html" class="main"><div class="paper"><div class="no">090</div><div><h3>向日常生活发动“袭击”的哲学</h3><p class="who">吴冠军</p></div></div></a><p class="field"><span>哲学　/　外国哲学</span><time>2018-08-20</time><span>7 段　25 句　另列 4 句</span></p><div class="acts"><a href="01_分篇精读/090_向日常生活发动“袭击”的哲学.html" class="key">逐句对照</a><a href="01_分篇精读/090_向日常生活发动“袭击”的哲学.html#read/90/prose" class="">连读原文</a><a href="01_分篇精读/090_向日常生活发动“袭击”的哲学.html#read/90/chart" class="">论证树</a><a href="02_分篇长图/090_向日常生活发动“袭击”的哲学.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-08/20/nw.D110000gmrb_20180820_1-11.htm" class="source">原刊 ↗</a></div></article><article data-id="91" id="no091"><a href="01_分篇精读/091_欧洲文明的早期构建.html" class="main"><div class="paper"><div class="no">091</div><div><h3>欧洲文明的早期构建</h3><p class="who">侯建新</p></div></div></a><p class="field"><span>世界史　/　欧洲中世纪史</span><time>2018-08-13</time><span>6 段　65 句</span></p><div class="acts"><a href="01_分篇精读/091_欧洲文明的早期构建.html" class="key">逐句对照</a><a href="01_分篇精读/091_欧洲文明的早期构建.html#read/91/prose" class="">连读原文</a><a href="01_分篇精读/091_欧洲文明的早期构建.html#read/91/chart" class="">论证树</a><a href="02_分篇长图/091_欧洲文明的早期构建.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-08/13/nw.D110000gmrb_20180813_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="92" id="no092"><a href="01_分篇精读/092_明清政府对基层社会管理的多样性——以江南市镇为中心的考察.html" class="main"><div class="paper"><div class="no">092</div><div><h3>明清政府对基层社会管理的多样性——以江南市镇为中心的考察</h3><p class="who">张海英</p></div></div></a><p class="field"><span>政治学　/　政治制度史</span><time>2018-08-06</time><span>22 段　98 句</span></p><div class="acts"><a href="01_分篇精读/092_明清政府对基层社会管理的多样性——以江南市镇为中心的考察.html" class="key">逐句对照</a><a href="01_分篇精读/092_明清政府对基层社会管理的多样性——以江南市镇为中心的考察.html#read/92/prose" class="">连读原文</a><a href="01_分篇精读/092_明清政府对基层社会管理的多样性——以江南市镇为中心的考察.html#read/92/chart" class="">论证树</a><a href="02_分篇长图/092_明清政府对基层社会管理的多样性——以江南市镇为中心的考察.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-08/06/nw.D110000gmrb_20180806_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="93" id="no093"><a href="01_分篇精读/093_历史上中国与阿拉伯国家的交往及其影响.html" class="main"><div class="paper"><div class="no">093</div><div><h3>历史上中国与阿拉伯国家的交往及其影响</h3><p class="who">王铁铮</p></div></div></a><p class="field"><span>区域国别研究　/　中阿关系研究</span><time>2018-07-02</time><span>8 段　60 句</span></p><div class="acts"><a href="01_分篇精读/093_历史上中国与阿拉伯国家的交往及其影响.html" class="key">逐句对照</a><a href="01_分篇精读/093_历史上中国与阿拉伯国家的交往及其影响.html#read/93/prose" class="">连读原文</a><a href="01_分篇精读/093_历史上中国与阿拉伯国家的交往及其影响.html#read/93/chart" class="">论证树</a><a href="02_分篇长图/093_历史上中国与阿拉伯国家的交往及其影响.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-07/02/nw.D110000gmrb_20180702_2-14.htm" class="source">原刊 ↗</a></div></article><article data-id="94" id="no094"><a href="01_分篇精读/094_探索区域史研究的新路径——霍登和珀塞尔的地中海史研究.html" class="main"><div class="paper"><div class="no">094</div><div><h3>探索区域史研究的新路径——霍登和珀塞尔的地中海史研究</h3><p class="who">夏继果</p></div></div></a><p class="field"><span>世界史　/　地中海史</span><time>2018-06-04</time><span>15 段　54 句</span></p><div class="acts"><a href="01_分篇精读/094_探索区域史研究的新路径——霍登和珀塞尔的地中海史研究.html" class="key">逐句对照</a><a href="01_分篇精读/094_探索区域史研究的新路径——霍登和珀塞尔的地中海史研究.html#read/94/prose" class="">连读原文</a><a href="01_分篇精读/094_探索区域史研究的新路径——霍登和珀塞尔的地中海史研究.html#read/94/chart" class="">论证树</a><a href="02_分篇长图/094_探索区域史研究的新路径——霍登和珀塞尔的地中海史研究.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-06/04/nw.D110000gmrb_20180604_1-14.htm" class="source">原刊 ↗</a></div></article><article data-id="95" id="no095"><a href="01_分篇精读/095_比较视阈中新型政党制度的结构关系.html" class="main"><div class="paper"><div class="no">095</div><div><h3>比较视阈中新型政党制度的结构关系</h3><p class="who">周淑真</p></div></div></a><p class="field"><span>政治学　/　政党政治</span><time>2018-04-28</time><span>9 段　33 句</span></p><div class="acts"><a href="01_分篇精读/095_比较视阈中新型政党制度的结构关系.html" class="key">逐句对照</a><a href="01_分篇精读/095_比较视阈中新型政党制度的结构关系.html#read/95/prose" class="">连读原文</a><a href="01_分篇精读/095_比较视阈中新型政党制度的结构关系.html#read/95/chart" class="">论证树</a><a href="02_分篇长图/095_比较视阈中新型政党制度的结构关系.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-04/28/nw.D110000gmrb_20180428_3-07.htm" class="source">原刊 ↗</a></div></article><article data-id="96" id="no096"><a href="01_分篇精读/096_乡村振兴中的生态文明智慧.html" class="main"><div class="paper"><div class="no">096</div><div><h3>乡村振兴中的生态文明智慧</h3><p class="who">朱启臻</p></div></div></a><p class="field"><span>社会学　/　农村社会学</span><time>2018-02-24</time><span>19 段　51 句</span></p><div class="acts"><a href="01_分篇精读/096_乡村振兴中的生态文明智慧.html" class="key">逐句对照</a><a href="01_分篇精读/096_乡村振兴中的生态文明智慧.html#read/96/prose" class="">连读原文</a><a href="01_分篇精读/096_乡村振兴中的生态文明智慧.html#read/96/chart" class="">论证树</a><a href="02_分篇长图/096_乡村振兴中的生态文明智慧.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2018-02/24/nw.D110000gmrb_20180224_1-09.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="year2017"><header><h2>2017 年</h2><small>4 篇</small></header><article data-id="97" id="no097"><a href="01_分篇精读/097_宗教礼仪制度与古希腊城邦的构建.html" class="main"><div class="paper"><div class="no">097</div><div><h3>宗教礼仪制度与古希腊城邦的构建</h3><p class="who">魏凤莲</p></div></div></a><p class="field"><span>世界史　/　古希腊史</span><time>2017-08-16</time><span>12 段　55 句</span></p><div class="acts"><a href="01_分篇精读/097_宗教礼仪制度与古希腊城邦的构建.html" class="key">逐句对照</a><a href="01_分篇精读/097_宗教礼仪制度与古希腊城邦的构建.html#read/97/prose" class="">连读原文</a><a href="01_分篇精读/097_宗教礼仪制度与古希腊城邦的构建.html#read/97/chart" class="">论证树</a><a href="02_分篇长图/097_宗教礼仪制度与古希腊城邦的构建.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2017-08/16/nw.D110000gmrb_20170816_2-11.htm" class="source">原刊 ↗</a></div></article><article data-id="98" id="no098"><a href="01_分篇精读/098_中国问题与马克思主义学术的中国化.html" class="main"><div class="paper"><div class="no">098</div><div><h3>中国问题与马克思主义学术的中国化</h3><p class="who">吴晓明</p></div></div></a><p class="field"><span>哲学　/　马克思主义哲学</span><time>2017-08-14</time><span>9 段　52 句</span></p><div class="acts"><a href="01_分篇精读/098_中国问题与马克思主义学术的中国化.html" class="key">逐句对照</a><a href="01_分篇精读/098_中国问题与马克思主义学术的中国化.html#read/98/prose" class="">连读原文</a><a href="01_分篇精读/098_中国问题与马克思主义学术的中国化.html#read/98/chart" class="">论证树</a><a href="02_分篇长图/098_中国问题与马克思主义学术的中国化.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2017-08/14/nw.D110000gmrb_20170814_2-15.htm" class="source">原刊 ↗</a></div></article><article data-id="99" id="no099"><a href="01_分篇精读/099_一书读懂丝绸之路.html" class="main"><div class="paper"><div class="no">099</div><div><h3>一书读懂丝绸之路</h3><p class="who">荣新江</p></div></div></a><p class="field"><span>世界史　/　中外交流史</span><time>2017-04-13</time><span>8 段　26 句</span></p><div class="acts"><a href="01_分篇精读/099_一书读懂丝绸之路.html" class="key">逐句对照</a><a href="01_分篇精读/099_一书读懂丝绸之路.html#read/99/prose" class="">连读原文</a><a href="01_分篇精读/099_一书读懂丝绸之路.html#read/99/chart" class="">论证树</a><a href="02_分篇长图/099_一书读懂丝绸之路.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2017-04/13/nw.D110000gmrb_20170413_3-16.htm" class="source">原刊 ↗</a></div></article><article data-id="100" id="no100"><a href="01_分篇精读/100_“东方”与“西方”二分法的历史渊源.html" class="main"><div class="paper"><div class="no">100</div><div><h3>“东方”与“西方”二分法的历史渊源</h3><p class="who">李永斌</p></div></div></a><p class="field"><span>世界史　/　思想史</span><time>2017-02-27</time><span>11 段　58 句</span></p><div class="acts"><a href="01_分篇精读/100_“东方”与“西方”二分法的历史渊源.html" class="key">逐句对照</a><a href="01_分篇精读/100_“东方”与“西方”二分法的历史渊源.html#read/100/prose" class="">连读原文</a><a href="01_分篇精读/100_“东方”与“西方”二分法的历史渊源.html#read/100/chart" class="">论证树</a><a href="02_分篇长图/100_“东方”与“西方”二分法的历史渊源.png" class="">长图</a><a href="https://epaper.gmw.cn/gmrb/html/2017-02/27/nw.D110000gmrb_20170227_1-14.htm" class="source">原刊 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section><section id="appendix"><header><h2>别刊附录</h2><small>3 篇</small></header><article data-id="101" id="no附01"><a href="04_别刊附录/附01_区域国别学助力中国外交学自主知识体系构建.html" class="main"><div class="paper"><div class="no">附01</div><div><h3>区域国别学助力中国外交学自主知识体系构建</h3><p class="who">翟崑</p></div></div></a><p class="field"><span>区域国别研究　/　外交学</span><time>2026-12-17</time><span>7 段　43 句</span></p><div class="acts"><a href="04_别刊附录/附01_区域国别学助力中国外交学自主知识体系构建.html" class="key">逐句对照</a><a href="04_别刊附录/附01_区域国别学助力中国外交学自主知识体系构建.html#read/101/prose" class="">连读原文</a><a href="04_别刊附录/附01_区域国别学助力中国外交学自主知识体系构建.html#read/101/chart" class="">论证树</a><a href="04_别刊附录/附01_区域国别学助力中国外交学自主知识体系构建.png" class="">长图</a><a href="https://www.cssn.cn/qygbx/202612/t20261217_6084985.shtml" class="source">出处 ↗</a></div></article><article data-id="102" id="no附02"><a href="04_别刊附录/附02_中国化“全球史观”概念的生成.html" class="main"><div class="paper"><div class="no">附02</div><div><h3>中国化“全球史观”概念的生成</h3><p class="who">刘文明</p></div></div></a><p class="field"><span>世界史　/　全球史</span><time>2023-12-18</time><span>13 段　55 句</span></p><div class="acts"><a href="04_别刊附录/附02_中国化“全球史观”概念的生成.html" class="key">逐句对照</a><a href="04_别刊附录/附02_中国化“全球史观”概念的生成.html#read/102/prose" class="">连读原文</a><a href="04_别刊附录/附02_中国化“全球史观”概念的生成.html#read/102/chart" class="">论证树</a><a href="04_别刊附录/附02_中国化“全球史观”概念的生成.png" class="">长图</a><a href="https://www.cssn.cn/skgz/bwyc/202312/t20231218_5717898.shtml" class="source">出处 ↗</a></div></article><article data-id="103" id="no附03"><a href="04_别刊附录/附03_雅典民主以奴隶制为基础.html" class="main"><div class="paper"><div class="no">附03</div><div><h3>雅典民主以奴隶制为基础</h3><p class="who">晏绍祥</p></div></div></a><p class="field"><span>世界史　/　古希腊史</span><time>2023-09-27</time><span>10 段　71 句</span></p><div class="acts"><a href="04_别刊附录/附03_雅典民主以奴隶制为基础.html" class="key">逐句对照</a><a href="04_别刊附录/附03_雅典民主以奴隶制为基础.html#read/103/prose" class="">连读原文</a><a href="04_别刊附录/附03_雅典民主以奴隶制为基础.html#read/103/chart" class="">论证树</a><a href="04_别刊附录/附03_雅典民主以奴隶制为基础.png" class="">长图</a><a href="https://www.cssn.cn/skgz/bwyc/202309/t20230927_5688058.shtml" class="source">出处 ↗</a></div></article><a href="#top" class="top">回目录 ↑</a></section></div></div></main><footer>《光明日报》原文与逐句分析　5,458 句（含导语）<a href="index.html" class="">返回扉页 →</a></footer><script>(()=>{'use strict';
+/* 纸张、光源与阅读设置。主站、分篇和独立目录共用一套控件。 */
+function paperControls(onChange){
+ const {v,mq,reset,paint,key,read}=window.gmLook,D=document.documentElement,body=document.body;
+ const moods=[['sun','晴窗','晴'],['mist','烟青','雨'],['lamp','夜读','月']];
+ const what=[['light','窗影','随风移动的枝影与光斑'],['dust','微尘与水光','扉页的浮尘、落叶、雨滴和倒影'],['turn','切换动画','页面、阅读方式及按钮的过渡']];
+ let box=null,trigger=null,area=null,active=false;
+ function sync(){
+  if(!box)return;
+  const label=moods.find(a=>a[0]===v.tone)[1];
+  trigger.setAttribute('aria-label','纸色与动效，当前为'+label);
+  area.querySelectorAll('[name="paper-tone"]').forEach(el=>el.checked=el.value===v.tone);
+  area.querySelectorAll('[data-fx]').forEach(el=>{
+   el.checked=el.dataset.fx==='light'?v.light:(!mq.matches&&v[el.dataset.fx]);
+   el.disabled=mq.matches&&el.dataset.fx!=='light';
+  });
+  area.querySelector('.motionMessage').hidden=!mq.matches
+ }
+ function apply(s){
+  Object.assign(v,s);paint();sync();
+  try{localStorage.setItem(key,JSON.stringify(v));area.querySelector('.paperError').hidden=true}catch{area.querySelector('.paperError').hidden=false}
+  onChange()
+ }
+ let changing=null;
+ function store(s){
+  const fade=s.tone&&s.tone!==v.tone&&D.dataset.turn==='on'&&typeof document.startViewTransition==='function'&&!document.hidden;
+  changing?.skipTransition?.();
+  if(!fade){changing=null;D.classList.remove('printChange');apply(s);return}
+  D.classList.add('printChange');
+  const turn=document.startViewTransition(()=>{if(changing===turn)apply(s)});
+  changing=turn;
+  turn.ready.catch(()=>{});
+  turn.finished.finally(()=>{if(changing===turn){D.classList.remove('printChange');changing=null}})
+ }
+ function dismiss(back=false){
+  if(!active)return;
+  active=false;
+  area.hidden=true;trigger.setAttribute('aria-expanded','false');box.classList.remove('isOpen');
+  if(back)trigger.focus({preventScroll:true})
+ }
+ function toggle(){
+  if(active){dismiss();return}
+  active=true;area.hidden=false;box.classList.add('isOpen');trigger.setAttribute('aria-expanded','true');
+  const a=trigger.getBoundingClientRect();
+  area.style.setProperty('--max-sheet',Math.max(150,innerHeight-a.bottom-27)+'px')
+ }
+ function mount(){
+  const host=document.querySelector('.mastline,header.m');
+  dismiss();if(!host||body.dataset.view==='plate')return;
+  box=document.createElement('div');box.className='paperMenu';
+  const tones=moods.map(([t,label,ch])=>'<label class="sample" data-swatch="'+t+'"><input type="radio" name="paper-tone" value="'+t+'" aria-label="'+label+'"><span aria-hidden="true"><i>'+ch+'</i></span><b>'+label+'</b></label>').join('');
+  const controls=what.map(([k,label,description])=>'<label class="effectLine"><span>'+label+'<small id="help-'+k+'">'+description+'</small></span><input type="checkbox" role="switch" data-fx="'+k+'" aria-label="'+label+'" aria-describedby="help-'+k+'"></label>').join('');
+  box.innerHTML='<button type="button" class="paperKey" id="paperKey" aria-expanded="false" aria-controls="paperOptions" title="纸色与动效"><span class="dial" aria-hidden="true"></span><span class="keyLabel">纸色</span><i aria-hidden="true"></i></button>'+
+   '<div id="paperOptions" role="region" aria-labelledby="paperName" hidden><div class="paperCap"><h2 id="paperName">纸色与动效</h2><button class="paperClose" aria-label="关闭纸色设置" type="button">×</button></div>'+
+   '<fieldset class="paperTones" aria-label="纸色">'+tones+'</fieldset><div class="motionGroup">'+controls+'</div>'+
+   '<p class="motionMessage" hidden>已跟随系统减少动态效果，窗影保持静止。</p><p class="paperError" hidden>浏览器未允许保存，设置仅在本页生效。</p>'+
+   '<div class="paperFoot"><button class="paperReset" type="button">恢复默认</button><button class="applyPaper" type="button">完成</button></div></div>';
+  host.append(box);trigger=box.querySelector('.paperKey');area=box.querySelector('#paperOptions');sync();
+  box.addEventListener('click',e=>{
+   if(e.target.closest('.paperKey'))toggle();
+   else if(e.target.closest('.paperClose,.applyPaper'))dismiss(true);
+   else if(e.target.closest('.paperReset'))store({...reset})
+  });
+  box.addEventListener('change',e=>{
+   const t=e.target;
+   if(t.name==='paper-tone')store({tone:t.value});
+   else if(t.dataset.fx)store({[t.dataset.fx]:t.checked})
+  })
+ }
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('button[data-day]');if(!t)return;
+  if(moods.some(([k])=>t.dataset.day===k))store({tone:t.dataset.day})
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){dismiss(true);e.stopPropagation();e.preventDefault()}},true);
+ for(const ev of ['pointerdown','focusin'])document.addEventListener(ev,e=>{if(active&&!box.contains(e.target))dismiss()},true);
+ addEventListener('resize',()=>{if(active)dismiss()},{passive:true});
+ const resetMotion=()=>{paint();sync();onChange()};
+ if(mq.addEventListener)mq.addEventListener('change',resetMotion);else mq.addListener(resetMotion);
+ addEventListener('storage',e=>{if(e.key===key){Object.assign(v,read(e.newValue));resetMotion()}});
+ addEventListener('pageshow',e=>{
+  if(!e.persisted)return;try{Object.assign(v,read(localStorage.getItem(key)));resetMotion()}catch{}
+ });
+ return {mount,dismiss}
+}
+
+/* 光照以实时合成的栅格纹理呈现。全部纹理只创建一次，阅读时无需重绘画布。 */
+function studioLight(){
+ const body=document.body,root=document.documentElement;
+ const pi=Math.PI,sin=Math.sin,cos=Math.cos,min=Math.min,max=Math.max,pow=Math.pow,abs=Math.abs,exp=Math.exp;
+ const clamp=(a,lo,hi)=>max(lo,min(a,hi));
+ const rnd=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const small=matchMedia('(max-width:700px)');
+ function bitmap(w,h=w){const x=document.createElement('canvas');x.width=w;x.height=h;return x}
+ function raster(w,h,put){
+  const c=bitmap(w,h),ctx=c.getContext('2d'),im=ctx.createImageData(w,h),p=im.data;
+  put(p,w,h);ctx.putImageData(im,0,0);return c
+ }
+ const stage=document.createElement('div');stage.id='daybreak';stage.setAttribute('aria-hidden','true');
+ stage.innerHTML='<div class="lightWell"></div><div class="eastWindow"></div><div class="passLight"></div><div class="bough nearBough"></div><div class="bough farBough"></div><div class="paperFiber"></div>';
+ body.prepend(stage);
+ function grain(){
+  let f=rnd(37731);
+  const w=380,h=380;
+  return raster(w,h,d=>{
+   const noise=new Float32Array(w*h);
+   for(let i=0;i<noise.length;i++)noise[i]=(f()+f()+f()-1.5)*.74;
+   for(let a=0;a<3650;a++){
+    const x=w*f(),y=h*f(),angle=pi*f(),n=2+f()**4*24,ox=cos(angle),oy=sin(angle)*.85,light=(f()-.56)*1.45;
+    for(let j=0;j<n;j++){
+     let k=((y+oy*j+.25*sin(j/3)+h|0)%h)*w+((x+ox*j+w|0)%w);
+     noise[k]+=light*sin(pi*j/n)
+    }
+   }
+   for(let i=0;i<noise.length;i++){let k=4*i,t=noise[i]>0?255:7;d[k]=d[k+1]=d[k+2]=t;d[k+3]=min(180,abs(noise[i])*132)}
+  })
+ }
+ // 从 7 枚掌状裂片的脉序逐像素求色，随距离改变叶缘、透光与清晰度。
+ function maple(seed,shade=false){
+  const f=rnd(seed),w=112,h=104;
+  return raster(w,h,d=>{
+   function point(x,y,r,g,b,a){
+    if(x<0||y<0||x>=w||y>=h)return;
+    let k=((y|0)*w+(x|0))*4;
+    if(d[k+3]>a)return;d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=a
+   }
+   for(let i=-3;i<=3;i++){
+    const angle=i*.623+.085*(f()-.5),size=(.92+f()*.14)*[50,44,40,26][abs(i)],width=7.2+3*f()-abs(i)*.68;
+    const x=sin(angle),y=-cos(angle),sway=4*(f()-.5),shadev=.77+.29*f();
+    for(let a=0;a<size;a+=.65){
+     let t=a/size,r=width*pow(sin(pi*pow(t,.74)),.93)+.28+.66*sin(21*pi*t),cx=56+x*a+y*t*t*sway,cy=53+y*a-x*t*t*sway;
+     for(let b=-r;b<r;b+=.65){
+      let edge=abs(b/r),vein=abs(b)<.52||abs(sin((a-.9*abs(b))*.74))<.10;
+      let l=clamp(((b/r)*.075+.94+edge*.05+(vein?.1:0)+.17*(f()-.5)+.10*t)*shadev,.54,1.24);
+      point(cx+y*b,cy-x*b,shade?0:171*l+10,shade?0:55*l*l+4,shade?0:31*l,edge>.96?158:246)
+     }
+    }
+   }
+   for(let j=0;j<72;j++)point(56+3.6*sin(j/43),52+j*.61,shade?0:131,shade?0:57,shade?0:36,220)
+  })
+ }
+ function impression(){
+  const rng=rnd(3249),w=768,h=504,b=bitmap(w,h),ctx=b.getContext('2d');
+  const shapes=[maple(3,true),maple(31,true),maple(18,true)];
+  // 枝条和远叶的投影只保留半影。大枝来自画幅外，光穿过叶片间的空隙。
+  const grain=bitmap(30),g=grain.getContext('2d'),c=g.createRadialGradient(15,15,0,15,15,15);
+  c.addColorStop(0,'#000');c.addColorStop(.8,'#000');c.addColorStop(1,'#0000');g.fillStyle=c;g.fillRect(0,0,30,30);
+  function spray(x,y,s,n,dir){
+   for(let j=0;j<n;j++){
+    const u=s*(.48+rng()*.87),q=dir+(rng()-.5)*4.6;
+    ctx.save();ctx.translate(x+(rng()-.48)*s*1.04+cos(q)*u*.36,y+(rng()-.5)*s*.74+sin(q)*u*.49);
+    ctx.rotate(q+pi/2);ctx.scale(.48+rng()*.63,.66+rng()*.6);
+    ctx.globalAlpha=.54+rng()*.46;ctx.drawImage(shapes[j%3],-u*.5,-u*.5,u,u);ctx.restore()
+   }
+  }
+  function twig(x,y,dir,l,r,n){
+   let s=dir,turn=(rng()-.5)*.7,k=0;
+   for(let j=0;j<l;j+=.95){
+    const t=j/l;
+    s+=turn/l+.002*(rng()-.5);x+=cos(s);y+=sin(s);
+    const size=(1-t*.8)*r;
+    ctx.drawImage(grain,x-size,y-size,size*2,size*2);
+    if(n&&t>.21+k*.287){
+      k++;const a=s+(.52+rng()*.61)*(k%2?1:-1);
+      twig(x,y,a,l*(.33+.17*rng()),r*.47,n-1)
+    }
+   }
+   if(n===0||n===1)spray(x,y,(67+40*rng())*(n?.95:.88),n?2:3,s)
+  }
+  twig(786,-35,2.87,375,13,2);twig(797,27,2.42,352,11,2);twig(822,117,1.89,230,8,2);twig(495,-69,3.0,278,8,1);
+  const soft=bitmap(w,h),sc=soft.getContext('2d');sc.filter='blur(3.95px)';sc.drawImage(b,0,0);
+  return soft
+ }
+ function cast(){
+  if(stage.dataset.stamped)return;
+  stage.dataset.stamped='1';
+  try{
+   const raw=grain();stage.style.setProperty('--fibre','url('+raw.toDataURL()+')');
+   root.style.setProperty('--fleck','url('+raw.toDataURL()+')');
+   const print=impression();
+   stage.style.setProperty('--bough','url('+print.toDataURL()+')')
+  }catch{}
+ }
+ const pool=stage.querySelector('.passLight');
+ let traceTime=0;
+ document.addEventListener('pointermove',e=>{
+  if(body.dataset.view!=='home'||e.pointerType==='touch'||root.dataset.light!=='on'||root.dataset.motion==='still'||document.hidden||performance.now()-traceTime<80)return;
+  traceTime=performance.now();
+  const hit=e.target.closest('.hero,.mastline,.fieldstrip');
+  pool.classList.toggle('present',!!hit);
+  if(hit)pool.style.transform='translate3d(calc('+e.clientX+'px - 50%),calc('+e.clientY+'px - 50%),0)'
+ },{passive:true});
+ document.addEventListener('pointerleave',()=>pool.classList.remove('present'),{passive:true});
+ let lightRequest=0;
+ function arrive(){
+  if(!stage.dataset.stamped&&!lightRequest){
+   lightRequest=requestAnimationFrame(()=>{lightRequest=0;if(body.dataset.view!=='plate')cast()})
+  }
+ }
+ const fx=river({root,body,rnd,small,bitmap,raster,maple,clamp});
+ function show(){
+  if(body.dataset.view!=='plate')arrive();
+  fx.connect()
+ }
+ function quiet(){stage.classList.toggle('quiet',document.hidden);fx.pause()}
+ document.addEventListener('visibilitychange',quiet);
+ addEventListener('pagehide',()=>fx.pause(true));
+ addEventListener('pageshow',()=>fx.pause());
+ return {show,change(){fx.connect()},leave(){fx.dispose()}}
+}
+
+/* 江面。各粒子以景深确定速度和虚焦半径。只在题图可见时更新。 */
+function river({root,body,rnd,small,bitmap,raster,maple,clamp}){
+ const pi=Math.PI,sin=Math.sin,cos=Math.cos,exp=Math.exp,pow=Math.pow;
+ let state=null,frame=0,visible=false,last=0,elapsed=1.9,stock=null;
+ const cursor={x:-1,y:-1,dx:0,dy:0,heat:0};
+ const profile=()=>root.dataset.tone;
+ function lamp(c){
+  let s=bitmap(66),p=s.getContext('2d'),g=p.createRadialGradient(33,33,0,33,33,33);
+  for(let [t,a] of [[0,1],[.1,.98],[.2,.83],[.37,.36],[.7,.09],[1,0]])g.addColorStop(t,'rgba('+c+','+a+')');
+  p.fillStyle=g;p.fillRect(0,0,66,66);return s
+ }
+ const newStock=()=>({ring:circle(200,40),red:lamp('166,55,25'),pine:lamp('77,86,65'),dew:lamp('255,251,220'),wheat:lamp('245,197,131'),leaf:[maple(7),maple(23),maple(91)]});
+ function items(){
+  const f=rnd(794);
+  const motes=Array.from({length:small.matches?37:90},(_,j)=>({
+   x:f(),y:f(),phase:f()*6.283,scale:f(),speed:.66+f()*.71,depth:.26+.9*f(),air:1.7+f()*3,windX:0,windY:0,color:f(),k:j
+  }));
+  const sparks=Array.from({length:small.matches?13:34},(_,i)=>({x:.062+f()*.32,y:.568+.31*f(),phase:f()*6.28,rate:.76+f()*1.88,len:2.1+f()*6.1}));
+  return {motes,sparks}
+ }
+ function prepare(){
+  if(!state)return;
+  let s=state,w=s.img.clientWidth,h=s.img.clientHeight;if(!w||!h)return;
+  let ratio=Math.min(2,devicePixelRatio||1,1830/w);
+  s.el.width=Math.round(w*ratio);s.el.height=Math.round(h*ratio);s.el.style.height=h+'px';s.ctx.setTransform(ratio,0,0,ratio,0,0);
+  s.width=w;s.height=h
+ }
+ function scatter(ctx,s,t,dt){
+  const w=s.width,h=s.height,isNight=profile()==='lamp',isBlue=profile()==='mist';
+  const breeze=Math.max(0,cursor.heat);
+  for(const m of s.motes){
+   let {phase:p,depth:z,speed:v}=m;
+   const pace=t*v;
+   let x=((m.x+4-.009*pace*z+.02*sin(p+pace*.47))%1+1)%1;
+   let y=((m.y+.0056*pace+.031*cos(p+pace*.46))%1+1)%1;
+   x=w*x;y=h*y;
+   if(breeze>.012){
+    const dx=x-cursor.x,dy=y-cursor.y,d=1/(1+(dx*dx+dy*dy)/7000);
+    const kick=breeze*z*dt*d;
+    m.windX+=clamp(dx*.66+cursor.dx*3.6-dy*.14,-60,60)*kick;
+    m.windY+=clamp(dy*.66+cursor.dy*2.8+dx*.14,-60,60)*kick
+   }
+   const damp=exp(-1.15*dt);
+   m.windX*=damp;m.windY*=damp;x+=m.windX;y+=m.windY;
+   let alpha=clamp(Math.min(x/w*10,(1-x/w)*11,y/h*8,(1-y/h)*9),0,1);
+   const nearRight=x>w*.47&&y>h*.25&&y<h*.79;
+   const fade=.56+.39*sin(p+pace*m.air*.49),bright=(m.color>.57||nearRight||isNight);
+   
+   const col=bright?(m.k%3?stock.dew:stock.wheat):(!isBlue&&m.k%4?stock.red:stock.pine);
+   let r=(1.35+m.scale*2.7+z*z*1.14)*(small.matches?.73:1);
+   let amount=bright?.87:.59;
+   if(m.k%11===2){r*=2.45;amount*=.46}
+   if(nearRight)amount*=.63;
+   if(isNight)amount*=.81;
+   if(isBlue&&!bright)amount*=.49;
+   if(nearRight)amount*=clamp(Math.min(Math.hypot(x/w-.535,(y/h-.538)*.5),Math.hypot(x/w-.75,(y/h-.383)*.5))*20-.44,0,1);
+   ctx.globalAlpha=alpha*fade*amount;ctx.drawImage(col,x-r,y-r,2*r,2*r)
+  }
+  cursor.heat*=exp(-1.6*dt);cursor.dx*=.94;cursor.dy*=.94;
+  // 短而错落的水面反光，掠过日轮下方的水纹。
+  for(const g of s.sparks){
+   const x=w*(g.x+.012*sin(g.phase+t*.9)),y=h*(g.y+.005*sin(t*1.17+g.phase));
+   const wave=pow(Math.max(0,cos(g.phase+t*g.rate)),3.4);
+   if(wave<.028)continue;
+   let L=g.len*(.44+wave)*Math.max(.60,w/745);
+   ctx.globalAlpha=.93*wave;ctx.drawImage(stock.dew,x-L,y-1.55,2*L,3.1);
+   if(g.len>6){ctx.globalAlpha=wave*.74;ctx.drawImage(stock.dew,x-3,y-3,6,6)}
+  }
+ }
+ // 以月、灯、雨滴在题图中的落点计算水面光斑。人和舟的轮廓从不参与变形。
+ function circle(width,height){
+  return raster(width,height,(d,w,h)=>{
+   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const x=(i+.5)/w*2-1,y=(j+.5)/h*2-1,r=Math.hypot(x,y);
+    const k=(j*w+i)*4,v=exp(-pow((r-.88)*18,2));
+    d[k]=d[k+1]=d[k+2]=y>0?247:55;d[k+3]=Math.round(208*v*pow(Math.abs(y),.37))
+   }
+  })
+ }
+ function drops(c,s,t){
+  const w=s.width,h=s.height;
+  for(let [i,[x0,y0,end]]of [[.39,.288,.715],[.455,.318,.628],[.831,.23,.326],[.598,.404,.459],[.11,.55,.819]].entries()){
+   const p=(t/(3.7+.59*i)+i*.28)%1,x=x0*w,y=end*h;
+   if(p<.29){
+    if(i===4)continue;
+    let a=p/.29,wobble=a*a;
+    let pos=h*(y0+(end-y0)*wobble);
+    c.globalAlpha=.8*sin(pi*a);
+    c.drawImage(stock.pine,x-1.75,pos-3.2,3.2,5.6+6*wobble);
+    c.drawImage(stock.dew,x-1.4,pos-2.7,3.2,4.9+4*wobble)
+   } else if(i===0||i===1||i===4){
+    const s=(p-.29)/.71;
+    for(let k=0;k<2;k++){
+     let time=s-.135*k;if(time<=0)continue;
+     let r=(.011+.053*pow(time,.72))*w;
+     c.globalAlpha=clamp(.58*(1-time)*(1-time)*sin(1.4*pow(time,.27)),0,.7);
+     c.drawImage(stock.ring,x-r,y-r*.187,r*2,r*.374)
+    }
+   }
+  }
+ }
+ function lantern(c,s,t){
+  const w=s.width,h=s.height,glint=.62+.20*sin(2.7*t)+.058*sin(8.6*t+.1),x=w*.446,y=h*.719;
+  let r=w*.032;
+  c.globalCompositeOperation='screen';c.globalAlpha=glint;
+  c.drawImage(stock.wheat,x-r,y-r,r*2,r*2);
+  c.globalAlpha=.29+.11*sin(t*1.24);c.drawImage(stock.wheat,w*.249-r*1.82,h*.148-r*1.82,r*3.64,r*3.64);
+  for(let j=0;j<28;j++){
+   let key=j*23.59,kind=j%2!==0;
+   const q=cos(t*1.23+key),ax=kind?.446+.015*q+.002*sin(6*t+key):.25+.009*q-.051*(j/28),ay=kind?.876+.086*(j/28):.586+.187*(j/28);
+   const L=w*(.006+.014*(.51+sin(key+t*1.13)*.5));
+   c.globalAlpha=glint*clamp(.45+.5*cos(key+t*1.91),0,1);
+   c.drawImage(kind?stock.wheat:stock.dew,ax*w-L,ay*h-.65,L*2,2)
+  }
+  c.globalAlpha=1;c.globalCompositeOperation='source-over'
+ }
+
+ function drift(ctx,s,t){
+  const {width:w,height:h}=s;
+  const n=small.matches?2:3;
+  for(let j=0;j<n;j++){
+   const period=[13.5,19.2,16.4][j],p=(t/period+[.192,.72,.097][j])%1;
+   const q=p*pi*2,turn=q*2.35+j*3;
+   const z=.86+.18*cos(turn*.61),r=(.020*w+4)*[1,.7,.54][j]*z;
+   const x=w*(.955-.074*j-(.65-.023*j)*p+.052*sin(turn+.5)-.015*cos(3*q));
+   const y=h*(.055+.94*p+.022*sin(turn*1.69)-.034*sin(q*1.4+.7));
+   const alpha=clamp(Math.min(p*5.2,(1-p)*6.2),0,1);
+   const lean=.57*cos(turn)+1.3+.3*sin(2*q);
+   // 视角变化随飘落的叶片倾角而变，纸面与画中人物保持静止。
+   const side=.17+.83*absCos(q*2.9+j*.56);
+   let veil=clamp(Math.min(Math.hypot(x/w-.535,(y/h-.538)*.5),Math.hypot(x/w-.75,(y/h-.383)*.5))*21-.55,0,1);
+   ctx.save();ctx.globalAlpha=alpha*.88*veil;ctx.translate(x,y);ctx.rotate(lean+q*(j===2?-1:1));ctx.scale(side,.91+.08*cos(turn));
+   ctx.drawImage(stock.leaf[j],-r*.51,-r*.5,r*1.05,r);ctx.restore()
+  }
+ }
+ function absCos(t){return Math.abs(cos(t))}
+ function canPlay(){return !!(state&&visible&&state.width&&state.el.isConnected&&root.dataset.dust==='on'&&!document.hidden&&!document.querySelector('dialog[open]'))}
+ function run(now){
+  frame=0;
+  if(!canPlay())return;
+  const lag=last?now-last:32;
+  if(lag>=(small.matches?32:28)){
+   const dt=clamp(lag/1000,.008,.066);elapsed+=dt;last=now;
+   const s=state,c=s.ctx;
+   c.clearRect(0,0,s.width,s.height);
+   scatter(c,s,elapsed,dt);
+   if(profile()==='mist')drops(c,s,elapsed);
+   else if(profile()==='lamp'){if(root.dataset.light==='on')lantern(c,s,elapsed)}
+   else drift(c,s,elapsed);
+   c.globalAlpha=1
+  }
+  frame=requestAnimationFrame(run)
+ }
+ function pause(force=false){
+  if(frame){cancelAnimationFrame(frame);frame=0}
+  last=0;if(!force&&canPlay())frame=requestAnimationFrame(run)
+ }
+ function dispose(){
+  pause(true);if(!state)return;
+  const s=state;state=null;visible=false;
+  s.obs?.disconnect();s.size?.disconnect();s.gate?.disconnect();s.img.removeEventListener('load',s.reflow);s.el.remove();s.img.removeEventListener('pointermove',s.move);
+ }
+ function connect(){
+  let img=body.querySelector('main.home .hero .art');
+  if(!img||root.dataset.dust!=='on'){dispose();return}
+  if(state?.img===img){pause();return}
+  dispose();if(!stock)stock=newStock();
+  const el=bitmap(2,1);el.setAttribute('aria-hidden','true');el.className='riverLight';img.closest('figure').appendChild(el);
+  const c=el.getContext('2d');if(!c){el.remove();return}
+  state={img,el,ctx:c,width:0,height:0,...items()};
+  let s=state;
+  s.move=e=>{
+   if(e.pointerType==='touch'||!visible)return;
+   const a=el.getBoundingClientRect();cursor.x=e.clientX-a.left;cursor.y=e.clientY-a.top;
+   cursor.dx=clamp(e.movementX||0,-16,16);cursor.dy=clamp(e.movementY||0,-16,16);cursor.heat=2.3
+  };
+  img.addEventListener('pointermove',s.move,{passive:true});
+  s.reflow=()=>{if(state!==s)return;prepare();pause()};
+  img.addEventListener('load',s.reflow);
+  if(window.ResizeObserver){s.size=new ResizeObserver(s.reflow);s.size.observe(img)}
+  if(window.IntersectionObserver){
+   s.obs=new IntersectionObserver(list=>{if(state!==s)return;visible=list[0].isIntersecting;pause()},{threshold:0});s.obs.observe(img)
+  }else visible=true;
+  const pop=document.querySelector('#pop');if(pop){s.gate=new MutationObserver(()=>pause());s.gate.observe(pop,{attributes:true,attributeFilter:['open']})}
+  s.reflow()
+ }
+ return {pause,dispose,connect}
+}
+
+/* 切换时先完成内容更新，再给已就位的少量元素加短过渡。 */
+const studio=(()=>{
+ const d=document,html=d.documentElement,b=d.body,$=s=>d.querySelector(s),all=s=>Array.from(d.querySelectorAll(s));
+ const media=studioLight(),turnOn=()=>html.dataset.turn==='on'&&b.dataset.view!=='plate'&&!d.hidden;
+ const ease='cubic-bezier(.18,.72,.23,1)';
+ const transitions=new Set();
+ function clear(){
+  for(let a of transitions)a.cancel();
+  transitions.clear()
+ }
+ function glide(node,from,to,duration=260,delay=0,easing=ease){
+  if(!node?.animate||!turnOn()||!node.isConnected)return;
+  let a=node.animate([from,to],{duration,delay,easing,fill:'backwards'});
+  transitions.add(a);
+  a.onfinish=a.oncancel=()=>transitions.delete(a);
+  return a
+ }
+ function intro(el,delay=0,distance=6,time=260,axis='Y'){
+  if(!el)return;
+  glide(el,{opacity:.24,transform:'translate'+axis+'('+distance+'px)'},{opacity:1,transform:'translate'+axis+'(0)'},time,delay)
+ }
+ function here(node){
+  if(!node||!node.getClientRects().length)return;
+  const a=node.getBoundingClientRect();return {x:a.left,y:a.top,w:a.width,at:node.getAttribute('href')}
+ }
+ function mark(prev,sel){
+  const current=$(sel),r=here(current);
+  if(!r||!prev||r.at===prev.at||!prev.w||!r.w||Math.abs(r.y-prev.y)>80)return;
+  current.style.setProperty('--oldMarkX',(prev.x-r.x)+'px');current.style.setProperty('--oldMarkScale',prev.w/r.w);
+  current.classList.add('inkMove')
+ }
+ function lightPages(){
+  if(b.dataset.view==='plate')return;
+  let sky=$('#daybreak');if(!sky)return;
+  if(b.dataset.view==='home')sky.classList.add('openAir');
+  else sky.classList.remove('openAir')
+ }
+ function capture(keep){
+  const old={route:b.dataset.view,tab:b.dataset.section,mast:here($('.mastline nav a.on')),read:here($('.readtabs a.on')),active:d.activeElement?.getAttribute('data-action')};
+  if(!keep)clear();
+  return old
+ }
+ const controls=paperControls(()=>{
+  if(!turnOn())clear();
+  if(typeof titlePrint==='function')titlePrint();
+  media.change();
+ });
+ function stagger(sel,n,delay=0){
+  let j=0;
+  for(const el of all(sel)){
+   let a=el.getBoundingClientRect();
+   if(a.top>innerHeight+40)break;
+   if(a.bottom>0){intro(el,delay+j*29,5,245);j++;if(j===n)break}
+  }
+ }
+ function turn(previous,keep){
+  if(typeof titlePrint==='function')titlePrint();
+  lightPages();media.show();
+  if(!turnOn()||keep)return;
+  const route=b.dataset.view,part=b.dataset.section,old=previous?.route;
+  mark(previous?.mast,'.mastline nav a.on');
+  if(route==='home'){
+   intro($('.hero .kicker'),0,5,365);
+   intro($('.hero h1'),20,11,480);
+   intro($('.heroCopy>p'),92,8,455);intro($('.heroActions'),153,7,355);
+   glide($('.hero figure'),{opacity:.12},{opacity:1},610,30);
+   intro($('.fieldstrip'),175,6,350);
+   return
+  }
+  if(route==='directory'){
+   intro($('.folio'),0,6,320);stagger('.set article',3,42);return
+  }
+  if(route==='read'){
+   if(old!=='read'){intro($('.readTitle'),0,5,285);intro($('.readtabs'),55,4,245)}
+   else mark(previous?.read,'.readtabs a.on');
+   if(part==='duo'||part==='prose'){
+    const target=$('.spreadText .isTarget');
+    if(target&&old==='read'){glide(target,{opacity:.4},{opacity:1},248)}
+    else stagger('.spreadText .doubleBlock,.spreadText .rubric',4,old==='read'?0:70)
+   }else if(part==='p'){
+    intro($('.fullPara'),0,6,223,'X');intro($('.miniTOC'),30,4,204)
+   }else{
+    const r=$('#articleBody');if(r)glide(r,{opacity:.36},{opacity:1},230);
+   }
+   return
+  }
+  if(route==='catalog'){intro($('.pageHead'));intro($('.catTop'),32,5);stagger('.entry',4,55);return}
+  if(route==='pairs'){intro($('.pageHead'));stagger('.pairCard',3,30);return}
+  if(route==='pair'){intro($('.pageHead'));stagger('.pairSide',2,51);return}
+  intro($('.pageHead'));
+  let node=$('.matrix,.guideBody,.aboutBody,.noteslist,.shelfstrip,.appen');
+  if(node)glide(node,{opacity:.28},{opacity:1},280,34)
+ }
+ const pressable='.primary,.applyPaper,.heroActions .quiet,.quiet,.readtabs a,.fieldlink,.turn a,.settings button,.star,.paperKey,.leave,.duMark,.slink,.nav a,.textlink,.yearIndex,.matrixHit,.filterMobile,.fontBtns button,.mastline nav a,.pairNav a,.tour li>a,.articlelinks a,.m nav a,.acts a';
+ d.addEventListener('pointerdown',e=>{
+  if(!turnOn()||e.button!==0||e.isPrimary===false)return;
+  const el=e.target.closest(pressable);
+  if(!el||el.disabled)return;
+  const r=el.getBoundingClientRect();if(!r.width)return;
+  let x=100*(e.clientX-r.left)/r.width,y=100*(e.clientY-r.top)/r.height;
+  if(el.matches('.primary,.applyPaper,.paperKey')){
+   el.style.setProperty('--hit-x',x+'%');el.style.setProperty('--hit-y',y+'%');
+   el.classList.remove('lightPress');void el.offsetWidth;el.classList.add('lightPress')
+  }
+  if(!el.matches('.mastline nav a,.readtabs a,.pairNav a,.nav a,.m nav a')){
+   glide(el,{transform:'scale(.977)'},{transform:'scale(1)'},195)
+  }
+ },{passive:true});
+ d.addEventListener('animationend',e=>{if(e.animationName==='inkFromPoint')e.target.classList.remove('lightPress')});
+ d.addEventListener('pointerover',e=>{
+  const el=e.target.closest('.primary,.paperKey,.applyPaper');if(!el||e.pointerType==='touch'||!turnOn()||el.contains(e.relatedTarget))return;
+  const r=el.getBoundingClientRect();el.style.setProperty('--enter',e.clientX-r.left>r.width*.5?'right':'left')
+ },{passive:true});
+ d.addEventListener('toggle',e=>{
+  if(!turnOn()||!e.target.open||!e.target.matches('.support,.more'))return;
+  for(let el of e.target.children)if(el.tagName!=='SUMMARY')intro(el,0,4,195)
+ },true);
+ d.addEventListener('visibilitychange',()=>{if(d.hidden)clear()});
+ return {capture,mount:controls.mount,turn}
+})();
+
+/* 光在书签上横移。只更新小面积的色带，不移动文字或内容的命中区。 */
+(()=>{
+ let strip=null,frame=0,x=0;
+ const enabled=()=>document.documentElement.dataset.motion==='live'&&document.documentElement.dataset.light==='on'&&document.documentElement.dataset.turn==='on'&&!document.hidden;
+ function stop(){if(frame)cancelAnimationFrame(frame);frame=0;if(strip)strip.style.removeProperty('--wash-x');strip=null}
+ function draw(){frame=0;if(!enabled()||!strip?.isConnected)return stop();strip.style.setProperty('--wash-x',x.toFixed(1)+'%')}
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||!enabled())return;
+  const bar=e.target.closest('.fieldstrip,.readtabs,.shelfstrip');
+  if(!bar){if(strip)stop();return}
+  if(strip!==bar){stop();strip=bar}
+  const r=bar.getBoundingClientRect();x=(e.clientX-r.left)*100/r.width;
+  if(!frame)frame=requestAnimationFrame(draw)
+ },{passive:true});
+ document.addEventListener('pointerleave',stop);document.addEventListener('visibilitychange',stop);
+ window.addEventListener('hashchange',stop)
+})();
+
+studio.mount();studio.turn(null,false);})();</script></body></html>
