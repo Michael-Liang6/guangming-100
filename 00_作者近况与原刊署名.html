@@ -2579,6 +2579,15 @@ body .read .rbody .evTie blockquote{font-family:var(--bodyfont)}
 
 .bioFilterHint{margin:9px 0 5px;font:14px/1.6 var(--notes);color:var(--slow);grid-column:1/-1}
 .bioFilterHint a{display:inline-block}
+@media screen{
+.folio small,.folio p,.folio .numeral,.toc h2,.toc .nav span,.mastline .brand small,.bioIntro .eyebrow{display:none}
+header.folio{padding-block:38px}
+header.folio h1{font-size:clamp(32px,3vw,48px)}
+}
+@media screen{
+.toc>p,.set header small,.set .top,.acts .key,.field>span,.bioKicker,.bioIntro p span{display:none}
+.set .acts{gap:16px}
+}
 </style></head>
 <body><a class="skip" href="#main">跳至正文</a>
 <header id="mast"></header>

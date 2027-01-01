@@ -85,7 +85,54 @@ main.shell{display:block}#stream{width:auto;padding:0}
 article{padding:15pt 0 9pt}.by{font-size:9pt}.by i{font-size:14pt}h2{font-size:16pt;margin:7pt 0}
 li{font-size:12pt;line-height:1.6;margin:6pt 0}
 body,.mast{background:white;color:black}}
-</style>
+.listenGM{display:inline-flex;gap:6px;align-items:center;font:500 14px/1.6 var(--ui);border:0;background:none;vertical-align:middle;cursor:pointer;padding:3px 0;color:var(--gmAccent,var(--red));white-space:nowrap}
+.listenGM:hover,.gReader a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.listenGM svg{flex:none;width:16px;height:16px}
+.gReader{display:flex;align-items:center;flex-wrap:wrap;gap:6px 25px;padding:14px 0;border-bottom:1px solid var(--hair);font:500 15px/1.5 var(--ui)}
+.gReader a{margin-left:auto;color:var(--gmAccent)}
+.nAct .listenGM,.skey .listenGM,.paraBar .listenGM,.proseBlock .listenGM{font-size:13px;gap:4px}
+.pSummary .listenGM{margin-left:15px}
+.proseBlock>.listenGM{grid-column:2;justify-self:start}
+.gSpeaking{background-color:color-mix(in srgb,var(--gmAccent,#ba8536) 18%,transparent)!important;box-shadow:-3px 0 var(--gmAccent,#ba8536);outline:2px solid transparent}
+body.gmPlaying{padding-bottom:165px}
+#gDock[hidden]{display:none}
+#gDock{position:fixed;display:flex;align-items:center;gap:26px;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(990px,94vw);z-index:501;background:#111c19;color:#f5edd9;border:1px solid #8c714a;box-shadow:0 9px 32px #0004;padding:13px 20px;font:14px/1.6 var(--ui);box-sizing:border-box;color-scheme:dark;text-align:left}
+#gDock *{box-sizing:border-box}
+.gTrack{min-width:0;flex:1}
+#gStatus{color:#e6be83;font:13px/1.6 var(--ui);letter-spacing:.05em}
+#gCaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:17px/1.6 var(--serif,var(--song))}
+#gProgress{display:block;width:100%;height:15px;accent-color:#e3b978;cursor:pointer;margin:0;appearance:auto}
+.gDrive{display:flex;align-items:center;gap:9px}
+#gDock :is(button,select){min-height:36px;padding:2px 6px;border:0;background:none;font:14px/1.5 var(--ui);color:inherit;cursor:pointer;white-space:nowrap}
+#gDock select{border:1px solid #ffffff38;appearance:auto;border-radius:2px}
+#gDock #gVoice{width:103px}
+#gDock button:hover,#gDock button[aria-pressed=true]{color:#f5bd75}
+#gDock #gPlay{background:#e6be83;color:#17201b;padding-inline:12px}
+#gDock button:disabled{opacity:.4}
+#gDock :is(#gPrev,#gNext,#gStop){font:26px Georgia,serif;min-width:29px}
+@media(max-width:850px){
+ #gDock{display:block;padding:10px 12px;width:min(95vw,530px)}
+ .gDrive{gap:3px;justify-content:space-between;margin-top:5px}
+ #gDock :is(button,select){font-size:13px;padding-inline:2px}
+ #gDock #gPlay{padding-inline:7px}
+ #gDock #gVoice{width:clamp(48px,18vw,92px)}
+ .gReader{gap:7px 16px}.gReader a{margin:0}.gReader .listenGM,.gReader a{font-size:14px}
+}
+@media(max-width:365px){#gDock :is(#gPrev,#gNext,#gStop){min-width:21px}#gDock #gFollow{display:none}}
+@media print{#gDock,.gReader,.listenGM{display:none!important}}
+#gDock .gDrive{flex:none}
+#gDock .gDrive>*{flex:none}
+#gDock #gSpeed{width:auto;min-width:62px}
+@media(max-width:400px){#gDock #gSpeed{min-width:49px;font-size:12px}#gDock #gVoice{width:65px}}
+@media(max-width:340px){#gDock #gVoice{width:55px}}
+@media screen{
+.mast .hMeta,.by time{display:none}
+.by button.listenGM{font-size:0;gap:0}
+.by button.listenGM svg{width:20px}
+.mast .shell h1{margin-right:auto}
+}
+
+.by .listenGM{margin-left:auto;color:var(--red)}.by{flex-wrap:wrap}</style>
 </head>
 <body>
 <header class="mast"><div class="shell"><h1><span class="mark" aria-hidden="true">研讀</span>光明日报百篇<small>知识总结</small></h1><span class="hMeta">正编 100 篇　·　别刊附录 3 篇</span><button id="print">打印</button><button id="toc" aria-controls="side" aria-expanded="false">目录</button></div></header>
@@ -868,4 +915,107 @@ all('li a').forEach(link=>link.addEventListener('click',e=>{
 $('#close').onclick=()=>popup.close();popup.addEventListener('click',e=>{const r=popup.getBoundingClientRect();if(e.target===popup&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))popup.close()});
 $('#count').textContent=rows.length+' 篇';update();addEventListener('load',()=>requestAnimationFrame(update));
 })();
-</script></body></html>
+</script><script>(()=>{'use strict';
+const gmIcon='<svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M2 9v2M6 5v10M10 2v16M14 6v8M18 8v4"/></svg>';
+function voiceBtn(mode,id,text,p=0,j=1){return '<button type="button" class="listenGM" data-voice="'+mode+'" data-doc="'+id+'" data-p="'+p+'" data-j="'+j+'" aria-label="'+(mode==='from'?'从第'+p+'段第'+j+'句开始朗读':text)+'">'+gmIcon+((['from','para'].includes(mode)||(mode==='brief'&&!text.startsWith('听 ')))?'':text)+'</button>'}
+function readerGM(d,t,p,j){
+ const saved=getSpeech().last?.[d.id];
+ return '<div class="gReader">'+voiceBtn('full',d.id,'朗读原文')+voiceBtn('both',d.id,'原文与句析')+voiceBtn('brief',d.id,'听四条')+(t==='p'?voiceBtn('para',d.id,'听本段',p):'')+(saved?voiceBtn('resume',d.id,'续听'):'')+go(pathGM(d.id)+'/all','本篇理论模型 ↗')+'</div>'
+}
+function getSpeech(){try{return JSON.parse(localStorage.getItem('gm-listen-v1'))||{}}catch{return {}}}
+const haltGM=(()=>{
+ const synth=window.speechSynthesis,opt=getSpeech(),rates=[.5,.75,1,1.25,1.5,2],dock=document.createElement('section');
+ dock.id='gDock';dock.setAttribute('aria-label','语音朗读器');dock.hidden=true;document.body.append(dock);
+ dock.innerHTML='<div class="gTrack"><div id="gStatus" role="status"></div><div id="gCaption"></div><input aria-label="朗读进度" type="range" id="gProgress" min="0" value="0"></div><div class="gDrive"><button id="gPrev" aria-label="上一句">‹</button><button id="gPlay">暂停</button><button id="gNext" aria-label="下一句">›</button><select aria-label="朗读速度" id="gSpeed">'+rates.map(v=>'<option value="'+v+'">'+v+'×</option>').join('')+'</select><select id="gVoice" aria-label="设备中文语音"></select><button id="gFollow" aria-pressed="true">跟读</button><button id="gStop" aria-label="停止并关闭">×</button></div>';
+ const ui=s=>dock.querySelector('#g'+s),play=ui('Play'),pos=ui('Progress'),voice=ui('Voice'),speed=ui('Speed'),status=ui('Status');
+ let units=[],at=0,seq=0,u=null,mark=null,paused=false,finished=false,voices=[],follow=opt.follow!==false,key,mode,chunk=0;
+ speed.value=rates.includes(opt.speed)?opt.speed:1;
+ const save=()=>{try{localStorage.setItem('gm-listen-v1',JSON.stringify(opt))}catch{}};
+ function list(){
+  voices=(synth?.getVoices()||[]).filter(v=>v.localService&&/^(zh|cmn|yue)/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));
+  function rank(v){return (/zh[-_]CN|Hans/i.test(v.lang)?5:0)+(/岚岚|Lanlan|婷婷|Tingting/i.test(v.name)?2:0)+(/Enhanced|优化/.test(v.name)?1:0)}
+  voice.replaceChildren(new Option('设备中文',''));voices.forEach(v=>voice.add(new Option(v.name,v.voiceURI)));
+  if(voices.some(v=>v.voiceURI===opt.voice))voice.value=opt.voice;
+ }
+ list();synth?.addEventListener('voiceschanged',list);
+ const updateFollow=()=>ui('Follow').setAttribute('aria-pressed',String(follow));
+ updateFollow();
+ function glow(){
+  mark?.classList.remove('gSpeaking');mark=units[at]?.el;
+  if(!mark?.isConnected)return;
+  mark.classList.add('gSpeaking');
+  if(follow){let box=mark.getBoundingClientRect();if(box.top<132||box.bottom>innerHeight-dock.offsetHeight-30)mark.scrollIntoView({block:'center',behavior:'instant'})}
+ }
+ let resizeId=0;
+ addEventListener('resize',()=>{clearTimeout(resizeId);if(!dock.hidden&&follow&&!finished)resizeId=setTimeout(()=>{if(!dock.hidden&&!finished)glow()},160)});
+ function cancel(){seq++;if(u){u=null;synth.cancel();if(synth.paused)synth.resume()}}
+ function stop(){cancel();mark?.classList.remove('gSpeaking');mark=null;units=[];dock.hidden=true;document.body.classList.remove('gmPlaying')}
+ function paint(){
+  const x=units[at];pos.max=units.length-1;pos.value=at;
+  play.textContent=finished?'重听':paused?'继续':'暂停';status.textContent=key+'  ·  '+x.label+'　'+(at+1)+' / '+units.length;
+  ui('Caption').textContent=x.text;
+  ui('Prev').disabled=at===0;ui('Next').disabled=at===units.length-1;
+ }
+ function error(msg){u=null;paused=true;play.textContent='重试';status.textContent='语音未启动';ui('Caption').textContent=msg}
+ function start(){
+  cancel();finished=false;paused=false;paint();glow();
+  if(!synth||!window.SpeechSynthesisUtterance)return error('当前浏览器不支持朗读，请使用 Safari。');
+  const active=voices.find(v=>v.voiceURI===voice.value)||voices[0];
+  if(!active&&synth.getVoices().length)return error('未找到本机中文语音，请检查系统语音设置。');
+  const x=units[at],token=seq;
+  if(mode==='both'||mode==='full'){opt.last={...getSpeech().last,[x.id]:{at,mode}};save()}
+  const parts=x.text.match(/[^，。？！；、：,!?;]{1,72}[，。？！；、：,!?;]*|./gu)||[x.text];
+  let runs=[];for(const s of parts){if(runs.length&&runs.at(-1).length+s.length<=82)runs[runs.length-1]+=s;else runs.push(s)}
+  function speak(){
+   if(token!==seq)return;
+   const utt=u=new SpeechSynthesisUtterance(runs[chunk]);utt.lang=active?.lang||'zh-CN';if(active)utt.voice=active;utt.rate=+speed.value;
+   utt.onend=()=>{if(token!==seq||u!==utt)return;u=null;if(paused){if(synth.paused)synth.resume();return}
+    if(++chunk<runs.length){speak();return}chunk=0;
+    if(at+1<units.length){at++;start()}else{finished=true;paint();status.textContent=key+' · 朗读完毕';mark?.classList.remove('gSpeaking');if(opt.last?.[x.id]&&['both','full'].includes(mode)){delete opt.last[x.id];save()}}
+   };
+   utt.onerror=e=>{if(token===seq&&u===utt)error(e.error==='not-allowed'?'请点按重试，允许本页播放。':'请改选一种本机中文语音后重试。')};
+   try{synth.speak(utt)}catch{error('请检查本机语音是否可用。')}
+  }
+  speak()
+ }
+ function seek(n){at=Math.max(0,Math.min(units.length-1,n));chunk=0;start()}
+ ui('Stop').onclick=stop;ui('Prev').onclick=()=>seek(at-1);ui('Next').onclick=()=>seek(at+1);
+ play.onclick=()=>{if(finished)seek(0);else if(paused){if(u&&synth.paused){paused=false;synth.resume();paint()}else start()}else{paused=true;synth.pause();paint()}};
+ pos.onchange=()=>seek(+pos.value);voice.onchange=speed.onchange=()=>{opt.speed=+speed.value;opt.voice=voice.value;save();if(paused)cancel();else if(!finished)start()};
+ ui('Follow').onclick=()=>{opt.follow=follow=!follow;save();updateFollow();glow()};
+ document.addEventListener('click',ev=>{
+  let b=ev.target.closest('[data-voice]');if(!b)return;
+  stop();list();
+  let {doc:id,voice:type,p,j}=b.dataset;chunk=at=0;mode=type;
+  let a=b.closest('article[data-group]'),d=a?null:doc(id);key=a?a.querySelector('i').textContent:d.no;
+  function add(label,text,el){if(text?.trim())units.push({label,text:text.trim(),el,id})}
+  if(a||type==='brief'){
+   let scope=a||document.querySelector('.kSummary');if(scope?.tagName==='DETAILS')scope.open=true;
+   const items=Array.from(scope?.querySelectorAll('li')||[]);
+   (a?items.map(li=>li.querySelector('span').textContent):d.main.knowledge.map(v=>v[1])).forEach((s,i)=>add('知识总结','一二三四'[i]+'，'+s,items[i]))
+  }else if(type==='theory'){
+   document.querySelectorAll('.xHeading h1,#wPage [data-say]').forEach(e=>{if(e.getClientRects().length)add('理论模型',e.textContent,e)})
+  }else if(type==='model'){
+   document.querySelectorAll('#gDetail h2,#gDetail .gmChain,#gDetail p,#gDetail blockquote,#gDetail h3').forEach(e=>add('理论模型',e.textContent.replaceAll('↗',''),e))
+  }else{
+   if(type==='resume'){mode=opt.last?.[id]?.mode||'full';at=opt.last?.[id]?.at||0}
+   if(type==='from')mode='full';
+   for(let [kind,pn] of d.stream){
+    if(kind!=='p'||(mode==='para'&&pn!=p))continue;
+    d.lines[pn].s.forEach((s,i)=>{
+     let el=document.getElementById('row-'+pn+'-'+(i+1))||(+pn===active?document.getElementById('ln-'+(i+1)):null);
+     if(type==='from'&&p==pn&&j==i+1)at=units.length;
+     add(address(+pn,i+1),s,el?.querySelector('.verbatim,.foreign')||el);
+     if(mode==='both'){let [r,m]=d.p[pn].s[i];add('句析 · '+r,'句析，'+r+'。'+m,el?.querySelector('.explain,.comment'))}
+    })
+   }
+  }
+  if(!units.length)return;dock.hidden=false;document.body.classList.add('gmPlaying');seek(at)
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dock.hidden&&!document.querySelector('dialog[open]'))stop()});
+ addEventListener('pagehide',stop);return stop
+})();
+
+document.querySelectorAll('article[data-group]').forEach(a=>a.querySelector('.by').insertAdjacentHTML('beforeend',voiceBtn('brief',a.id.slice(1),'听四条')));
+document.querySelector('#query')?.addEventListener('input',haltGM);
+})();</script></body></html>
